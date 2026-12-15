@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Instrumenter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0f1113}
+a{color:#8b929b;text-decoration:none}a:hover{color:#e8e6e1}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DECK</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="Main.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">KNAPPER</a>
+      <a href="Dashboard.dc.html" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">INSTRUMENTER</a>
+      <a href="PC.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">PC</a>
+      <a href="Media.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="Oppsett.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">OPPSETT</a>
+    </nav>
+    <div style="width: 260px; display: flex; justify-content: flex-end">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #14261b; border: 1px solid #1f4a2e; font-size: 15px; font-weight: 500; color: #7ee2a0">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #3ccf6e"></span>Førerhus · tilkoblet
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; align-items: center; padding: 12px 16px; background: #0f1113">
+    <div style="flex: 1; background: #07080a; border: 1px solid #1c1f23; border-radius: 40px; padding: 26px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+      <svg width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Speedometer">
+<circle cx="200" cy="200" r="197" fill="#0a0b0d"></circle>
+<circle cx="200" cy="200" r="192" fill="none" stroke="#d5dade" stroke-width="5"></circle>
+<circle cx="200" cy="200" r="187" fill="#040506"></circle>
+<path d="M52.8 285.0A170 170 0 0 1 33.0 231.9" fill="none" stroke="#ff2b1f" stroke-width="8"></path>
+<path d="M42.4 291.0L63.2 279.0" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M29.4 263.4L41.6 258.9" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M21.2 234.1L34.0 231.7" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M18.0 203.8L31.0 203.5" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M20.0 173.4L43.7 176.9" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M26.9 143.8L39.3 147.8" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M38.7 115.7L50.2 121.7" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M55.0 90.0L65.4 97.8" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M75.4 67.3L91.8 84.8" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M99.3 48.4L106.5 59.2" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M126.0 33.7L131.3 45.6" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M154.7 23.7L158.0 36.3" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M184.8 18.6L186.8 42.6" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M215.2 18.6L214.1 31.6" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M245.3 23.7L242.0 36.3" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M274.0 33.7L268.7 45.6" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M300.7 48.4L287.4 68.4" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M324.6 67.3L315.7 76.8" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M345.0 90.0L334.6 97.8" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M361.3 115.7L349.8 121.7" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M373.1 143.8L350.3 151.2" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M380.0 173.4L367.2 175.3" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M382.0 203.8L369.0 203.5" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M378.8 234.1L366.0 231.7" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M370.6 263.4L348.1 255.1" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M357.6 291.0L346.4 284.5" stroke="#f4f6f8" stroke-width="2"></path>
+<text x="67.4" y="190.4" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">20</text>
+<text x="108.3" y="112.3" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">40</text>
+<text x="188.8" y="76.5" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">60</text>
+<text x="274.2" y="98.4" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">80</text>
+<text x="327.4" y="168.6" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">100</text>
+<text x="325.6" y="256.7" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">120</text>
+<text x="200" y="100" text-anchor="middle" fill="#cfd5db" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">km/h</text>
+<circle cx="200" cy="200" r="86" fill="#000" stroke="#23272c" stroke-width="2"></circle>
+<text x="200" y="196" text-anchor="middle" fill="#fff" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 54px; font-weight: 700">{{spdText}}</text>
+<text x="246" y="196" fill="#cfd5db" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 13px">km/h</text>
+<text x="200" y="226" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 17px">48 213 km</text>
+<text x="200" y="248" text-anchor="middle" fill="#9aa3ad" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">Trip 312,4 km</text>
+<g transform="translate(136 330)"><path d="M0 14V2h7v12 M0 7h7 M7 4l3 2v6a1.5 1.5 0 0 0 3 0V5" fill="none" stroke="#cfd5db" stroke-width="1.6"></path></g>
+<text x="160" y="342" fill="#cfd5db" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 13px">0</text><text x="200" y="342" text-anchor="middle" fill="#cfd5db" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 13px">1/2</text><text x="250" y="342" fill="#cfd5db" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 13px">1</text>
+<rect x="150" y="352" width="12" height="5" fill="#ff2b1f"></rect><rect x="166" y="352" width="12" height="5" fill="#f4f6f8"></rect><rect x="182" y="352" width="12" height="5" fill="#f4f6f8"></rect><rect x="198" y="352" width="12" height="5" fill="#f4f6f8"></rect><rect x="214" y="352" width="12" height="5" fill="#f4f6f8"></rect><rect x="230" y="352" width="12" height="5" fill="#2a2f36"></rect><rect x="246" y="352" width="12" height="5" fill="#2a2f36"></rect>
+<g transform="rotate({{speedA}} 200 200)"><path d="M286 197 L366 200 L286 203Z" fill="#ff2b1f"></path></g>
+</svg>
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px">
+        <div style="display: flex; gap: 22px; align-items: center">
+          <svg width="34" height="28" viewBox="0 0 24 20" role="img" aria-label="Blinklys venstre"><path d="M0 10 10 1v5h14v8H10v5z" fill="{{blinkL}}"></path></svg>
+          <span role="img" aria-label="Parkeringsbrems" style="width: 30px; height: 30px; border-radius: 50%; border: 3px solid #4a1a17; color: #4a1a17; display: flex; align-items: center; justify-content: center; font-family: Arimo, Helvetica, Arial, sans-serif; font-weight: 700; font-size: 15px; box-sizing: border-box">P</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#4a1a17" role="img" aria-label="Varsel av"><path d="M12 2 22 20H2z"></path></svg>
+          <svg width="34" height="28" viewBox="0 0 24 20" role="img" aria-label="Blinklys høyre"><path d="M24 10 14 1v5H0v8h14v5z" fill="#0f2414"></path></svg>
+        </div>
+        <div style="width: 370px; height: 250px; box-sizing: border-box; border-radius: 10px; background: #0b1a2c; border: 2px solid #1e2c3d; display: flex; flex-direction: column; font-family: Arimo, Helvetica, Arial, sans-serif; color: #f4f6f8; overflow: hidden">
+          <div style="height: 28px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: #081321; font-size: 13px; color: #b9c4d0">
+            <span>Kanal: Eksempel FM 101,9</span><span>Ingen telefon tilkoblet</span>
+          </div>
+          <div style="flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 10px">
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <span style="width: 34px; height: 34px; border-radius: 6px; background: #1c3a63; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 15h13l3-5h2v5 M6 18a2 2 0 1 0 0 .1 M17 18a2 2 0 1 0 0 .1"></path></svg></span>
+              <span style="width: 34px; height: 34px; border-radius: 6px; background: #13243b; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9fb0c4" stroke-width="1.8" aria-hidden="true"><path d="M4 18h16 M7 14l3-8h4l3 8"></path></svg></span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 16px; font-weight: 700; text-align: center">Kjørepoeng</span>
+              <div style="display: flex; align-items: center; gap: 12px"><svg width="26" height="22" viewBox="0 0 24 20" fill="none" stroke="#dfe6ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h14l3-5h3v5 M5 17a2 2 0 1 0 0 .1 M16 17a2 2 0 1 0 0 .1 M6 9l3-5h5l2 5"></path></svg><svg width="82" height="16" viewBox="0 0 82 16" role="img" aria-label="5 av 5 stjerner"><polygon points="8.0,1.0 9.9,5.4 14.7,5.8 11.0,9.0 12.1,13.7 8.0,11.2 3.9,13.7 5.0,9.0 1.3,5.8 6.1,5.4" fill="#c8e04a"></polygon><polygon points="24.0,1.0 25.9,5.4 30.7,5.8 27.0,9.0 28.1,13.7 24.0,11.2 19.9,13.7 21.0,9.0 17.3,5.8 22.1,5.4" fill="#c8e04a"></polygon><polygon points="40.0,1.0 41.9,5.4 46.7,5.8 43.0,9.0 44.1,13.7 40.0,11.2 35.9,13.7 37.0,9.0 33.3,5.8 38.1,5.4" fill="#c8e04a"></polygon><polygon points="56.0,1.0 57.9,5.4 62.7,5.8 59.0,9.0 60.1,13.7 56.0,11.2 51.9,13.7 53.0,9.0 49.3,5.8 54.1,5.4" fill="#c8e04a"></polygon><polygon points="72.0,1.0 73.9,5.4 78.7,5.8 75.0,9.0 76.1,13.7 72.0,11.2 67.9,13.7 69.0,9.0 65.3,5.8 70.1,5.4" fill="#c8e04a"></polygon></svg><span style="width: 52px; text-align: right; font-size: 16px; color: #f4f6f8">100 %</span></div>
+            <div style="display: flex; align-items: center; gap: 12px"><svg width="26" height="22" viewBox="0 0 24 20" fill="none" stroke="#dfe6ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a8 8 0 1 0 0 16 8 8 0 1 0 0-16 M12 6a4 4 0 1 0 0 8 4 4 0 1 0 0-8"></path></svg><svg width="82" height="16" viewBox="0 0 82 16" role="img" aria-label="5 av 5 stjerner"><polygon points="8.0,1.0 9.9,5.4 14.7,5.8 11.0,9.0 12.1,13.7 8.0,11.2 3.9,13.7 5.0,9.0 1.3,5.8 6.1,5.4" fill="#c8e04a"></polygon><polygon points="24.0,1.0 25.9,5.4 30.7,5.8 27.0,9.0 28.1,13.7 24.0,11.2 19.9,13.7 21.0,9.0 17.3,5.8 22.1,5.4" fill="#c8e04a"></polygon><polygon points="40.0,1.0 41.9,5.4 46.7,5.8 43.0,9.0 44.1,13.7 40.0,11.2 35.9,13.7 37.0,9.0 33.3,5.8 38.1,5.4" fill="#c8e04a"></polygon><polygon points="56.0,1.0 57.9,5.4 62.7,5.8 59.0,9.0 60.1,13.7 56.0,11.2 51.9,13.7 53.0,9.0 49.3,5.8 54.1,5.4" fill="#c8e04a"></polygon><polygon points="72.0,1.0 73.9,5.4 78.7,5.8 75.0,9.0 76.1,13.7 72.0,11.2 67.9,13.7 69.0,9.0 65.3,5.8 70.1,5.4" fill="#c8e04a"></polygon></svg><span style="width: 52px; text-align: right; font-size: 16px; color: #f4f6f8">90 %</span></div>
+            <div style="display: flex; align-items: center; gap: 12px"><svg width="26" height="22" viewBox="0 0 24 20" fill="none" stroke="#dfe6ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h10l4-6h4 M7 16V9h6v7 M14 6l3-3"></path></svg><svg width="82" height="16" viewBox="0 0 82 16" role="img" aria-label="3 av 5 stjerner"><polygon points="8.0,1.0 9.9,5.4 14.7,5.8 11.0,9.0 12.1,13.7 8.0,11.2 3.9,13.7 5.0,9.0 1.3,5.8 6.1,5.4" fill="#c8e04a"></polygon><polygon points="24.0,1.0 25.9,5.4 30.7,5.8 27.0,9.0 28.1,13.7 24.0,11.2 19.9,13.7 21.0,9.0 17.3,5.8 22.1,5.4" fill="#c8e04a"></polygon><polygon points="40.0,1.0 41.9,5.4 46.7,5.8 43.0,9.0 44.1,13.7 40.0,11.2 35.9,13.7 37.0,9.0 33.3,5.8 38.1,5.4" fill="#c8e04a"></polygon><polygon points="56.0,1.0 57.9,5.4 62.7,5.8 59.0,9.0 60.1,13.7 56.0,11.2 51.9,13.7 53.0,9.0 49.3,5.8 54.1,5.4" fill="#2a3240"></polygon><polygon points="72.0,1.0 73.9,5.4 78.7,5.8 75.0,9.0 76.1,13.7 72.0,11.2 67.9,13.7 69.0,9.0 65.3,5.8 70.1,5.4" fill="#2a3240"></polygon></svg><span style="width: 52px; text-align: right; font-size: 16px; color: #f4f6f8">60 %</span></div>
+            <div style="display: flex; align-items: center; gap: 12px"><svg width="26" height="22" viewBox="0 0 24 20" fill="none" stroke="#dfe6ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a8 8 0 1 0 0 16 8 8 0 1 0 0-16 M12 10l4-4 M8 14h8"></path></svg><svg width="82" height="16" viewBox="0 0 82 16" role="img" aria-label="5 av 5 stjerner"><polygon points="8.0,1.0 9.9,5.4 14.7,5.8 11.0,9.0 12.1,13.7 8.0,11.2 3.9,13.7 5.0,9.0 1.3,5.8 6.1,5.4" fill="#c8e04a"></polygon><polygon points="24.0,1.0 25.9,5.4 30.7,5.8 27.0,9.0 28.1,13.7 24.0,11.2 19.9,13.7 21.0,9.0 17.3,5.8 22.1,5.4" fill="#c8e04a"></polygon><polygon points="40.0,1.0 41.9,5.4 46.7,5.8 43.0,9.0 44.1,13.7 40.0,11.2 35.9,13.7 37.0,9.0 33.3,5.8 38.1,5.4" fill="#c8e04a"></polygon><polygon points="56.0,1.0 57.9,5.4 62.7,5.8 59.0,9.0 60.1,13.7 56.0,11.2 51.9,13.7 53.0,9.0 49.3,5.8 54.1,5.4" fill="#c8e04a"></polygon><polygon points="72.0,1.0 73.9,5.4 78.7,5.8 75.0,9.0 76.1,13.7 72.0,11.2 67.9,13.7 69.0,9.0 65.3,5.8 70.1,5.4" fill="#c8e04a"></polygon></svg><span style="width: 52px; text-align: right; font-size: 16px; color: #f4f6f8">100 %</span></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="width: 36px; height: 34px; border-radius: 4px; background: #1c3a63; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700">A</span>
+              <span style="width: 36px; height: 34px; border-radius: 4px; background: #1c3a63; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700">10</span>
+            </div>
+          </div>
+          <div style="height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-top: 1px solid #1e2c3d; font-size: 13px; color: #b9c4d0">
+            <span>Eksempel FM · 101,9</span>
+            <svg width="44" height="22" viewBox="0 0 44 22" fill="none" stroke="#dfe6ee" stroke-width="1.8" stroke-linecap="round" role="img" aria-label="Akseloppsett"><path d="M6 2v18 M22 2v18 M30 2v18 M2 11h32 M2 2h8 M2 20h8 M18 2h8 M18 20h8 M26 2h8 M26 20h8"></path></svg>
+          </div>
+        </div>
+        <span style="width: 200px; height: 3px; border-radius: 2px; background: #cfd5db"></span>
+      </div>
+      <svg width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Turtallsmåler">
+<circle cx="200" cy="200" r="197" fill="#0a0b0d"></circle>
+<circle cx="200" cy="200" r="192" fill="none" stroke="#d5dade" stroke-width="5"></circle>
+<circle cx="200" cy="200" r="187" fill="#040506"></circle>
+<path d="M369.1 217.8A170 170 0 0 1 347.2 285.0" fill="none" stroke="#ff2b1f" stroke-width="8"></path>
+<path d="M365.5 161.2A170 170 0 0 1 369.7 189.3" fill="none" stroke="#3a7bff" stroke-width="8"></path>
+<path d="M42.4 291.0L63.2 279.0" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M35.3 277.5L47.1 272.0" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M29.4 263.4L41.6 258.9" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M24.7 248.9L37.2 245.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M21.2 234.1L34.0 231.7" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M19.0 219.0L31.9 217.7" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M18.0 203.8L31.0 203.5" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M18.4 188.6L31.3 189.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M20.0 173.4L32.8 175.3" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M22.8 158.4L35.5 161.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M26.9 143.8L49.7 151.2" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M32.2 129.5L44.2 134.5" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M38.7 115.7L50.2 121.7" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M46.3 102.5L57.3 109.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M55.0 90.0L65.4 97.8" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M64.7 78.2L74.4 86.9" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M75.4 67.3L84.3 76.8" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M87.0 57.4L95.0 67.6" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M99.3 48.4L106.5 59.2" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M112.3 40.5L118.6 51.9" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M126.0 33.7L135.7 55.7" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M140.1 28.1L144.4 40.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M154.7 23.7L158.0 36.3" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M169.6 20.5L171.8 33.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M184.8 18.6L185.9 31.6" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M200.0 18.0L200.0 31.0" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M215.2 18.6L214.1 31.6" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M230.4 20.5L228.2 33.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M245.3 23.7L242.0 36.3" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M259.9 28.1L255.6 40.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M274.0 33.7L264.3 55.7" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M287.7 40.5L281.4 51.9" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M300.7 48.4L293.5 59.2" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M313.0 57.4L305.0 67.6" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M324.6 67.3L315.7 76.8" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M335.3 78.2L325.6 86.9" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M345.0 90.0L334.6 97.8" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M353.7 102.5L342.7 109.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M361.3 115.7L349.8 121.7" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M367.8 129.5L355.8 134.5" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M373.1 143.8L350.3 151.2" stroke="#f4f6f8" stroke-width="4"></path>
+<path d="M377.2 158.4L364.5 161.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M380.0 173.4L367.2 175.3" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M381.6 188.6L368.7 189.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M382.0 203.8L369.0 203.5" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M381.0 219.0L368.1 217.7" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M378.8 234.1L366.0 231.7" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M375.3 248.9L362.8 245.4" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M370.6 263.4L358.4 258.9" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M364.7 277.5L352.9 272.0" stroke="#f4f6f8" stroke-width="2"></path>
+<path d="M357.6 291.0L336.8 279.0" stroke="#f4f6f8" stroke-width="4"></path>
+<text x="72.6" y="168.6" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">5</text>
+<text x="145.5" y="87.6" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">10</text>
+<text x="254.5" y="87.6" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">15</text>
+<text x="327.4" y="168.6" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">20</text>
+<text x="316.0" y="277.0" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">25</text>
+<text x="200" y="100" text-anchor="middle" fill="#cfd5db" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">1/min x 100</text>
+<circle cx="200" cy="200" r="86" fill="#000" stroke="#23272c" stroke-width="2"></circle>
+<text x="200" y="198" text-anchor="middle" fill="#fff" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 40px; font-weight: 700">21:12</text>
+<text x="200" y="226" text-anchor="middle" fill="#f4f6f8" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 18px">4 °C</text>
+<text x="168" y="250" fill="#9aa3ad" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">AdBlue</text><rect x="206" y="243" width="8" height="5" fill="#3a9bff"></rect><rect x="217" y="243" width="8" height="5" fill="#3a9bff"></rect><rect x="228" y="243" width="8" height="5" fill="#3a9bff"></rect><rect x="239" y="243" width="8" height="5" fill="#2a2f36"></rect>
+<text x="152" y="342" fill="#cfd5db" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 13px">L</text><text x="200" y="342" text-anchor="middle" fill="#cfd5db" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 13px">N</text><text x="242" y="342" fill="#cfd5db" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 13px">H</text>
+<rect x="150" y="352" width="12" height="5" fill="#f4f6f8"></rect><rect x="166" y="352" width="12" height="5" fill="#f4f6f8"></rect><rect x="182" y="352" width="12" height="5" fill="#f4f6f8"></rect><rect x="198" y="352" width="12" height="5" fill="#f4f6f8"></rect><rect x="214" y="352" width="12" height="5" fill="#2a2f36"></rect><rect x="230" y="352" width="12" height="5" fill="#2a2f36"></rect><rect x="246" y="352" width="12" height="5" fill="#2a2f36"></rect><rect x="246" y="352" width="12" height="5" fill="#ff2b1f"></rect>
+<g transform="rotate({{rpmA}} 200 200)"><path d="M286 197 L366 200 L286 203Z" fill="#ff2b1f"></path></g>
+</svg>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { t: 0 }; }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ t: this.state.t + 1 }), 100); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const t = this.state.t;
+    const speed = 76 + Math.sin(t / 25) * 5;
+    const rpm = 12.4 + Math.sin(t / 25) * 1 + Math.sin(t / 3) * 0.08;
+    return {
+      speedA: (150 + 240 * speed / 125).toFixed(1),
+      rpmA: (150 + 240 * rpm / 25).toFixed(1),
+      spdText: String(Math.round(speed)),
+      blinkL: Math.floor(t / 5) % 2 === 0 ? '#36d460' : '#0f2414'
+    };
+  }
+}
+</script>
+</body>
+</html>

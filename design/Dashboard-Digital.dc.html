@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Instrumenter – fulldigital</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0f1113}
+a{color:#8b929b;text-decoration:none}a:hover{color:#e8e6e1}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DECK</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="Main.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">KNAPPER</a>
+      <a href="Dashboard.dc.html" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">INSTRUMENTER</a>
+      <a href="PC.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">PC</a>
+      <a href="Media.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="Oppsett.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">OPPSETT</a>
+    </nav>
+    <div style="width: 260px; display: flex; justify-content: flex-end">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #14261b; border: 1px solid #1f4a2e; font-size: 15px; font-weight: 500; color: #7ee2a0">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #3ccf6e"></span>Førerhus · tilkoblet
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; padding: 14px 20px; background: #0f1113">
+    <div style="flex: 1; background: #05070b; border: 1px solid #1a2230; border-radius: 28px; padding: 16px 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; color: #eef3fb">
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 18px; color: #9fb0c6; font-variant-numeric: tabular-nums">
+        <span style="display: flex; align-items: center; gap: 10px"><svg width="30" height="30" viewBox="0 0 24 24" fill="{{blinkLeft}}" aria-label="Blinklys venstre" role="img"><path d="M10 4 2 12l8 8v-5h12V9H10z"></path></svg>21:12</span>
+        <span style="display: flex; gap: 18px; align-items: center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2fd37a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Nærlys"><path d="M14 6c4 0 7 2.7 7 6s-3 6-7 6c-1.5 0-2-2.7-2-6s.5-6 2-6z M9 9 3 11 M9 12 3 14 M9 15 3 17"></path></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4cc9f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Filassistent"><path d="M6 20 9 4 M18 20 15 4 M12 6v2 M12 11v2 M12 16v2"></path></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2a3446" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Parkeringsbrems av"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"></path></svg>
+        </span>
+        <span style="display: flex; align-items: center; gap: 10px">4 °C<svg width="30" height="30" viewBox="0 0 24 24" fill="#1c2a1f" aria-label="Blinklys høyre" role="img"><path d="M14 4l8 8-8 8v-5H2V9h12z"></path></svg></span>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <div style="position: relative; width: 400px; height: 400px">
+          <svg width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Turtall">
+          <circle cx="200" cy="200" r="170" fill="none" stroke="#1a2230" stroke-width="16" stroke-linecap="round" stroke-dasharray="801.1 1068.1" transform="rotate(135 200 200)"></circle>
+          <circle cx="200" cy="200" r="170" fill="none" stroke="{{rpmColor}}" stroke-width="16" stroke-linecap="round" stroke-dasharray="{{rpmDash}}" transform="rotate(135 200 200)"></circle>
+          <circle cx="200" cy="200" r="146" fill="none" stroke="#141a24" stroke-width="2"></circle>
+          </svg>
+          <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+            <span style="font-size: 16px; color: #9fb0c6; font-weight: 500">r/min</span>
+            <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 72px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums">{{rpmText}}</span>
+            <span style="margin-top: 14px; font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 700; color: #4cc9f0">A10</span>
+          </div>
+        </div>
+        <div style="flex: 1; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+          <svg width="300" height="230" viewBox="0 0 300 230" role="img" aria-label="Avstandsholder: kjøretøy foran 62 meter">
+            <path d="M40 230 120 10 M260 230 180 10" stroke="#2a3446" stroke-width="4"></path>
+            <path d="M150 230V200 M150 170V140 M150 110V80 M150 50V30" stroke="#2a3446" stroke-width="3"></path>
+            <path d="M100 230 140 10" stroke="#4cc9f0" stroke-width="3" opacity="0.6"></path>
+            <path d="M200 230 160 10" stroke="#4cc9f0" stroke-width="3" opacity="0.6"></path>
+            <rect x="128" y="60" width="44" height="34" rx="6" fill="#eef3fb"></rect>
+            <path d="M136 104h28 M140 114h20 M144 124h12" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round"></path>
+          </svg>
+          <div style="display: flex; gap: 12px">
+            <span style="padding: 8px 14px; border-radius: 10px; background: #0e2a35; color: #4cc9f0; font-size: 17px; font-weight: 600">ACC 80 km/h</span>
+            <span style="padding: 8px 14px; border-radius: 10px; background: #121925; color: #c7d3e3; font-size: 17px; font-weight: 600">62 m</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 12px; background: #0b111a; border: 1px solid #1a2230">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#eef3fb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21V11c0-3 2-5 5-5h6 M15 2l4 4-4 4"></path></svg>
+            <div><div style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600; line-height: 1">1,2 km</div><div style="font-size: 14px; color: #9fb0c6">E6 mot Göteborg</div></div>
+          </div>
+        </div>
+        <div style="position: relative; width: 400px; height: 400px">
+          <svg width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Fart">
+          <circle cx="200" cy="200" r="170" fill="none" stroke="#1a2230" stroke-width="16" stroke-linecap="round" stroke-dasharray="801.1 1068.1" transform="rotate(135 200 200)"></circle>
+          <circle cx="200" cy="200" r="170" fill="none" stroke="{{spdColor}}" stroke-width="16" stroke-linecap="round" stroke-dasharray="{{spdDash}}" transform="rotate(135 200 200)"></circle>
+          <circle cx="200" cy="200" r="146" fill="none" stroke="#141a24" stroke-width="2"></circle>
+          </svg>
+          <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+            <span style="font-size: 16px; color: #9fb0c6; font-weight: 500">km/h</span>
+            <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 120px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums">{{spdText}}</span>
+            <span style="margin-top: 10px; width: 50px; height: 50px; box-sizing: border-box; border-radius: 50%; border: 5px solid #e0362c; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">80</span>
+          </div>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 0 20px">
+        <sc-for list="{{bars}}" as="b" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #9fb0c6">{{b.label}}</span><span>{{b.value}}</span></div>
+            <div style="height: 6px; border-radius: 3px; background: #1a2230"><div style="{{b.fill}}"></div></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { t: 0 }; }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ t: this.state.t + 1 }), 100); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const t = this.state.t;
+    const C = 1068.14, ARC = C * 0.75;
+    const speed = 77 + Math.sin(t / 25) * 4;
+    const rpm = 1180 + Math.sin(t / 25) * 90 + Math.sin(t / 3) * 6;
+    const dash = (f) => (ARC * f).toFixed(1) + ' ' + C.toFixed(1);
+    const blink = Math.floor(t / 5) % 2 === 0;
+    const bar = (label, value, pct, color) => ({ label, value, fill: 'width: ' + pct + '%; height: 100%; border-radius: 3px; background: ' + color });
+    return {
+      rpmDash: dash(rpm / 2500), rpmColor: rpm > 1500 ? '#ffb000' : '#2fd37a', rpmText: String(Math.round(rpm / 10) * 10),
+      spdDash: dash(speed / 125), spdColor: '#4cc9f0', spdText: String(Math.round(speed)),
+      blinkLeft: blink ? '#2fd37a' : '#1c2a1f',
+      bars: [bar('Drivstoff', '64 %', 64, '#eef3fb'), bar('AdBlue', '81 %', 81, '#4cc9f0'), bar('Lufttrykk', '8,6 bar', 86, '#2fd37a'), bar('Kjølevæske', '84 °C', 55, '#2fd37a')]
+    };
+  }
+}
+</script>
+</body>
+</html>

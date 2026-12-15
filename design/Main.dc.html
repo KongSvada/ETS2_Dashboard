@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Knapper</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0f1113}
+a{color:#8b929b;text-decoration:none}a:hover{color:#e8e6e1}
+.btn{transition:background-color 120ms,border-color 120ms}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DECK</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="Main.dc.html" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">KNAPPER</a>
+      <a href="Dashboard.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">INSTRUMENTER</a>
+      <a href="PC.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">PC</a>
+      <a href="Media.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="Oppsett.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">OPPSETT</a>
+    </nav>
+    <div style="width: 260px; display: flex; justify-content: flex-end">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #14261b; border: 1px solid #1f4a2e; font-size: 15px; font-weight: 500; color: #7ee2a0">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #3ccf6e"></span>Førerhus · tilkoblet
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px">
+    <section aria-label="Kort status" style="height: 72px; flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+      <div style="background: #181b1f; border: 1px solid #23272d; border-radius: 12px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center">
+        <span style="font-size: 13px; color: #8b929b; font-weight: 500">Fart</span>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1">72 <span style="font-size: 17px; color: #8b929b">km/t</span></span>
+      </div>
+      <div style="background: #181b1f; border: 1px solid #23272d; border-radius: 12px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center">
+        <span style="font-size: 13px; color: #8b929b; font-weight: 500">Gir</span>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1">A10</span>
+      </div>
+      <div style="background: #181b1f; border: 1px solid #23272d; border-radius: 12px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+        <span style="font-size: 13px; color: #8b929b; font-weight: 500">Drivstoff · 64 %</span>
+        <div style="height: 10px; border-radius: 5px; background: #2a2f36"><div style="width: 64%; height: 100%; border-radius: 5px; background: #f5a524"></div></div>
+      </div>
+      <div style="background: #181b1f; border: 1px solid #23272d; border-radius: 12px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center">
+        <span style="font-size: 13px; color: #8b929b; font-weight: 500">Til mål · Göteborg</span>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1">412 <span style="font-size: 17px; color: #8b929b">km</span></span>
+      </div>
+      <div style="background: #181b1f; border: 1px solid #23272d; border-radius: 12px; padding: 8px 16px; display: flex; align-items: center; gap: 12px">
+        <div style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 5px solid #e0362c; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px">80</div>
+        <span style="font-size: 13px; color: #8b929b; font-weight: 500">Fartsgrense</span>
+      </div>
+    </section>
+
+    <section aria-label="Knapper" style="flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px">
+      <sc-for list="{{buttons}}" as="b" hint-placeholder-count="18">
+        <button class="btn" type="button" onClick="{{b.press}}" aria-pressed="{{b.pressed}}" style="{{b.style}}">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>
+          <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: 0.02em">{{b.label}}</span>
+          <span style="{{b.keyStyle}}">{{b.key}}</span>
+        </button>
+      </sc-for>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: { naerlys: true, blinkv: true, cruise: true }, tick: true };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ tick: !this.state.tick }), 500);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const defs = [
+      { id: 'naerlys', label: 'Nærlys', key: 'L', toggle: true, color: '#3ccf6e', icon: 'M14 6c4 0 7 2.7 7 6s-3 6-7 6c-1.5 0-2-2.7-2-6s.5-6 2-6z M9 9 3 11 M9 12 3 14 M9 15 3 17' },
+      { id: 'fjernlys', label: 'Fjernlys', key: 'K', toggle: true, color: '#3b82f6', icon: 'M14 6c4 0 7 2.7 7 6s-3 6-7 6c-1.5 0-2-2.7-2-6s.5-6 2-6z M9 8H3 M9 12H3 M9 16H3' },
+      { id: 'lysblink', label: 'Lysblink', key: 'J', color: '#f5a524', icon: 'M13 2 4 14h7l-1 8 9-12h-7z' },
+      { id: 'varsellys', label: 'Varsellys', key: 'O', toggle: true, color: '#f5a524', icon: 'M7 19h10 M8 19v-6a4 4 0 0 1 8 0v6 M12 3v2 M4.5 6.5 6 8 M19.5 6.5 18 8' },
+      { id: 'visker', label: 'Vindusvisker', key: 'P', toggle: true, color: '#3ccf6e', icon: 'M3 18a10 10 0 0 1 18 0 M12 18 8 8' },
+      { id: 'horn', label: 'Horn', key: 'H', color: '#f5a524', icon: 'M3 10v4h4l6 5V5l-6 5z M16 8.5a5 5 0 0 1 0 7 M19 5.5a9 9 0 0 1 0 13' },
+      { id: 'blinkv', label: 'Blinklys V', key: '[', toggle: true, blink: true, color: '#3ccf6e', icon: 'M11 5 4 12l7 7 M4 12h16' },
+      { id: 'nodblink', label: 'Nødblink', key: 'F', toggle: true, blink: true, color: '#ef4444', icon: 'M12 3 2 20h20z M12 9v5 M12 17h.01' },
+      { id: 'blinkh', label: 'Blinklys H', key: ']', toggle: true, blink: true, color: '#3ccf6e', icon: 'M13 5l7 7-7 7 M20 12H4' },
+      { id: 'motorbrems', label: 'Motorbrems', key: 'B', toggle: true, color: '#f5a524', icon: 'M4 16a8 8 0 1 1 16 0 M12 16l4-5 M9 20h6' },
+      { id: 'retarder', label: 'Retarder', key: '; / ’', color: '#f5a524', icon: 'M4 12h16 M8 8l-4 4 4 4 M16 8l4 4-4 4' },
+      { id: 'pbrems', label: 'Parkeringsbrems', key: 'Space', toggle: true, color: '#ef4444', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M10 16V8h3a2.5 2.5 0 0 1 0 5h-3' },
+      { id: 'cruise', label: 'Cruise control', key: 'C', toggle: true, color: '#3ccf6e', icon: 'M5 17a8 8 0 1 1 14 0 M12 13l4-4 M12 13h.01' },
+      { id: 'diff', label: 'Difflås', key: 'V', toggle: true, color: '#f5a524', icon: 'M7 4v16 M17 4v16 M7 12h10' },
+      { id: 'henger', label: 'Hengerkobling', key: 'T', color: '#f5a524', icon: 'M3 17h8 M11 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M15 17h6 M13 15V7 M10 7h6' },
+      { id: 'kamera', label: 'Kamera', key: '1–8', color: '#f5a524', icon: 'M3 8h4l2-3h6l2 3h4v11H3z M12 10a3 3 0 1 0 0 6 3 3 0 1 0 0-6' },
+      { id: 'kart', label: 'Kart', key: 'M', color: '#f5a524', icon: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14' },
+      { id: 'motor', label: 'Motor start/stopp', key: 'E', toggle: true, color: '#3ccf6e', icon: 'M12 3v8 M6.5 6.5a8 8 0 1 0 11 0' }
+    ];
+    const on = this.state.on;
+    const buttons = defs.map((d) => {
+      const active = !!on[d.id];
+      const lit = active && (!d.blink || this.state.tick);
+      const base = 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; cursor: pointer; font-family: inherit; padding: 8px; min-height: 44px; ';
+      const style = base + (active
+        ? 'background: ' + (lit ? d.color + '26' : '#181b1f') + '; border: 2px solid ' + d.color + '; color: ' + (lit ? d.color : '#e8e6e1') + ';'
+        : 'background: #181b1f; border: 2px solid #2a2f36; color: #e8e6e1;');
+      const keyStyle = 'font-size: 13px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #0f1113; border: 1px solid #2a2f36; color: #8b929b; font-variant-numeric: tabular-nums';
+      return {
+        ...d,
+        style,
+        keyStyle,
+        pressed: d.toggle ? String(active) : 'false',
+        press: () => {
+          if (!d.toggle) return;
+          const next = { ...this.state.on, [d.id]: !active };
+          if (d.id === 'blinkv' && !active) next.blinkh = false;
+          if (d.id === 'blinkh' && !active) next.blinkv = false;
+          this.setState({ on: next });
+        }
+      };
+    });
+    return { buttons };
+  }
+}
+</script>
+</body>
+</html>

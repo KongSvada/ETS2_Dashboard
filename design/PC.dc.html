@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>PC-kontroll</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0f1113}
+a{color:#8b929b;text-decoration:none}a:hover{color:#e8e6e1}
+.btn{transition:background-color 120ms,border-color 120ms}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DECK</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="Main.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">KNAPPER</a>
+      <a href="Dashboard.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">INSTRUMENTER</a>
+      <a href="PC.dc.html" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">PC</a>
+      <a href="Media.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="Oppsett.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">OPPSETT</a>
+    </nav>
+    <div style="width: 260px; display: flex; justify-content: flex-end">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #14261b; border: 1px solid #1f4a2e; font-size: 15px; font-weight: 500; color: #7ee2a0">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #3ccf6e"></span>Førerhus · tilkoblet
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; gap: 18px; padding: 18px 24px 20px; min-height: 0">
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: 0.02em">PC-kontroll</h1>
+          <span style="font-size: 15px; color: #8b929b">Side 1 av 2</span>
+        </div>
+        <button type="button" onClick="{{toggleEdit}}" aria-pressed="{{editing}}" style="{{editStyle}}">{{editLabel}}</button>
+      </div>
+      <section aria-label="PC-status" style="height: 100px; flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+        <sc-for list="{{stats}}" as="st" hint-placeholder-count="5">
+          <div style="background: #14171a; border: 1px solid #23272d; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: space-between">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #8b929b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{st.icon}}"></path></svg>{{st.label}}</div>
+            <div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1; color: {{st.color}}">{{st.value}}</span><span style="font-size: 13px; color: #8b929b">{{st.sub}}</span></div>
+            <div style="height: 6px; border-radius: 3px; background: #2a2f36"><div style="{{st.bar}}"></div></div>
+          </div>
+        </sc-for>
+      </section>
+      <section aria-label="PC-knapper" style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px">
+        <sc-for list="{{keys}}" as="k" hint-placeholder-count="15">
+          <button type="button" onClick="{{k.press}}" aria-pressed="{{k.pressed}}" style="{{k.style}}">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.icon}}"></path></svg>
+            <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.1; text-align: center">{{k.label}}</span>
+            <span style="font-size: 13px; color: {{k.subColor}}">{{k.sub}}</span>
+          </button>
+        </sc-for>
+      </section>
+    </div>
+    <aside aria-label="Legg til handling" style="{{panelStyle}}">
+      <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600">Legg til handling</h2>
+      <p style="margin: 0; font-size: 14px; color: #8b929b; line-height: 1.4">Trykk på en tom rute, og velg hva den skal gjøre.</p>
+      <div style="display: flex; flex-direction: column; gap: 14px; overflow-y: auto">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 14px; font-weight: 600; color: #8b929b">Status (vises live)</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Diskplass</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">GPU-bruk</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">GPU-temperatur</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">CPU-bruk</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Minne (RAM)</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Ping</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">FPS i spillet</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Nettverk opp/ned</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Klokke</button></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 14px; font-weight: 600; color: #8b929b">Lyd</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Demp mikrofon</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Volum opp</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Volum ned</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Bytt lydkilde</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Demp et program</button></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 14px; font-weight: 600; color: #8b929b">Discord</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Demp mikrofon</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Demp lyd</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Start/stopp stream</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Push-to-talk</button></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 14px; font-weight: 600; color: #8b929b">Musikk</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Spill/pause</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Neste låt</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Forrige låt</button></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 14px; font-weight: 600; color: #8b929b">Opptak</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Skjermbilde</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Lagre siste 30 s</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Start/stopp opptak</button></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 14px; font-weight: 600; color: #8b929b">Programmer</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Åpne program</button><button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Egen tastekombinasjon</button></div>
+          </div>
+      </div>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { on: { mic: true, live: false, deaf: false, src: false, play: true }, editing: true, vol: 65, t: 0 }; }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ t: this.state.t + 1 }), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const on = this.state.on, vol = this.state.vol, edit = this.state.editing;
+    const t = this.state.t;
+    const bar = (pct, c) => 'width: ' + pct + '%; height: 100%; border-radius: 3px; background: ' + c;
+    const gpu = Math.round(62 + Math.sin(t / 3) * 8), ping = Math.round(14 + Math.abs(Math.sin(t * 1.7)) * 6), cpu = Math.round(24 + Math.sin(t / 2) * 6);
+    const stats = [
+      { label: 'Disk C: · 1 TB', value: '212 GB', sub: 'ledig', color: '#e8e6e1', bar: bar(79, '#f5a524'), icon: 'M4 6h16v12H4z M4 14h16 M16 16h.01' },
+      { label: 'GPU · GTX', value: gpu + ' %', sub: '67 °C', color: '#e8e6e1', bar: bar(gpu, '#3ccf6e'), icon: 'M3 7h18v10H3z M7 17v3 M17 17v3 M8 11a2 2 0 1 0 0 .1 M14 10h4 M14 13h4' },
+      { label: 'CPU', value: cpu + ' %', sub: '58 °C', color: '#e8e6e1', bar: bar(cpu, '#3ccf6e'), icon: 'M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4' },
+      { label: 'Minne', value: '9,8 GB', sub: 'av 16 GB', color: '#e8e6e1', bar: bar(61, '#3b82f6'), icon: 'M3 8h18v8H3z M7 8v8 M11 8v8 M15 8v8' },
+      { label: 'Ping 8.8.8.8', value: ping + ' ms', sub: 'god', color: '#3ccf6e', bar: bar(Math.min(100, ping), '#3ccf6e'), icon: 'M2 9a15 15 0 0 1 20 0 M5 12.5a10 10 0 0 1 14 0 M8.5 16a5 5 0 0 1 7 0 M12 19.5h.01' }
+    ];
+    const mic = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3';
+    const micOff = 'M3 3l18 18 M9 9v3a3 3 0 0 0 5 2.2 M15 10V6a3 3 0 0 0-6 0 M5 11a7 7 0 0 0 11 5.7 M19 11a7 7 0 0 1-.5 2.6 M12 18v3';
+    const head = 'M4 15v-3a8 8 0 0 1 16 0v3 M4 15h3v5H4z M17 15h3v5h-3z';
+    const spk = 'M4 9v6h4l5 4V5L8 9z M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12';
+    const defs = [
+      { id: 'mic', label: on.mic ? 'Mikrofon av' : 'Mikrofon på', sub: 'Windows', toggle: true, color: '#ef4444', icon: on.mic ? micOff : mic },
+      { id: 'deaf', label: 'Discord: demp lyd', sub: on.deaf ? 'Dempet' : 'Hører alt', toggle: true, color: '#ef4444', icon: head },
+      { id: 'live', label: on.live ? 'Stream på' : 'Discord-stream', sub: on.live ? 'Sender nå' : 'Start/stopp', toggle: true, color: '#a855f7', icon: 'M3 6h18v12H3z M10 9.5v5l4.5-2.5z' },
+      { id: 'down', label: 'Volum ned', sub: vol + ' %', icon: 'M4 9v6h4l5 4V5L8 9z M16 12h5', press: () => this.setState({ vol: Math.max(0, vol - 5) }) },
+      { id: 'up', label: 'Volum opp', sub: vol + ' %', icon: 'M4 9v6h4l5 4V5L8 9z M16 12h5 M18.5 9.5v5', press: () => this.setState({ vol: Math.min(100, vol + 5) }) },
+      { id: 'src', label: on.src ? 'Høyttalere' : 'Hodetelefoner', sub: 'Bytt lydkilde', toggle: true, color: '#3b82f6', alwaysLit: true, icon: on.src ? spk : head },
+      { id: 'play', label: on.play ? 'Pause' : 'Spill av', sub: 'Spotify', toggle: true, color: '#22c55e', icon: on.play ? 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z' : 'M8 5v14l11-7z' },
+      { id: 'next', label: 'Neste låt', sub: 'Spotify', icon: 'M5 5v14l10-7z M17 5v14' },
+      { id: 'shot', label: 'Skjermbilde', sub: 'Lagres i Bilder', icon: 'M3 8h4l2-3h6l2 3h4v11H3z M12 10a3 3 0 1 0 0 6 3 3 0 1 0 0-6' },
+      { id: 'clip', label: 'Lagre klipp', sub: 'Siste 30 sek', icon: 'M4 6h16v12H4z M4 10h16 M8 6l2 4 M13 6l2 4' },
+      { id: 'ptt', label: 'Push-to-talk', sub: 'Hold inne', icon: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M8 21h8' },
+      { id: 'app', label: 'Demp spill', sub: 'Kun ETS2', icon: 'M4 9v6h4l5 4V5L8 9z M16 9l5 6 M21 9l-5 6' },
+      { id: 'ets', label: 'Start ETS2', sub: 'Åpne program', icon: 'M2 6h11v10H2z M13 9h4l4 4v3h-8z M6 18a2 2 0 1 0 0 .1 M17 18a2 2 0 1 0 0 .1' },
+      { id: 'e1', empty: true },
+      { id: 'e2', empty: true }
+    ];
+    const keys = defs.map((d) => {
+      if (d.empty) return { label: edit ? 'Legg til' : '', sub: '', subColor: '#5b636d', icon: edit ? 'M12 5v14 M5 12h14' : '', pressed: 'false', press: () => this.setState({ editing: true }),
+        style: 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 16px; cursor: pointer; font-family: inherit; padding: 8px; background: transparent; color: #5b636d; border: 2px dashed ' + (edit ? '#3a4048' : '#1d2126') + ';' };
+      const active = d.toggle && (d.alwaysLit || on[d.id]);
+      const style = 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 16px; cursor: pointer; font-family: inherit; padding: 8px; min-height: 44px; ' +
+        (active ? 'background: ' + d.color + '26; border: 2px solid ' + d.color + '; color: ' + d.color + ';' : 'background: #181b1f; border: 2px solid #2a2f36; color: #e8e6e1;') +
+        (edit ? ' outline: 1px dashed #3a4048; outline-offset: 3px;' : '');
+      return { ...d, style, subColor: active ? '#e8e6e1' : '#8b929b', pressed: d.toggle ? String(!!on[d.id]) : 'false',
+        press: d.press || (() => { if (d.toggle) this.setState({ on: { ...on, [d.id]: !on[d.id] } }); }) };
+    });
+    return {
+      stats,
+      keys,
+      editing: String(edit),
+      editLabel: edit ? 'Ferdig' : 'Rediger',
+      toggleEdit: () => this.setState({ editing: !edit }),
+      editStyle: 'min-height: 44px; padding: 0 20px; border-radius: 10px; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; ' + (edit ? 'background: #f5a524; color: #14171a; border: none;' : 'background: transparent; color: #e8e6e1; border: 1px solid #2a2f36;'),
+      panelStyle: 'width: 340px; flex: none; box-sizing: border-box; background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 18px; flex-direction: column; gap: 12px; display: ' + (edit ? 'flex' : 'none')
+    };
+  }
+}
+</script>
+</body>
+</html>

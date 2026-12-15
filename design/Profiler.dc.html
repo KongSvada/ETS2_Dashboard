@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Profiler</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0f1113}
+a{color:#8b929b;text-decoration:none}a:hover{color:#e8e6e1}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DECK</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="Main.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">KNAPPER</a>
+      <a href="Dashboard.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">INSTRUMENTER</a>
+      <a href="PC.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">PC</a>
+      <a href="Media.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="Oppsett.dc.html" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">OPPSETT</a>
+    </nav>
+    <div style="width: 260px; display: flex; justify-content: flex-end">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #14261b; border: 1px solid #1f4a2e; font-size: 15px; font-weight: 500; color: #7ee2a0">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #3ccf6e"></span>Førerhus · tilkoblet
+      </div>
+    </div>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+    <nav aria-label="Oppsett" style="height: 44px; flex: none; display: flex; gap: 6px; padding: 14px 24px 0">
+      <a href="Oppsett.dc.html" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Generelt</a>
+      <a href="Profiler.dc.html" aria-current="page" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px; background: #2a2f36; color: #e8e6e1">Profiler</a>
+      <a href="Nettbrett.dc.html" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Nettbrett</a>
+      <a href="Hjelp.dc.html" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Hjelp</a>
+    </nav>
+    <main style="flex: 1; display: flex; gap: 18px; padding: 16px 24px 20px; min-height: 0">
+      <section style="width: 470px; flex: none; background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 600">Spill</h2>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 12px; border: 1px solid #f5a524; background: #1d2228">
+          <span style="width: 52px; height: 44px; flex: none; border-radius: 10px; background: #2a2f36; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">ETS2</span>
+          <div style="flex: 1; min-width: 0"><div style="font-size: 18px; font-weight: 600">Euro Truck Simulator 2</div><div style="font-size: 14px; color: #8b929b">3 lastebilprofiler</div></div>
+          <span style="font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #3ccf6e22; color: #3ccf6e">Kjører nå</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 12px; border: 1px solid #23272d; background: transparent">
+          <span style="width: 52px; height: 44px; flex: none; border-radius: 10px; background: #2a2f36; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">ATS</span>
+          <div style="flex: 1; min-width: 0"><div style="font-size: 18px; font-weight: 600">American Truck Simulator</div><div style="font-size: 14px; color: #8b929b">Klar, ingen oppsett</div></div>
+          <span style="font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #3ccf6e22; color: #3ccf6e">Klar</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 12px; border: 1px solid #23272d; background: transparent">
+          <span style="width: 52px; height: 44px; flex: none; border-radius: 10px; background: #2a2f36; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">FS25</span>
+          <div style="flex: 1; min-width: 0"><div style="font-size: 18px; font-weight: 600">Farming Simulator 25</div><div style="font-size: 14px; color: #8b929b">Trenger telemetri-mod</div></div>
+          <button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 10px; background: #f5a524; border: none; color: #14171a; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Installer mod</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 12px; border: 1px solid #23272d; background: transparent">
+          <span style="width: 52px; height: 44px; flex: none; border-radius: 10px; background: #2a2f36; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">BNG</span>
+          <div style="flex: 1; min-width: 0"><div style="font-size: 18px; font-weight: 600">BeamNG.drive</div><div style="font-size: 14px; color: #8b929b">Slå på OutGauge i spillet</div></div>
+          <button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 10px; background: #f5a524; border: none; color: #14171a; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Vis hvordan</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 12px; border: 1px solid #23272d; background: transparent">
+          <span style="width: 52px; height: 44px; flex: none; border-radius: 10px; background: #2a2f36; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">AC</span>
+          <div style="flex: 1; min-width: 0"><div style="font-size: 18px; font-weight: 600">Assetto Corsa</div><div style="font-size: 14px; color: #8b929b">Klar, ingen oppsett</div></div>
+          <span style="font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #3ccf6e22; color: #3ccf6e">Klar</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 12px; border: 1px solid #23272d; background: transparent">
+          <span style="width: 52px; height: 44px; flex: none; border-radius: 10px; background: #2a2f36; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">FH5</span>
+          <div style="flex: 1; min-width: 0"><div style="font-size: 18px; font-weight: 600">Forza Horizon 5</div><div style="font-size: 14px; color: #8b929b">Slå på Data Out i spillet</div></div>
+          <button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 10px; background: #f5a524; border: none; color: #14171a; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Vis hvordan</button>
+        </div>
+        <p style="margin: auto 0 0; font-size: 14px; color: #8b929b">Profilen byttes av seg selv når et spill starter.</p>
+      </section>
+      <section style="flex: 1; min-width: 0; background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 600">Lastebilprofiler · ETS2</h2>
+          <button type="button" onClick="{{toggleAuto}}" aria-pressed="{{auto}}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; background: transparent; border: none; color: #e8e6e1; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Bytt etter lastebil
+            <span style="{{track}}"><span style="{{knob}}"></span></span>
+          </button>
+        </div>
+        <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px">
+        <div style="background: #181b1f; border: 2px solid #f5a524; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 600">Langtransport</span><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #f5a52422; color: #f5a524">I bruk nå</span></div>
+          <div style="font-size: 15px; color: #c7ccd2">Lastebil-panel · 18 knapper</div>
+          <div style="font-size: 14px; color: #8b929b">Kobles til: lastebilen i garasje 1</div>
+          <button type="button" style="margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 10px; background: transparent; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Rediger</button>
+        </div>
+        <div style="background: #181b1f; border: 2px solid #23272d; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 600">Tømmerbil</span></div>
+          <div style="font-size: 15px; color: #c7ccd2">Lastebil-panel · kran-knapper</div>
+          <div style="font-size: 14px; color: #8b929b">Kobles til: lastebilen i garasje 2</div>
+          <button type="button" style="margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 10px; background: transparent; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Rediger</button>
+        </div>
+        <div style="background: #181b1f; border: 2px solid #23272d; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 600">Amerikaner</span></div>
+          <div style="font-size: 15px; color: #c7ccd2">Panel med mph · 16 knapper</div>
+          <div style="font-size: 14px; color: #8b929b">Kobles til: ATS-lastebiler</div>
+          <button type="button" style="margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 10px; background: transparent; border: 1px solid #2a2f36; color: #e8e6e1; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Rediger</button>
+        </div>
+          <button type="button" style="border: 2px dashed #3a4048; border-radius: 14px; background: transparent; color: #8b929b; font-family: inherit; font-size: 18px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg>Ny profil
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { auto: true }; }
+  renderVals() {
+    const on = this.state.auto;
+    return {
+      auto: String(on),
+      toggleAuto: () => this.setState({ auto: !on }),
+      track: 'width: 52px; height: 30px; border-radius: 15px; position: relative; display: inline-block; background: ' + (on ? '#f5a524' : '#3a4048'),
+      knob: 'position: absolute; top: 3px; left: ' + (on ? '25px' : '3px') + '; width: 24px; height: 24px; border-radius: 50%; background: #fff'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Instrumenter – klassisk 90-tall</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0f1113}
+a{color:#8b929b;text-decoration:none}a:hover{color:#e8e6e1}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DECK</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="Main.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">KNAPPER</a>
+      <a href="Dashboard.dc.html" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">INSTRUMENTER</a>
+      <a href="PC.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">PC</a>
+      <a href="Media.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="Oppsett.dc.html" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">OPPSETT</a>
+    </nav>
+    <div style="width: 260px; display: flex; justify-content: flex-end">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #14261b; border: 1px solid #1f4a2e; font-size: 15px; font-weight: 500; color: #7ee2a0">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #3ccf6e"></span>Førerhus · tilkoblet
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; align-items: center; padding: 14px 20px; background: #0f1113">
+    <div style="flex: 1; background: #1a1b1c; border: 1px solid #2c2d2f; border-radius: 26px; padding: 22px 20px; display: flex; gap: 14px; align-items: stretch">
+      <div style="width: 224px; flex: none; box-sizing: border-box; background: #121314; border: 3px solid #070707; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; justify-content: center">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <div style="width: 96px; height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"></div>
+            <div style="width: 96px; height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"><svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Oljetrykk">
+<path d="M21.0 42.5A32 32 0 0 1 79.0 42.5" fill="none" stroke="#f1f1f1" stroke-width="2"></path>
+<path d="M23.7 43.7A29 29 0 0 1 29.5 35.5" fill="none" stroke="#e2231a" stroke-width="5"></path>
+<path d="M21.0 42.5L27.3 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M32.8 29.0L36.6 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M50.0 24.0L50.0 31.0" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M67.2 29.0L63.4 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M79.0 42.5L72.7 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<text x="11.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">0</text>
+<text x="89.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">4</text>
+<g transform="translate(10 76) scale(0.75)" fill="none" stroke="#d8d8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 10h4l3-3h7l8 4-6 8H4z"></path></g>
+<g transform="rotate({{oilA}} 50 56)"><path d="M46 53.5 L78 56 L46 58.5Z" fill="#ef2a1f"></path></g>
+<circle cx="50" cy="56" r="8" fill="#0a0a0a" stroke="#333" stroke-width="1.5"></circle>
+</svg></div>
+            <div style="width: 96px; height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"><svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Kjølevæske">
+<path d="M21.0 42.5A32 32 0 0 1 79.0 42.5" fill="none" stroke="#f1f1f1" stroke-width="2"></path>
+<path d="M71.6 36.6A29 29 0 0 1 76.3 43.7" fill="none" stroke="#e2231a" stroke-width="5"></path>
+<path d="M21.0 42.5L27.3 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M32.8 29.0L36.6 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M50.0 24.0L50.0 31.0" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M67.2 29.0L63.4 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M79.0 42.5L72.7 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<text x="11.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">60</text>
+<text x="50.0" y="17.0" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">80</text>
+<text x="73.1" y="23.7" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">100</text>
+<text x="89.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">120</text>
+<g transform="translate(10 76) scale(0.75)" fill="none" stroke="#d8d8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 0v14 M6 3h3 M6 7h3 M0 18c3 2 5-2 8 0s5 2 8 0"></path></g>
+<g transform="rotate({{tempA}} 50 56)"><path d="M46 53.5 L78 56 L46 58.5Z" fill="#ef2a1f"></path></g>
+<circle cx="50" cy="56" r="8" fill="#0a0a0a" stroke="#333" stroke-width="1.5"></circle>
+</svg></div>
+            <div style="width: 96px; height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"><svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Turbotrykk">
+<path d="M21.0 42.5A32 32 0 0 1 79.0 42.5" fill="none" stroke="#f1f1f1" stroke-width="2"></path>
+<path d="M21.0 42.5L27.3 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M32.8 29.0L36.6 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M50.0 24.0L50.0 31.0" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M67.2 29.0L63.4 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M79.0 42.5L72.7 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<text x="11.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">0</text>
+<text x="89.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">2</text>
+<g transform="translate(10 76) scale(0.75)" fill="none" stroke="#d8d8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 1 0 0-16 M10 10l5-4 M18 10h6"></path></g>
+<g transform="rotate({{boostA}} 50 56)"><path d="M46 53.5 L78 56 L46 58.5Z" fill="#ef2a1f"></path></g>
+<circle cx="50" cy="56" r="8" fill="#0a0a0a" stroke="#333" stroke-width="1.5"></circle>
+</svg></div>
+          </div>
+          <div style="height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"></div>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+        <div style="height: 58px; box-sizing: border-box; border-radius: 10px; background: #0d0d0e; border: 3px solid #070707; display: flex; align-items: center; justify-content: space-between; padding: 0 18px">
+          <svg width="40" height="34" viewBox="0 0 24 20" role="img" aria-label="Blinklys venstre"><path d="M0 10 10 1v5h14v8H10v5z" fill="{{blinkL}}"></path></svg>
+          <div style="display: flex; gap: 14px">
+            <sc-for list="{{lamps}}" as="l" hint-placeholder-count="5"><span role="img" aria-label="{{l.label}}" style="{{l.style}}">{{l.text}}</span></sc-for>
+          </div>
+          <svg width="40" height="34" viewBox="0 0 24 20" role="img" aria-label="Blinklys høyre"><path d="M24 10 14 1v5H0v8h14v5z" fill="#102414"></path></svg>
+        </div>
+        <div style="flex: 1; position: relative; box-sizing: border-box; border-radius: 18px; background: #121314; border: 3px solid #070707; display: flex; align-items: center; justify-content: space-around; padding: 14px 6px">
+          <svg width="330" height="330" viewBox="0 0 330 330" role="img" aria-label="Turtallsmåler">
+<circle cx="165.0" cy="165.0" r="163.0" fill="#050505"></circle>
+<rect x="52.5" y="263.5" width="20" height="8" fill="#f4f4f4" transform="rotate(135.0 62.5 267.5)"></rect>
+<rect x="38.5" y="250.6" width="12" height="4" fill="#f4f4f4" transform="rotate(144.0 44.5 252.6)"></rect>
+<rect x="26.2" y="230.6" width="12" height="4" fill="#f4f4f4" transform="rotate(153.0 32.2 232.6)"></rect>
+<rect x="17.3" y="209.0" width="12" height="4" fill="#f4f4f4" transform="rotate(162.0 23.3 211.0)"></rect>
+<rect x="11.8" y="186.3" width="12" height="4" fill="#f4f4f4" transform="rotate(171.0 17.8 188.3)"></rect>
+<rect x="10.0" y="161.0" width="20" height="8" fill="#f4f4f4" transform="rotate(180.0 20.0 165.0)"></rect>
+<rect x="11.8" y="139.7" width="12" height="4" fill="#f4f4f4" transform="rotate(189.0 17.8 141.7)"></rect>
+<rect x="17.3" y="117.0" width="12" height="4" fill="#f4f4f4" transform="rotate(198.0 23.3 119.0)"></rect>
+<rect x="26.2" y="95.4" width="12" height="4" fill="#f4f4f4" transform="rotate(207.0 32.2 97.4)"></rect>
+<rect x="38.5" y="75.4" width="12" height="4" fill="#f4f4f4" transform="rotate(216.0 44.5 77.4)"></rect>
+<rect x="52.5" y="58.5" width="20" height="8" fill="#f4f4f4" transform="rotate(225.0 62.5 62.5)"></rect>
+<rect x="71.4" y="42.5" width="12" height="4" fill="#f4f4f4" transform="rotate(234.0 77.4 44.5)"></rect>
+<rect x="91.4" y="30.2" width="12" height="4" fill="#f4f4f4" transform="rotate(243.0 97.4 32.2)"></rect>
+<rect x="113.0" y="21.3" width="12" height="4" fill="#f4f4f4" transform="rotate(252.0 119.0 23.3)"></rect>
+<rect x="135.7" y="15.8" width="12" height="4" fill="#f4f4f4" transform="rotate(261.0 141.7 17.8)"></rect>
+<rect x="155.0" y="16.0" width="20" height="8" fill="#f4f4f4" transform="rotate(270.0 165.0 20.0)"></rect>
+<rect x="182.3" y="15.8" width="12" height="4" fill="#f4f4f4" transform="rotate(279.0 188.3 17.8)"></rect>
+<rect x="205.0" y="21.3" width="12" height="4" fill="#f4f4f4" transform="rotate(288.0 211.0 23.3)"></rect>
+<rect x="226.6" y="30.2" width="12" height="4" fill="#f4f4f4" transform="rotate(297.0 232.6 32.2)"></rect>
+<rect x="246.6" y="42.5" width="12" height="4" fill="#f4f4f4" transform="rotate(306.0 252.6 44.5)"></rect>
+<rect x="257.5" y="58.5" width="20" height="8" fill="#f4f4f4" transform="rotate(315.0 267.5 62.5)"></rect>
+<rect x="279.5" y="75.4" width="12" height="4" fill="#f4f4f4" transform="rotate(324.0 285.5 77.4)"></rect>
+<rect x="291.8" y="95.4" width="12" height="4" fill="#f4f4f4" transform="rotate(333.0 297.8 97.4)"></rect>
+<rect x="300.7" y="117.0" width="12" height="4" fill="#f4f4f4" transform="rotate(342.0 306.7 119.0)"></rect>
+<rect x="306.2" y="139.7" width="12" height="4" fill="#f4f4f4" transform="rotate(351.0 312.2 141.7)"></rect>
+<rect x="300.0" y="161.0" width="20" height="8" fill="#f4f4f4" transform="rotate(360.0 310.0 165.0)"></rect>
+<rect x="306.2" y="186.3" width="12" height="4" fill="#f4f4f4" transform="rotate(369.0 312.2 188.3)"></rect>
+<rect x="300.7" y="209.0" width="12" height="4" fill="#f4f4f4" transform="rotate(378.0 306.7 211.0)"></rect>
+<rect x="291.8" y="230.6" width="12" height="4" fill="#f4f4f4" transform="rotate(387.0 297.8 232.6)"></rect>
+<rect x="279.5" y="250.6" width="12" height="4" fill="#f4f4f4" transform="rotate(396.0 285.5 252.6)"></rect>
+<rect x="257.5" y="263.5" width="20" height="8" fill="#f4f4f4" transform="rotate(405.0 267.5 267.5)"></rect>
+<path d="M165.0 81.0A84 84 0 0 1 228.9 110.4" fill="none" stroke="#3bc46a" stroke-width="12"></path>
+<path d="M228.9 110.4A84 84 0 0 1 248.7 158.4" fill="none" stroke="#2f7fe0" stroke-width="12"></path>
+<path d="M248.7 158.4A84 84 0 0 1 246.7 184.6" fill="none" stroke="#e2386a" stroke-width="12"></path>
+<text x="85.1" y="254.9" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">0</text>
+<text x="52.0" y="175.0" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">5</text>
+<text x="85.1" y="95.1" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">10</text>
+<text x="165.0" y="62.0" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">15</text>
+<text x="244.9" y="95.1" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">20</text>
+<text x="278.0" y="175.0" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">25</text>
+<text x="244.9" y="254.9" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 28px">30</text>
+<text x="159.0" y="139.0" text-anchor="middle" fill="#e6e6e6" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 15px">r/min x100</text>
+<g transform="rotate({{rpmA}} 165.0 165.0)"><path d="M147.0 161.5 L297.0 165.0 L147.0 168.5Z" fill="#ef2a1f"></path></g>
+<circle cx="165.0" cy="165.0" r="22" fill="#0a0a0a" stroke="#2a2a2a" stroke-width="2"></circle>
+</svg>
+          <svg width="330" height="330" viewBox="0 0 330 330" role="img" aria-label="Speedometer">
+<circle cx="165.0" cy="165.0" r="163.0" fill="#050505"></circle>
+<rect x="52.5" y="263.5" width="20" height="8" fill="#f4f4f4" transform="rotate(135.0 62.5 267.5)"></rect>
+<rect x="35.8" y="246.8" width="12" height="4" fill="#f4f4f4" transform="rotate(145.8 41.8 248.8)"></rect>
+<rect x="22.3" y="222.2" width="12" height="4" fill="#f4f4f4" transform="rotate(156.6 28.3 224.2)"></rect>
+<rect x="13.6" y="195.5" width="12" height="4" fill="#f4f4f4" transform="rotate(167.4 19.6 197.5)"></rect>
+<rect x="10.1" y="165.6" width="20" height="8" fill="#f4f4f4" transform="rotate(178.2 20.1 169.6)"></rect>
+<rect x="11.8" y="139.7" width="12" height="4" fill="#f4f4f4" transform="rotate(189.0 17.8 141.7)"></rect>
+<rect x="18.8" y="112.5" width="12" height="4" fill="#f4f4f4" transform="rotate(199.8 24.8 114.5)"></rect>
+<rect x="30.7" y="87.2" width="12" height="4" fill="#f4f4f4" transform="rotate(210.6 36.7 89.2)"></rect>
+<rect x="46.2" y="65.1" width="20" height="8" fill="#f4f4f4" transform="rotate(221.4 56.2 69.1)"></rect>
+<rect x="67.7" y="45.3" width="12" height="4" fill="#f4f4f4" transform="rotate(232.2 73.7 47.3)"></rect>
+<rect x="91.4" y="30.2" width="12" height="4" fill="#f4f4f4" transform="rotate(243.0 97.4 32.2)"></rect>
+<rect x="117.4" y="19.9" width="12" height="4" fill="#f4f4f4" transform="rotate(253.8 123.4 21.9)"></rect>
+<rect x="141.4" y="16.6" width="20" height="8" fill="#f4f4f4" transform="rotate(264.6 151.4 20.6)"></rect>
+<rect x="173.0" y="14.7" width="12" height="4" fill="#f4f4f4" transform="rotate(275.4 179.0 16.7)"></rect>
+<rect x="200.6" y="19.9" width="12" height="4" fill="#f4f4f4" transform="rotate(286.2 206.6 21.9)"></rect>
+<rect x="226.6" y="30.2" width="12" height="4" fill="#f4f4f4" transform="rotate(297.0 232.6 32.2)"></rect>
+<rect x="243.9" y="46.4" width="20" height="8" fill="#f4f4f4" transform="rotate(307.8 253.9 50.4)"></rect>
+<rect x="270.8" y="64.5" width="12" height="4" fill="#f4f4f4" transform="rotate(318.6 276.8 66.5)"></rect>
+<rect x="287.3" y="87.2" width="12" height="4" fill="#f4f4f4" transform="rotate(329.4 293.3 89.2)"></rect>
+<rect x="299.2" y="112.5" width="12" height="4" fill="#f4f4f4" transform="rotate(340.2 305.2 114.5)"></rect>
+<rect x="298.2" y="138.3" width="20" height="8" fill="#f4f4f4" transform="rotate(351.0 308.2 142.3)"></rect>
+<rect x="307.9" y="167.7" width="12" height="4" fill="#f4f4f4" transform="rotate(361.8 313.9 169.7)"></rect>
+<rect x="304.4" y="195.5" width="12" height="4" fill="#f4f4f4" transform="rotate(372.6 310.4 197.5)"></rect>
+<rect x="295.7" y="222.2" width="12" height="4" fill="#f4f4f4" transform="rotate(383.4 301.7 224.2)"></rect>
+<rect x="274.9" y="242.5" width="20" height="8" fill="#f4f4f4" transform="rotate(394.2 284.9 246.5)"></rect>
+<rect x="264.4" y="268.4" width="12" height="4" fill="#f4f4f4" transform="rotate(405.0 270.4 270.4)"></rect>
+<text x="85.1" y="255.9" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 31px">0</text>
+<text x="52.1" y="179.5" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 31px">20</text>
+<text x="80.2" y="101.3" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 31px">40</text>
+<text x="154.4" y="63.5" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 31px">60</text>
+<text x="234.3" y="86.7" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 31px">80</text>
+<text x="276.6" y="158.3" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 31px">100</text>
+<text x="258.5" y="239.5" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 31px">120</text>
+<text x="250.3" y="264.3" text-anchor="middle" fill="#f4f4f4" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 17px">125</text>
+<text x="96.1" y="182.5" text-anchor="middle" fill="#d0d0d0" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">10</text>
+<text x="101.3" y="141.0" text-anchor="middle" fill="#d0d0d0" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">20</text>
+<text x="129.2" y="109.8" text-anchor="middle" fill="#d0d0d0" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">30</text>
+<text x="169.9" y="100.2" text-anchor="middle" fill="#d0d0d0" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">40</text>
+<text x="208.8" y="115.4" text-anchor="middle" fill="#d0d0d0" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">50</text>
+<text x="232.1" y="150.1" text-anchor="middle" fill="#d0d0d0" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">60</text>
+<text x="231.5" y="192.0" text-anchor="middle" fill="#d0d0d0" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">70</text>
+<text x="207.1" y="225.9" text-anchor="middle" fill="#d0d0d0" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 14px">80</text>
+<text x="195.0" y="135.0" text-anchor="middle" fill="#d0d0d0" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 12px">km/h</text>
+<text x="195.0" y="149.0" text-anchor="middle" fill="#d0d0d0" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">mph</text>
+<rect x="135.0" y="235.0" width="60" height="24" rx="2" fill="#2f3b2b"></rect>
+<text x="165.0" y="253.0" text-anchor="middle" fill="#a9c79a" style="font-family: ui-monospace, monospace; font-size: 14px">48213</text>
+<g transform="rotate({{speedA}} 165.0 165.0)"><path d="M147.0 161.5 L297.0 165.0 L147.0 168.5Z" fill="#ef2a1f"></path></g>
+<circle cx="165.0" cy="165.0" r="22" fill="#0a0a0a" stroke="#2a2a2a" stroke-width="2"></circle>
+</svg>
+          <svg width="44" height="40" viewBox="0 0 24 22" role="img" aria-label="Nødblink" style="position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%)"><path d="M12 2 23 20H1z M12 8 18 18H6z" fill="{{hazard}}" fill-rule="evenodd"></path></svg>
+        </div>
+      </div>
+      <div style="width: 224px; flex: none; box-sizing: border-box; background: #121314; border: 3px solid #070707; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; justify-content: center">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <div style="width: 96px; height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"></div>
+            <div style="width: 96px; height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"></div>
+            <div style="width: 96px; height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"><svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Drivstoff">
+<path d="M21.0 42.5A32 32 0 0 1 79.0 42.5" fill="none" stroke="#f1f1f1" stroke-width="2"></path>
+<path d="M23.7 43.7A29 29 0 0 1 28.4 36.6" fill="none" stroke="#e2231a" stroke-width="5"></path>
+<path d="M21.0 42.5L27.3 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M32.8 29.0L36.6 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M50.0 24.0L50.0 31.0" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M67.2 29.0L63.4 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M79.0 42.5L72.7 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<text x="11.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">0</text>
+<text x="89.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">1</text>
+<g transform="translate(10 76) scale(0.75)" fill="none" stroke="#d8d8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 20V2h10v18 M0 9h10 M10 6l5 3v9a2 2 0 0 0 4 0V8l-3-4"></path></g>
+<g transform="rotate({{fuelA}} 50 56)"><path d="M46 53.5 L78 56 L46 58.5Z" fill="#ef2a1f"></path></g>
+<circle cx="50" cy="56" r="8" fill="#0a0a0a" stroke="#333" stroke-width="1.5"></circle>
+</svg></div>
+            <div style="width: 96px; height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"></div>
+            <div style="width: 96px; height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"><svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Lufttrykk krets 1">
+<path d="M21.0 42.5A32 32 0 0 1 79.0 42.5" fill="none" stroke="#f1f1f1" stroke-width="2"></path>
+<path d="M23.7 43.7A29 29 0 0 1 32.1 33.1" fill="none" stroke="#e2231a" stroke-width="5"></path>
+<path d="M50.0 27.0A29 29 0 0 1 76.3 43.7" fill="none" stroke="#2fc37a" stroke-width="5"></path>
+<path d="M21.0 42.5L27.3 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M32.8 29.0L36.6 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M50.0 24.0L50.0 31.0" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M67.2 29.0L63.4 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M79.0 42.5L72.7 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<text x="11.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">5</text>
+<text x="50.0" y="17.0" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">7</text>
+<text x="89.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">10</text>
+<g transform="translate(10 76) scale(0.75)" fill="none" stroke="#d8d8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2a9 9 0 0 0 0 16 M17 2a9 9 0 0 1 0 16 M8 6a5 5 0 0 0 0 8 M14 6a5 5 0 0 1 0 8 M24 18v-4"></path></g>
+<g transform="rotate({{air1A}} 50 56)"><path d="M46 53.5 L78 56 L46 58.5Z" fill="#ef2a1f"></path></g>
+<circle cx="50" cy="56" r="8" fill="#0a0a0a" stroke="#333" stroke-width="1.5"></circle>
+</svg></div>
+            <div style="width: 96px; height: 96px; border-radius: 6px; background: #1d1e1f; border: 2px solid #0b0b0b"><svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Lufttrykk krets 2">
+<path d="M21.0 42.5A32 32 0 0 1 79.0 42.5" fill="none" stroke="#f1f1f1" stroke-width="2"></path>
+<path d="M23.7 43.7A29 29 0 0 1 32.1 33.1" fill="none" stroke="#e2231a" stroke-width="5"></path>
+<path d="M50.0 27.0A29 29 0 0 1 76.3 43.7" fill="none" stroke="#2fc37a" stroke-width="5"></path>
+<path d="M21.0 42.5L27.3 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M32.8 29.0L36.6 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M50.0 24.0L50.0 31.0" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M67.2 29.0L63.4 34.9" stroke="#f1f1f1" stroke-width="2.5"></path>
+<path d="M79.0 42.5L72.7 45.4" stroke="#f1f1f1" stroke-width="2.5"></path>
+<text x="11.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">5</text>
+<text x="50.0" y="17.0" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">7</text>
+<text x="89.0" y="41.8" text-anchor="middle" fill="#f1f1f1" style="font-family: Arimo, Helvetica, Arial, sans-serif; font-size: 11px">10</text>
+<g transform="translate(10 76) scale(0.75)" fill="none" stroke="#d8d8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2a9 9 0 0 0 0 16 M17 2a9 9 0 0 1 0 16 M8 6a5 5 0 0 0 0 8 M14 6a5 5 0 0 1 0 8 M23 14h3v4h-3"></path></g>
+<g transform="rotate({{air2A}} 50 56)"><path d="M46 53.5 L78 56 L46 58.5Z" fill="#ef2a1f"></path></g>
+<circle cx="50" cy="56" r="8" fill="#0a0a0a" stroke="#333" stroke-width="1.5"></circle>
+</svg></div>
+          </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { t: 0 }; }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ t: this.state.t + 1 }), 100); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const t = this.state.t;
+    const small = (f) => (205 + 130 * f).toFixed(1);
+    const blink = Math.floor(t / 5) % 2 === 0;
+    const lamp = (label, text, color, on) => ({ label, text, style: 'min-width: 54px; height: 34px; padding: 0 6px; box-sizing: border-box; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: Arimo, sans-serif; font-size: 13px; font-weight: 700; background: ' + (on ? color : '#1a1b1c') + '; color: ' + (on ? '#fff' : '#3a3b3d') });
+    return {
+      speedA: (135 + 270 * (72 + Math.sin(t / 25) * 4) / 125).toFixed(1),
+      rpmA: (135 + 270 * (14.5 + Math.sin(t / 25) * 1.1 + Math.sin(t / 2.5) * 0.12) / 30).toFixed(1),
+      oilA: small(0.7), tempA: small(0.5), boostA: small(0.45), fuelA: small(0.62), air1A: small(0.85), air2A: small(0.8),
+      blinkL: blink ? '#36d460' : '#102414',
+      hazard: '#2a1212',
+      lamps: [lamp('Nærlys', 'LYS', '#2c9e4b', true), lamp('Fjernlys', 'FJERN', '#2f6bff', false), lamp('Parkeringsbrems', 'P', '#d92a22', false), lamp('Motorbrems', 'MB', '#d98a12', true), lamp('Lading', '− +', '#d92a22', false)]
+    };
+  }
+}
+</script>
+</body>
+</html>
