@@ -1,0 +1,16 @@
+bin/
+obj/
+build/
+dist/
+publish/
+apk-download/
+*.keystore
+*.keystore.b64
+HEMMELIG*
+web/apk/*.apk
+web/apk/version.txt
+android/.gradle/
+android/app/build/
+android/local.properties
+.vs/
+*.user
