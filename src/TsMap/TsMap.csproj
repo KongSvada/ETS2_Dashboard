@@ -7,6 +7,6 @@
     <NoWarn>CS1591;CS0618;CA1416;CS8632;CS0169;CS0414;CS0649;CS0168;CS0219;SYSLIB0001</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="native\libdeflate.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="libdeflate.dll" />
+    <None Include="native\libdeflate.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="libdeflate.dll" ExcludeFromSingleFile="true" />
   </ItemGroup>
 </Project>
