@@ -1,0 +1,56 @@
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DASHBOARD</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="#/knapper" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">KNAPPER</a>
+      <a href="#/instrumenter" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">INSTRUMENTER</a>
+      <a href="#/pc" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">PC</a>
+      <a href="#/media" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="#/oppsett" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">OPPSETT</a>
+    </nav>
+    <div style="min-width: 260px; display: flex; justify-content: flex-end; align-items: center; gap: 8px"><sc-if value="{{restWarn}}"><div style="{{restStyle}}">{{restText}}</div></sc-if>
+      <div style="{{pillStyle}}">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: {{connDot}}"></span>{{deviceName}} · {{connText}}
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; gap: 18px; padding: 18px 24px 20px; min-height: 0">
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: 0.02em">PC-kontroll</h1>
+          <button type="button" onClick="{{nextPage}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; background: transparent; border: 1px solid #2a2f36; color: #8b929b; font-family: inherit; font-size: 15px; cursor: pointer">Side {{pageNo}} av {{pageCount}} ›</button>
+        </div>
+        <button type="button" onClick="{{toggleEdit}}" aria-pressed="{{editing}}" style="{{editStyle}}">{{editLabel}}</button>
+      </div>
+      <section aria-label="PC-status" style="height: 100px; flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+        <sc-for list="{{stats}}" as="st" hint-placeholder-count="5">
+          <div style="background: #14171a; border: 1px solid #23272d; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: space-between">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #8b929b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{st.icon}}"></path></svg>{{st.label}}</div>
+            <div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1; color: {{st.color}}">{{st.value}}</span><span style="font-size: 13px; color: #8b929b">{{st.sub}}</span></div>
+            <div style="height: 6px; border-radius: 3px; background: #2a2f36"><div style="{{st.bar}}"></div></div>
+          </div>
+        </sc-for>
+      </section>
+      <section aria-label="PC-knapper" style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px">
+        <sc-for list="{{keys}}" as="k" hint-placeholder-count="15">
+          <button type="button" onPointerDown="{{k.down}}" onPointerUp="{{k.up}}" onPointerCancel="{{k.up}}" onContextMenu="{{noop}}" aria-pressed="{{k.pressed}}" style="{{k.style}}">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.icon}}"></path></svg>
+            <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.1; text-align: center">{{k.label}}</span>
+            <span style="font-size: 13px; color: {{k.subColor}}">{{k.sub}}</span>
+          </button>
+        </sc-for>
+      </section>
+    </div>
+    <aside aria-label="Legg til handling" style="{{panelStyle}}">
+      <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600">Legg til handling</h2>
+      <p style="margin: 0; font-size: 14px; color: #8b929b; line-height: 1.4">{{editHint}}</p>
+      <div onClick="{{chipClick}}" sc-html="{{catalogHtml}}" style="display: flex; flex-direction: column; gap: 14px; overflow-y: auto"></div>
+    </aside>
+  </main>
+</div>

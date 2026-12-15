@@ -1,0 +1,56 @@
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DASHBOARD</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="#/knapper" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">KNAPPER</a>
+      <a href="#/instrumenter" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">INSTRUMENTER</a>
+      <a href="#/pc" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">PC</a>
+      <a href="#/media" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="#/oppsett" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">OPPSETT</a>
+    </nav>
+    <div style="min-width: 260px; display: flex; justify-content: flex-end; align-items: center; gap: 8px"><sc-if value="{{restWarn}}"><div style="{{restStyle}}">{{restText}}</div></sc-if>
+      <div style="{{pillStyle}}">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: {{connDot}}"></span>{{deviceName}} · {{connText}}
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px">
+    <section aria-label="Kort status" style="height: 72px; flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+      <div style="background: #181b1f; border: 1px solid #23272d; border-radius: 12px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center">
+        <span style="font-size: 13px; color: #8b929b; font-weight: 500">Fart</span>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1">{{speed}} <span style="font-size: 17px; color: #8b929b">km/t</span></span>
+      </div>
+      <div style="background: #181b1f; border: 1px solid #23272d; border-radius: 12px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center">
+        <span style="font-size: 13px; color: #8b929b; font-weight: 500">Gir</span>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1">{{gear}}</span>
+      </div>
+      <div style="background: #181b1f; border: 1px solid #23272d; border-radius: 12px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+        <span style="font-size: 13px; color: #8b929b; font-weight: 500">Drivstoff · {{fuelPct}} %</span>
+        <div style="height: 10px; border-radius: 5px; background: #2a2f36"><div style="width: {{fuelPct}}%; height: 100%; border-radius: 5px; background: {{fuelColor}}"></div></div>
+      </div>
+      <div style="background: #181b1f; border: 1px solid #23272d; border-radius: 12px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center">
+        <span style="font-size: 13px; color: #8b929b; font-weight: 500">{{destLabel}}</span>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1">{{destKm}} <span style="font-size: 17px; color: #8b929b">km</span></span>
+      </div>
+      <div style="background: #181b1f; border: 1px solid #23272d; border-radius: 12px; padding: 8px 16px; display: flex; align-items: center; gap: 12px">
+        <div style="{{limitStyle}}">{{limit}}</div>
+        <span style="font-size: 13px; color: #8b929b; font-weight: 500">Fartsgrense</span>
+      </div>
+    </section>
+
+    <section aria-label="Knapper" style="flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px">
+      <sc-for list="{{buttons}}" as="b" hint-placeholder-count="18">
+        <button class="btn" type="button" onPointerDown="{{b.down}}" onPointerUp="{{b.up}}" onPointerCancel="{{b.up}}" onContextMenu="{{noop}}" aria-pressed="{{b.pressed}}" style="{{b.style}}">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>
+          <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: 0.02em">{{b.label}}</span>
+          <span style="{{b.keyStyle}}">{{b.key}}</span>
+        </button>
+      </sc-for>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETS2_Dashboard – kontrollpanel</title>
+<link rel="icon" href="/img/icon-192.png">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><img src="/img/icon-192.png" alt="" width="36" height="36"><h1>ETS2_Dashboard</h1><span id="ver"></span><span id="tel" class="pill"></span></header>
+<main>
+  <section id="par" class="card wide">
+    <h2>Par et nettbrett</h2>
+    <div class="pair">
+      <div id="qr" class="qr" role="img" aria-label="QR-kode for paring"></div>
+      <div>
+        <ol>
+          <li>Koble nettbrettet til samme Wi-Fi som denne PC-en.</li>
+          <li>Åpne kameraet på nettbrettet og skann QR-koden.</li>
+          <li>Last ned appen, installer den og trykk «Åpne appen».</li>
+          <li>Gi nettbrettet et navn, for eksempel «Førerhus».</li>
+        </ol>
+        <p>Kode: <b id="code" class="code"></b> <span id="exp" class="muted"></span></p>
+        <p class="muted">Adresse: <span id="addr"></span></p>
+        <button type="button" id="newcode">Lag ny kode</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Nettbrett</h2>
+    <table><thead><tr><th>Navn</th><th>ID</th><th>Sist sett</th><th></th></tr></thead><tbody id="devices"></tbody></table>
+  </section>
+
+  <section class="card">
+    <h2>Spillet</h2>
+    <dl id="game"></dl>
+    <button type="button" id="plugin">Installer telemetri-plugin på nytt</button>
+    <p id="pluginReport" class="muted"></p>
+    <label>Ekstra spillmappe (hvis spillet ikke ligger i Steam)<input id="extra" placeholder="D:\Spill\Euro Truck Simulator 2"></label>
+  </section>
+
+  <section class="card">
+    <h2>Innstillinger</h2>
+    <label>PIN-kode for oppsett på nettbrettet (4–8 sifre, tom = ingen)<input id="pin" inputmode="numeric" maxlength="8" placeholder="••••"></label>
+    <label class="row"><input type="checkbox" id="demo"> Vis demodata når spillet ikke kjører</label>
+    <label class="row"><input type="checkbox" id="autoUpdate"> Oppdater automatisk fra GitHub</label>
+    <label>Ping-adresse<input id="ping"></label>
+    <h3>Discord-hurtigtaster</h3>
+    <p class="muted">Sett de samme tastene i Discord → Innstillinger → Hurtigtaster.</p>
+    <div class="grid2">
+      <label>Demp mikrofon<input id="dMute"></label><label>Demp lyd<input id="dDeafen"></label>
+      <label>Push-to-talk<input id="dPtt"></label><label>Stream (valgfri)<input id="dStream"></label>
+    </div>
+    <button type="button" id="save" class="primary">Lagre innstillinger</button> <button type="button" id="clearPin">Fjern PIN</button> <span id="saved" class="muted"></span>
+  </section>
+
+  <section class="card">
+    <h2>Spilletid</h2>
+    <label class="row"><input type="checkbox" id="ptOn"> Slå på påminnelser</label>
+    <div class="grid2">
+      <label>Leggetid (tt:mm)<input id="ptBed" placeholder="21:00"></label>
+      <label>Maks kjøretid per dag (min, 0 = ingen)<input id="ptDaily" inputmode="numeric"></label>
+      <label>Varsle minutter før<input id="ptWarn" inputmode="numeric"></label>
+    </div>
+    <p class="muted">Kjørt i dag: <span id="ptToday"></span> min</p>
+    <button type="button" id="ptSave" class="primary">Lagre spilletid</button>
+  </section>
+
+  <section class="card">
+    <h2>Oppdatering</h2>
+    <p id="upd"></p>
+    <button type="button" id="check">Se etter oppdatering</button>
+    <button type="button" id="install" class="primary" hidden>Installer nå</button>
+  </section>
+
+  <section class="card">
+    <h2>Karriere</h2>
+    <dl id="career"></dl>
+  </section>
+
+  <section class="card wide">
+    <h2>Logg</h2>
+    <pre id="log"></pre>
+  </section>
+</main>
+<script src="/vendor/qrcode.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DASHBOARD</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="#/knapper" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">KNAPPER</a>
+      <a href="#/instrumenter" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">INSTRUMENTER</a>
+      <a href="#/pc" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">PC</a>
+      <a href="#/media" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="#/oppsett" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">OPPSETT</a>
+    </nav>
+    <div style="min-width: 260px; display: flex; justify-content: flex-end; align-items: center; gap: 8px"><sc-if value="{{restWarn}}"><div style="{{restStyle}}">{{restText}}</div></sc-if>
+      <div style="{{pillStyle}}">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: {{connDot}}"></span>{{deviceName}} · {{connText}}
+      </div>
+    </div>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+    <nav aria-label="Oppsett" style="height: 44px; flex: none; display: flex; gap: 6px; padding: 14px 24px 0; align-items: center">
+      <a href="#/oppsett" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Generelt</a>
+      <a href="#/oppsett/profiler" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Profiler</a>
+      <a href="#/oppsett/nettbrett" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Nettbrett</a>
+      <a href="#/oppsett/hjelp" aria-current="page" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px; background: #2a2f36; color: #e8e6e1">Hjelp</a>
+      <span style="flex: 1"></span><a href="#/oppsett/karriere" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Karriere</a><button type="button" onClick="{{lockToggle}}" style="{{lockStyle}}">{{lockText}}</button>
+    </nav>
+    <main style="flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 16px 24px 20px; min-height: 0">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+        <div style="background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+          <div style="position: relative; width: 112px; height: 112px; border-radius: 50%; background: #23272d; display: flex; align-items: center; justify-content: center; color: #f5a524">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3z M8 20h8 M12 16v4"></path></svg>
+            <span style="position: absolute; top: -4px; left: -4px; width: 38px; height: 38px; border-radius: 50%; background: #f5a524; color: #14171a; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700">1</span>
+          </div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1">Start PC-en</div>
+          <div style="font-size: 18px; color: #c7ccd2; line-height: 1.4">Start spillet som vanlig. ETS2_Dashboard starter av seg selv.</div>
+        </div>
+        <div style="background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+          <div style="position: relative; width: 112px; height: 112px; border-radius: 50%; background: #23272d; display: flex; align-items: center; justify-content: center; color: #f5a524">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z M11 18h2"></path></svg>
+            <span style="position: absolute; top: -4px; left: -4px; width: 38px; height: 38px; border-radius: 50%; background: #f5a524; color: #14171a; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700">2</span>
+          </div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1">Åpne appen</div>
+          <div style="font-size: 18px; color: #c7ccd2; line-height: 1.4">Trykk på ETS2_Dashboard på nettbrettet. Den kobler seg til selv.</div>
+        </div>
+        <div style="background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+          <div style="position: relative; width: 112px; height: 112px; border-radius: 50%; background: #23272d; display: flex; align-items: center; justify-content: center; color: #f5a524">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"></path></svg>
+            <span style="position: absolute; top: -4px; left: -4px; width: 38px; height: 38px; border-radius: 50%; background: #f5a524; color: #14171a; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700">3</span>
+          </div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1">Velg side</div>
+          <div style="font-size: 18px; color: #c7ccd2; line-height: 1.4">Knapper, instrumenter eller kart. Bytt når du vil.</div>
+        </div>
+      </div>
+      <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+        <section style="background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600">Virker det ikke?</h2>
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3ccf6e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M8 12l3 3 5-6"></path></svg>Er PC-en på, og står ETS2_Dashboard nede ved klokka?</div>
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3ccf6e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M8 12l3 3 5-6"></path></svg>Er nettbrettet koblet til Wi-Fi hjemme?</div>
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3ccf6e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M8 12l3 3 5-6"></path></svg>Trykk «Koble til på nytt» under.</div>
+          <button type="button" onClick="{{reconnect}}" style="margin-top: auto; align-self: flex-start; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #f5a524; border: none; color: #14171a; font-family: 'Barlow Condensed', sans-serif; font-size: 21px; font-weight: 600; cursor: pointer">Koble til på nytt</button>
+        </section>
+        <section style="background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600">Nytt spill eller ny lastebil?</h2>
+          <p style="margin: 0; font-size: 18px; color: #c7ccd2; line-height: 1.45">Appen bytter profil av seg selv. Vil du endre knappene, går du til Oppsett › Profiler.</p>
+          <p style="margin: 0; font-size: 18px; color: #c7ccd2; line-height: 1.45">Står det «Installer mod» eller «Vis hvordan» ved et spill, trykker du der og følger stegene.</p>
+          <p style="margin: auto 0 0; font-size: 18px; font-weight: 600">Fremdeles trøbbel? Spør pappa.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>

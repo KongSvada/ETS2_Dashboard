@@ -1,0 +1,60 @@
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DASHBOARD</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="#/knapper" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">KNAPPER</a>
+      <a href="#/instrumenter" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">INSTRUMENTER</a>
+      <a href="#/pc" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">PC</a>
+      <a href="#/media" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="#/oppsett" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">OPPSETT</a>
+    </nav>
+    <div style="min-width: 260px; display: flex; justify-content: flex-end; align-items: center; gap: 8px"><sc-if value="{{restWarn}}"><div style="{{restStyle}}">{{restText}}</div></sc-if>
+      <div style="{{pillStyle}}">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: {{connDot}}"></span>{{deviceName}} · {{connText}}
+      </div>
+    </div>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+    <nav aria-label="Oppsett" style="height: 44px; flex: none; display: flex; gap: 6px; padding: 14px 24px 0; align-items: center">
+      <a href="#/oppsett" aria-current="page" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px; background: #2a2f36; color: #e8e6e1">Generelt</a>
+      <a href="#/oppsett/profiler" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Profiler</a>
+      <a href="#/oppsett/nettbrett" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Nettbrett</a>
+      <a href="#/oppsett/hjelp" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Hjelp</a>
+      <span style="flex: 1"></span><a href="#/oppsett/karriere" style="font-size: 17px; font-weight: 600; padding: 10px 20px; border-radius: 10px">Karriere</a><button type="button" onClick="{{lockToggle}}" style="{{lockStyle}}">{{lockText}}</button>
+    </nav>
+    <main style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 16px 24px 20px">
+    <section style="background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.02em">Tilkobling</h2>
+      <div style="display: flex; justify-content: space-between; font-size: 17px; padding: 8px 0; border-bottom: 1px solid #23272d"><span style="color: #8b929b">PC-adresse</span><span style="font-family: ui-monospace, Menlo, monospace; font-size: 16px">{{pcAddress}}</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 17px; padding: 8px 0; border-bottom: 1px solid #23272d"><span style="color: #8b929b">Dette nettbrettet</span><span>{{deviceName}} · {{deviceModel}}</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 17px; padding: 8px 0; border-bottom: 1px solid #23272d"><span style="color: #8b929b">Spill</span><span>{{gameText}}</span></div>
+      <button type="button" onClick="{{pairHelp}}" style="align-self: flex-start; min-height: 48px; padding: 0 22px; border-radius: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 600; cursor: pointer; margin-top: auto; background: #181b1f; border: 2px solid #2a2f36; color: #e8e6e1">Par på nytt</button>
+    </section>
+    <section style="background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.02em">Oppdatering fra GitHub</h2>
+      <div style="display: flex; justify-content: space-between; font-size: 17px; padding: 8px 0; border-bottom: 1px solid #23272d"><span style="color: #8b929b">Installert versjon</span><span style="font-family: ui-monospace, Menlo, monospace; font-size: 16px">v{{version}}</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 17px; padding: 8px 0; border-bottom: 1px solid #23272d"><span style="color: #8b929b">Nyeste på GitHub</span><span style="font-family: ui-monospace, Menlo, monospace; font-size: 16px; color: {{latestColor}}">{{latestText}}</span></div>
+      <p style="margin: 0; font-size: 16px; color: #8b929b; line-height: 1.4">PC-programmet sjekker ved oppstart. Ny versjon tas i bruk neste gang siden lastes.</p>
+      <sc-if value="{{updateAvailable}}"><button type="button" onClick="{{installUpdate}}" style="align-self: flex-start; min-height: 48px; padding: 0 22px; border-radius: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 600; cursor: pointer; margin-top: auto; background: #f5a524; border: 2px solid #f5a524; color: #14171a">Oppdater nå</button></sc-if>
+    </section>
+    <section style="background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.02em">Knappeoppsett</h2>
+      <div style="display: flex; justify-content: space-between; font-size: 17px; padding: 8px 0; border-bottom: 1px solid #23272d"><span style="color: #8b929b">Knapper på siden</span><span>{{buttonCount}}</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 17px; padding: 8px 0; border-bottom: 1px solid #23272d"><span style="color: #8b929b">Profil i bruk</span><span>{{profileName}}</span></div>
+      <p style="margin: 0; font-size: 16px; color: #8b929b; line-height: 1.4">Har han endret taster i spillet, endres de her så knappene treffer riktig.</p>
+      <button type="button" onClick="{{editButtons}}" style="align-self: flex-start; min-height: 48px; padding: 0 22px; border-radius: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 600; cursor: pointer; margin-top: auto; background: #181b1f; border: 2px solid #2a2f36; color: #e8e6e1">Rediger knapper</button>
+    </section>
+    <section style="background: #14171a; border: 1px solid #23272d; border-radius: 16px; padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.02em">Avinstallering</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.45">Gjøres på PC-en: <strong>Innstillinger › Apper › ETS2_Dashboard › Avinstaller</strong>.</p>
+      <p style="margin: 0; font-size: 16px; color: #8b929b; line-height: 1.45">Fjerner programmet, telemetri-pluginen i ETS2-mappen, brannmurregelen og oppstartsoppføringen. Spillet og lagringene røres ikke.</p>
+      <p style="margin: 0; font-size: 16px; color: #8b929b; line-height: 1.45">På nettbrettet: hold inne ikonet og velg Fjern.</p>
+    </section>
+  </main>
+  </div>
+</div>

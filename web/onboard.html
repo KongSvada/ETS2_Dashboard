@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koble til ETS2_Dashboard</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  body { margin: 0; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 44px; margin: 0 0 8px; }
+  p { font-size: 19px; line-height: 1.5; color: #c7ccd2; }
+  .step { display: flex; gap: 18px; align-items: flex-start; background: #14171a; border: 1px solid #23272d; border-radius: 18px; padding: 20px; margin: 16px 0; }
+  .num { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #f5a524; color: #14171a; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; }
+  .step h2 { margin: 4px 0 6px; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; }
+  .step p { margin: 0 0 12px; font-size: 17px; }
+  a.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #f5a524; color: #14171a; font-size: 20px; font-weight: 700; text-decoration: none; }
+  a.alt { display: inline-block; margin-top: 18px; color: #8b929b; font-size: 18px; }
+  .code { font-family: 'Barlow Condensed', sans-serif; font-size: 34px; letter-spacing: 4px; color: #f5a524; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Koble til ETS2_Dashboard</h1>
+  <p>Paringskode: <span class="code" id="code">–</span></p>
+  <div class="step"><span class="num">1</span><div>
+    <h2>Last ned appen</h2>
+    <p>Appen hentes rett fra PC-en. Tillat «Installer ukjente apper» for Chrome første gang, og trykk «Installer likevel» hvis telefonen advarer.</p>
+    <a class="btn" id="apk" href="/apk/ETS2_Dashboard.apk">Last ned appen</a>
+    <p id="noapk" hidden>Appen er ikke med i denne versjonen – bruk nettleseren (lenken nederst).</p>
+  </div></div>
+  <div class="step"><span class="num">2</span><div>
+    <h2>Åpne appen og koble til</h2>
+    <p>Når appen er installert, trykk her. Appen åpner seg og kobler seg til PC-en med en gang.</p>
+    <a class="btn" id="open" href="#">Åpne appen</a>
+  </div></div>
+  <a class="alt" id="browser" href="/">Bruk nettleseren i stedet →</a>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get('c') || '', host = q.get('h') || location.hostname, port = q.get('p') || location.port || '80';
+  document.getElementById('code').textContent = code || '–';
+  document.getElementById('open').href = `intent://pair?h=${host}&p=${port}&c=${code}#Intent;scheme=ets2dash;package=no.kongsvada.ets2dashboard;end`;
+  document.getElementById('browser').href = `/?pair=${encodeURIComponent(code)}`;
+  fetch('/apk/ETS2_Dashboard.apk', { method: 'HEAD' }).then(r => { if (!r.ok) { document.getElementById('apk').hidden = true; document.getElementById('noapk').hidden = false; } });
+</script>
+</body>
+</html>

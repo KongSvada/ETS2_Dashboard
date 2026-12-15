@@ -1,0 +1,67 @@
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DASHBOARD</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="#/knapper" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">KNAPPER</a>
+      <a href="#/instrumenter" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">INSTRUMENTER</a>
+      <a href="#/pc" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">PC</a>
+      <a href="#/media" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="#/oppsett" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">OPPSETT</a>
+    </nav>
+    <div style="min-width: 260px; display: flex; justify-content: flex-end; align-items: center; gap: 8px"><sc-if value="{{restWarn}}"><div style="{{restStyle}}">{{restText}}</div></sc-if>
+      <div style="{{pillStyle}}">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: {{connDot}}"></span>{{deviceName}} · {{connText}}
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; align-items: center; padding: 14px 20px; background: #0f1113">
+    <div style="flex: 1; background: #030b12; border: 2px solid #15263a; border-radius: 30px; padding: 18px 28px; display: flex; flex-direction: column; gap: 4px; color: #eaf4fb; font-family: Inter, system-ui, sans-serif">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <svg width="32" height="27" viewBox="0 0 24 20" role="img" aria-label="Blinklys venstre"><path d="M0 10 10 1v5h14v8H10v5z" fill="{{blinkL}}"></path></svg>
+        <span style="display: flex; gap: 16px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2fd37a" stroke-width="2" stroke-linecap="round" role="img" aria-label="Nærlys"><path d="M14 6c4 0 7 2.7 7 6s-3 6-7 6c-1.5 0-2-2.7-2-6s.5-6 2-6z M9 9 3 11 M9 12 3 14 M9 15 3 17"></path></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3fd0ff" stroke-width="2" stroke-linecap="round" role="img" aria-label="Filassistent"><path d="M6 20 9 4 M18 20 15 4"></path></svg>
+        </span>
+        <svg width="32" height="27" viewBox="0 0 24 20" role="img" aria-label="Blinklys høyre"><path d="M24 10 14 1v5H0v8h14v5z" fill="{{blinkR}}"></path></svg>
+      </div>
+      <div style="display: flex; align-items: flex-end; justify-content: space-between">
+        <div style="width: 240px; flex: none; display: flex; flex-direction: column; padding-bottom: 20px">
+          <span style="font-size: 15px; font-weight: 600; margin-bottom: 4px">Kjørecomputer</span>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid #10263a"><span style="font-size: 14px; color: #7f99ad">Snittforbruk</span><span style="font-size: 28px; font-weight: 600; line-height: 1.1">{{fuelAvg}} <span style="font-size: 15px; color: #7f99ad; font-weight: 500">l/100 km</span></span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid #10263a"><span style="font-size: 14px; color: #7f99ad">Rekkevidde</span><span style="font-size: 28px; font-weight: 600; line-height: 1.1">{{range}} <span style="font-size: 15px; color: #7f99ad; font-weight: 500">km</span></span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid #10263a"><span style="font-size: 14px; color: #7f99ad">Til mål</span><span style="font-size: 28px; font-weight: 600; line-height: 1.1">{{navKm}} <span style="font-size: 15px; color: #7f99ad; font-weight: 500">km</span></span></div>
+        </div>
+        <div style="position: relative; width: 600px; height: 330px; flex: none">
+          <svg width="600" height="310" viewBox="0 0 600 310" role="img" aria-label="Turtallsskala"><path d="M50.0 300.0A250 250 0 0 1 550.0 300.0" fill="none" stroke="#0d2233" stroke-width="18"></path><path d="M222.7 62.2A250 250 0 0 1 377.3 62.2" fill="none" stroke="#123b33" stroke-width="18"></path><path d="M519.1 179.6A250 250 0 0 1 550.0 300.0" fill="none" stroke="#3a1820" stroke-width="18"></path><path d="M50.0 300.0A250 250 0 0 1 550.0 300.0" fill="none" stroke="#3fd0ff" stroke-width="18" pathLength="1000" stroke-dasharray="{{rpmDash}}"></path><path d="M66.0 300.0L84.0 300.0" stroke="#d6e6f2" stroke-width="3"></path><text x="106.0" y="307.0" text-anchor="middle" fill="#d6e6f2" style="font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 500">0</text><path d="M67.8 270.7L75.8 271.7" stroke="#3d5568" stroke-width="2"></path><path d="M73.4 241.8L81.1 243.8" stroke="#3d5568" stroke-width="2"></path><path d="M82.4 213.9L89.9 216.8" stroke="#3d5568" stroke-width="2"></path><path d="M94.9 187.3L102.0 191.1" stroke="#3d5568" stroke-width="2"></path><path d="M110.7 162.5L125.3 173.0" stroke="#d6e6f2" stroke-width="3"></path><text x="143.1" y="193.0" text-anchor="middle" fill="#d6e6f2" style="font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 500">5</text><path d="M129.4 139.8L135.3 145.3" stroke="#3d5568" stroke-width="2"></path><path d="M150.8 119.7L155.9 125.9" stroke="#3d5568" stroke-width="2"></path><path d="M174.6 102.4L178.9 109.2" stroke="#3d5568" stroke-width="2"></path><path d="M200.4 88.3L203.8 95.5" stroke="#3d5568" stroke-width="2"></path><path d="M227.7 77.5L233.3 94.6" stroke="#d6e6f2" stroke-width="3"></path><text x="240.1" y="122.5" text-anchor="middle" fill="#d6e6f2" style="font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 500">10</text><path d="M256.2 70.1L257.7 78.0" stroke="#3d5568" stroke-width="2"></path><path d="M285.3 66.5L285.8 74.4" stroke="#3d5568" stroke-width="2"></path><path d="M314.7 66.5L314.2 74.4" stroke="#3d5568" stroke-width="2"></path><path d="M343.8 70.1L342.3 78.0" stroke="#3d5568" stroke-width="2"></path><path d="M372.3 77.5L366.7 94.6" stroke="#d6e6f2" stroke-width="3"></path><text x="359.9" y="122.5" text-anchor="middle" fill="#d6e6f2" style="font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 500">15</text><path d="M399.6 88.3L396.2 95.5" stroke="#3d5568" stroke-width="2"></path><path d="M425.4 102.4L421.1 109.2" stroke="#3d5568" stroke-width="2"></path><path d="M449.2 119.7L444.1 125.9" stroke="#3d5568" stroke-width="2"></path><path d="M470.6 139.8L464.7 145.3" stroke="#3d5568" stroke-width="2"></path><path d="M489.3 162.5L474.7 173.0" stroke="#d6e6f2" stroke-width="3"></path><text x="456.9" y="193.0" text-anchor="middle" fill="#d6e6f2" style="font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 500">20</text><path d="M505.1 187.3L498.0 191.1" stroke="#3d5568" stroke-width="2"></path><path d="M517.6 213.9L510.1 216.8" stroke="#3d5568" stroke-width="2"></path><path d="M526.6 241.8L518.9 243.8" stroke="#3d5568" stroke-width="2"></path><path d="M532.2 270.7L524.2 271.7" stroke="#3d5568" stroke-width="2"></path><path d="M534.0 300.0L516.0 300.0" stroke="#d6e6f2" stroke-width="3"></path><text x="494.0" y="307.0" text-anchor="middle" fill="#d6e6f2" style="font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 500">25</text></svg>
+          <div style="position: absolute; left: 0; right: 0; bottom: 18px; display: flex; flex-direction: column; align-items: center">
+            <span style="font-size: 150px; font-weight: 600; line-height: 0.9; font-variant-numeric: tabular-nums; letter-spacing: -0.02em">{{spdText}}</span>
+            <span style="font-size: 18px; color: #7f99ad; margin-top: 6px">km/h</span>
+          </div>
+        </div>
+        <div style="width: 240px; flex: none; display: flex; flex-direction: column; gap: 16px; padding-bottom: 20px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <div style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 50%; border: 7px solid #e0362c; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 25px">{{limit}}</div>
+            <span style="font-size: 14px; color: #7f99ad">Skiltgjenkjenning</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #7f99ad">Drivstoff</span><span style="font-weight: 600">{{fuelText}}</span></div><div style="height: 6px; border-radius: 3px; background: #0d2233"><div style="width: {{fuelPct}}%; height: 100%; border-radius: 3px; background: #eaf4fb"></div></div></div>
+          <div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #7f99ad">AdBlue</span><span style="font-weight: 600">{{adblueText}}</span></div><div style="height: 6px; border-radius: 3px; background: #0d2233"><div style="width: {{adbluePct}}%; height: 100%; border-radius: 3px; background: #3fd0ff"></div></div></div>
+          <div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #7f99ad">Luft 1</span><span style="font-weight: 600">{{air1Text}}</span></div><div style="height: 6px; border-radius: 3px; background: #0d2233"><div style="width: {{air1Pct}}%; height: 100%; border-radius: 3px; background: #2fd37a"></div></div></div>
+          <div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #7f99ad">Luft 2</span><span style="font-weight: 600">{{air2Text}}</span></div><div style="height: 6px; border-radius: 3px; background: #0d2233"><div style="width: {{air2Pct}}%; height: 100%; border-radius: 3px; background: #2fd37a"></div></div></div>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: center; gap: 10px; margin-top: 2px">
+        <sc-for list="{{gears}}" as="g" hint-placeholder-count="5"><span style="{{g.style}}">{{g.label}}</span></sc-for>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid #10263a; font-size: 16px; color: #7f99ad; font-variant-numeric: tabular-nums">
+        <span><b style="color: #eaf4fb">{{clock}}</b> · {{restShort}}</span>
+        <span style="padding: 4px 12px; border-radius: 8px; background: #0b2335; color: #3fd0ff; font-weight: 600">{{accText}}</span>
+        <b style="color: #eaf4fb">{{odoText}}</b>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,83 @@
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #23272d; background: #14171a">
+    <div style="display: flex; align-items: center; gap: 10px; width: 260px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em">ETS2 DASHBOARD</span>
+    </div>
+    <nav aria-label="Sider" style="display: flex; gap: 6px; background: #0f1113; padding: 4px; border-radius: 12px; border: 1px solid #23272d">
+      <a href="#/knapper" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">KNAPPER</a>
+      <a href="#/instrumenter" aria-current="page" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px; background: #f5a524; color: #14171a">INSTRUMENTER</a>
+      <a href="#/pc" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">PC</a>
+      <a href="#/media" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">MEDIA</a>
+      <a href="#/oppsett" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.03em; padding: 9px 22px; border-radius: 9px">OPPSETT</a>
+    </nav>
+    <div style="min-width: 260px; display: flex; justify-content: flex-end; align-items: center; gap: 8px"><sc-if value="{{restWarn}}"><div style="{{restStyle}}">{{restText}}</div></sc-if>
+      <div style="{{pillStyle}}">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: {{connDot}}"></span>{{deviceName}} · {{connText}}
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; align-items: center; padding: 14px 20px; background: #0f1113">
+    <div style="flex: 1; background: #05080f; border: 2px solid #1a2333; border-radius: 34px; padding: 18px 26px; display: flex; flex-direction: column; gap: 6px; color: #e8eef8; font-family: Inter, system-ui, sans-serif">
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 16px; color: #9fb2cc; font-variant-numeric: tabular-nums">
+        <span style="display: flex; align-items: center; gap: 14px">
+          <svg width="30" height="26" viewBox="0 0 24 20" role="img" aria-label="Blinklys venstre"><path d="M0 10 10 1v5h14v8H10v5z" fill="{{blinkL}}"></path></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{lowBeamColor}}" stroke-width="2" stroke-linecap="round" role="img" aria-label="Nærlys"><path d="M14 6c4 0 7 2.7 7 6s-3 6-7 6c-1.5 0-2-2.7-2-6s.5-6 2-6z M9 9 3 11 M9 12 3 14 M9 15 3 17"></path></svg>
+        </span>
+        <span style="font-size: 18px; color: #e8eef8; font-weight: 600">{{clock}}</span>
+        <span style="display: flex; align-items: center; gap: 14px">{{restShort}}<svg width="30" height="26" viewBox="0 0 24 20" role="img" aria-label="Blinklys høyre"><path d="M24 10 14 1v5H0v8h14v5z" fill="{{blinkR}}"></path></svg></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 4px">
+        <div style="width: 250px; flex: none; display: flex; flex-direction: column; gap: 16px; padding-right: 8px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px; color: #9fb2cc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb2cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h9v17 M4 10h9 M13 7l4 3v8a2 2 0 0 0 4 0V9l-3-4"></path></svg>Drivstoff</span><span style="color: #e8eef8; font-weight: 600">{{fuelText}}</span></div>
+            <div style="height: 8px; border-radius: 4px; background: #14233a"><div style="width: {{fuelPct}}%; height: 100%; border-radius: 4px; background: #35d0b5"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px; color: #9fb2cc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb2cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"></path></svg>AdBlue</span><span style="color: #e8eef8; font-weight: 600">{{adblueText}}</span></div>
+            <div style="height: 8px; border-radius: 4px; background: #14233a"><div style="width: {{adbluePct}}%; height: 100%; border-radius: 4px; background: #2aa3ff"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px; color: #9fb2cc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb2cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a9 9 0 0 0 0 14 M19 5a9 9 0 0 1 0 14 M9 9a4 4 0 0 0 0 6 M15 9a4 4 0 0 1 0 6"></path></svg>Luft krets 1</span><span style="color: #e8eef8; font-weight: 600">{{air1Text}}</span></div>
+            <div style="height: 8px; border-radius: 4px; background: #14233a"><div style="width: {{air1Pct}}%; height: 100%; border-radius: 4px; background: #35d0b5"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px; color: #9fb2cc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb2cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a9 9 0 0 0 0 14 M19 5a9 9 0 0 1 0 14 M9 9a4 4 0 0 0 0 6 M15 9a4 4 0 0 1 0 6"></path></svg>Luft krets 2</span><span style="color: #e8eef8; font-weight: 600">{{air2Text}}</span></div>
+            <div style="height: 8px; border-radius: 4px; background: #14233a"><div style="width: {{air2Pct}}%; height: 100%; border-radius: 4px; background: #35d0b5"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px; color: #9fb2cc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb2cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v11H3z M7 8V5 M17 8V5"></path></svg>Batteri</span><span style="color: #e8eef8; font-weight: 600">{{batText}}</span></div>
+            <div style="height: 8px; border-radius: 4px; background: #14233a"><div style="width: {{batPct}}%; height: 100%; border-radius: 4px; background: #35d0b5"></div></div>
+          </div>
+        </div>
+        <svg width="170" height="440" viewBox="0 0 170 440" role="img" aria-label="Fartsskala"><path d="M104.7 398.9A320 320 0 0 1 104.7 41.1" fill="none" stroke="#14233a" stroke-width="10" stroke-linecap="round"></path><path d="M104.7 398.9A320 320 0 0 1 104.7 41.1" fill="none" stroke="#2aa3ff" stroke-width="10" stroke-linecap="round" pathLength="1000" stroke-dasharray="{{spdDash}}"></path><path d="M97.2 404.0L86.5 411.2" stroke="#c9d6e8" stroke-width="3"></path><text x="74.9" y="425.1" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">0</text><path d="M80.4 376.1L75.1 379.0" stroke="#4a5d77" stroke-width="2"></path><path d="M66.4 346.8L54.4 351.8" stroke="#c9d6e8" stroke-width="3"></path><text x="41.5" y="363.2" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">20</text><path d="M55.4 316.2L49.6 317.9" stroke="#4a5d77" stroke-width="2"></path><path d="M47.4 284.7L34.7 287.2" stroke="#c9d6e8" stroke-width="3"></path><text x="20.9" y="296.0" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">40</text><path d="M42.6 252.5L36.6 253.1" stroke="#4a5d77" stroke-width="2"></path><path d="M41.0 220.0L28.0 220.0" stroke="#c9d6e8" stroke-width="3"></path><text x="14.0" y="226.0" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">60</text><path d="M42.6 187.5L36.6 186.9" stroke="#4a5d77" stroke-width="2"></path><path d="M47.4 155.3L34.7 152.8" stroke="#c9d6e8" stroke-width="3"></path><text x="20.9" y="156.0" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">80</text><path d="M55.4 123.8L49.6 122.1" stroke="#4a5d77" stroke-width="2"></path><path d="M66.4 93.2L54.4 88.2" stroke="#c9d6e8" stroke-width="3"></path><text x="41.5" y="88.8" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">100</text><path d="M80.4 63.9L75.1 61.0" stroke="#4a5d77" stroke-width="2"></path><path d="M97.2 36.0L86.5 28.8" stroke="#c9d6e8" stroke-width="3"></path><text x="74.9" y="26.9" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">120</text></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px">
+          <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 104px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums">{{spdText}}</span><span style="font-size: 18px; color: #9fb2cc">km/h</span></div>
+          <div style="width: 250px; border-radius: 16px; background: #0b1424; border: 1px solid #1a2a42; padding: 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+            <svg width="200" height="110" viewBox="0 0 200 110" role="img" aria-label="Avstandsholder aktiv">
+              <path d="M30 110 85 0 M170 110 115 0" stroke="#2a3b55" stroke-width="3"></path>
+              <path d="M62 110 94 0 M138 110 106 0" stroke="#2aa3ff" stroke-width="3" opacity="0.7"></path>
+              <rect x="84" y="22" width="32" height="24" rx="4" fill="#e8eef8"></rect>
+              <path d="M88 56h24 M91 66h18 M94 76h12" stroke="#2aa3ff" stroke-width="4" stroke-linecap="round"></path>
+            </svg>
+            <div style="display: flex; gap: 8px"><span style="padding: 6px 12px; border-radius: 8px; background: #0e2846; color: #6cc0ff; font-size: 15px; font-weight: 600">{{accText}}</span><span style="padding: 6px 12px; border-radius: 8px; background: #101c2e; color: #c9d6e8; font-size: 15px; font-weight: 600">{{limitText}}</span></div>
+          </div>
+        </div>
+        <svg width="170" height="440" viewBox="0 0 170 440" role="img" aria-label="Turtallsskala"><path d="M65.3 398.9A320 320 0 0 0 65.3 41.1" fill="none" stroke="#14233a" stroke-width="10" stroke-linecap="round"></path><path d="M117.7 257.9A320 320 0 0 0 117.7 182.1" fill="none" stroke="#1f5a4c" stroke-width="10"></path><path d="M65.3 398.9A320 320 0 0 0 65.3 41.1" fill="none" stroke="#2aa3ff" stroke-width="10" stroke-linecap="round" pathLength="1000" stroke-dasharray="{{rpmDash}}"></path><path d="M72.8 404.0L83.5 411.2" stroke="#c9d6e8" stroke-width="3"></path><text x="95.1" y="425.1" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">0</text><path d="M81.2 390.8L86.3 393.9" stroke="#4a5d77" stroke-width="2"></path><path d="M89.0 377.3L94.2 380.2" stroke="#4a5d77" stroke-width="2"></path><path d="M96.1 363.4L101.5 366.0" stroke="#4a5d77" stroke-width="2"></path><path d="M102.6 349.2L108.1 351.5" stroke="#4a5d77" stroke-width="2"></path><path d="M108.4 334.7L120.6 339.2" stroke="#c9d6e8" stroke-width="3"></path><text x="133.7" y="350.1" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">5</text><path d="M113.5 319.9L119.2 321.7" stroke="#4a5d77" stroke-width="2"></path><path d="M117.8 304.9L123.6 306.5" stroke="#4a5d77" stroke-width="2"></path><path d="M121.5 289.8L127.4 291.0" stroke="#4a5d77" stroke-width="2"></path><path d="M124.5 274.4L130.4 275.4" stroke="#4a5d77" stroke-width="2"></path><path d="M126.7 259.0L139.6 260.5" stroke="#c9d6e8" stroke-width="3"></path><text x="153.5" y="268.2" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">10</text><path d="M128.2 243.4L134.2 243.8" stroke="#4a5d77" stroke-width="2"></path><path d="M128.9 227.8L134.9 228.0" stroke="#4a5d77" stroke-width="2"></path><path d="M128.9 212.2L134.9 212.0" stroke="#4a5d77" stroke-width="2"></path><path d="M128.2 196.6L134.2 196.2" stroke="#4a5d77" stroke-width="2"></path><path d="M126.7 181.0L139.6 179.5" stroke="#c9d6e8" stroke-width="3"></path><text x="153.5" y="183.8" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">15</text><path d="M124.5 165.6L130.4 164.6" stroke="#4a5d77" stroke-width="2"></path><path d="M121.5 150.2L127.4 149.0" stroke="#4a5d77" stroke-width="2"></path><path d="M117.8 135.1L123.6 133.5" stroke="#4a5d77" stroke-width="2"></path><path d="M113.5 120.1L119.2 118.3" stroke="#4a5d77" stroke-width="2"></path><path d="M108.4 105.3L120.6 100.8" stroke="#c9d6e8" stroke-width="3"></path><text x="133.7" y="101.9" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">20</text><path d="M102.6 90.8L108.1 88.5" stroke="#4a5d77" stroke-width="2"></path><path d="M96.1 76.6L101.5 74.0" stroke="#4a5d77" stroke-width="2"></path><path d="M89.0 62.7L94.2 59.8" stroke="#4a5d77" stroke-width="2"></path><path d="M81.2 49.2L86.3 46.1" stroke="#4a5d77" stroke-width="2"></path><path d="M72.8 36.0L83.5 28.8" stroke="#c9d6e8" stroke-width="3"></path><text x="95.1" y="26.9" text-anchor="middle" fill="#c9d6e8" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500">25</text></svg>
+        <div style="width: 250px; flex: none; display: flex; flex-direction: column; gap: 14px; padding-left: 8px">
+          <div style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 14px; color: #9fb2cc">r/min</span><span style="font-size: 44px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums">{{rpmText}}</span></div>
+          <div style="border-radius: 14px; background: #0b1424; border: 1px solid #1a2a42; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 14px; font-weight: 600; color: #e8eef8">Oppdrag</span><div sc-html="{{jobInfo}}" style="display: flex; flex-direction: column; gap: 8px"></div>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid #142033; font-size: 16px; color: #9fb2cc; font-variant-numeric: tabular-nums">
+        <span>Rekkevidde <b style="color: #e8eef8">{{rangeText}}</b></span>
+        <span style="display: flex; align-items: center; gap: 10px"><span style="padding: 4px 12px; border-radius: 8px; background: #101c2e; color: #e8eef8; font-weight: 700; font-size: 20px">{{gear}}</span></span>
+        <span><b style="color: #e8eef8">{{odoText}}</b></span>
+      </div>
+    </div>
+  </main>
+</div>
