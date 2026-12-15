@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>ETS2_Dashboard</AssemblyName>
+    <RootNamespace>ETS2Dashboard</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>0.0.0-dev</Version>
+    <ApplicationIcon>..\..\installer\app.ico</ApplicationIcon>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Windows-only APIs are guarded at runtime; the app only runs on Windows. -->
+    <NoWarn>CA1416;CS8618;CS8600;CS8601;CS8602;CS8603;CS8604;CS8625;CS0649;SYSLIB1054;SYSLIB1096</NoWarn>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SCSSdkClient\SCSSdkClient.csproj" />
+    <ProjectReference Include="..\TsMap\TsMap.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Remove="**\*.json" />
+    <None Include="..\..\web\**\*" LinkBase="wwwroot" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\CHANGELOG.md" Link="CHANGELOG.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\installer\app.ico" Link="app.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
