@@ -1,5 +1,6 @@
 import { mount } from './engine.js';
-import { PAGES, base, STYLE_PAGES, STYLE_NAMES, ICONS, esc, prettyKey } from './pages.js';
+import { PAGES, base, STYLE_PAGES, STYLE_NAMES, ICONS, esc, prettyKey, setNumberLocale } from './pages.js';
+import { T, setLang, getLang, translateTree } from './i18n.js';
 
 // ---------------- State ----------------
 const S = {
@@ -10,14 +11,22 @@ const S = {
 const TOKEN_KEY = 'ets2dash.token';
 const params = new URLSearchParams(location.search);
 if (params.get('token')) { localStorage.setItem(TOKEN_KEY, params.get('token')); }
-if (params.get('pair')) { localStorage.removeItem(TOKEN_KEY); } // new pairing from the QR code
+// A new pairing from the QR code. A Home Screen app (iPad) keeps the address it was added with, ?pair=… included,
+// so the same code again must not throw away a pairing that already worked.
+if (params.get('pair') && params.get('pair') !== localStorage.getItem('ets2dash.pairCode')) { localStorage.removeItem(TOKEN_KEY); }
 let token = localStorage.getItem(TOKEN_KEY);
 let ws = null, retry = 0;
 const app = window.ETS2App; // Android bridge (only in the APK)
 
 // ---------------- Scaling to the tablet screen ----------------
+// Phones (shortest side under 600 px) get their own pages that fit the screen instead of a scaled tablet page.
+// ?view=phone or ?view=tablet overrides the guess and is remembered.
+if (params.get('view')) localStorage.setItem('ets2dash.view', params.get('view'));
+const PHONE = (localStorage.getItem('ets2dash.view') || (Math.min(screen.width, screen.height) < 600 ? 'phone' : 'tablet')) === 'phone';
+if (PHONE) document.body.classList.add('phone');
 const stage = document.getElementById('stage');
 function fit() {
+  if (PHONE) { stage.style.transform = ''; return; }
   const s = Math.min(innerWidth / 1280, innerHeight / 800);
   stage.style.transform = `translate(-50%, -50%) scale(${s})`;
 }
@@ -29,11 +38,13 @@ function connect() {
   const proto = location.protocol === 'https:' ? 'wss' : 'ws';
   ws = new WebSocket(`${proto}://${location.host}/ws?token=${encodeURIComponent(token)}`);
   ws.onopen = () => { S.online = true; retry = 0; banner(null); send({ t: 'page', page: currentRoute() }); render(); };
-  ws.onmessage = e => { try { onMessage(JSON.parse(e.data)); } catch (err) { console.error(err); } };
+  ws.onmessage = e => {
+    try { onMessage(JSON.parse(e.data)); } catch (err) { console.error(err); }
+  };
   ws.onclose = ev => {
     S.online = false; render();
     if (!token) return;
-    banner('Mistet kontakten med PC-en – prøver igjen …');
+    banner(T('Mistet kontakten med PC-en – prøver igjen …'));
     setTimeout(connect, Math.min(10000, 1000 * ++retry));
   };
   ws.onerror = () => {
@@ -53,6 +64,7 @@ function onMessage({ t, d }) {
     case 'ctx': S.ctx = d; if (currentRoute() === 'instrumenter') route(); break;
     case 'state':
       S.state = d; S.ctx = d.ctx || S.ctx;
+      applyLang(d.device?.lang || '');
       if (!location.hash && d.device?.startPage) location.hash = '#/' + d.device.startPage;
       whatsNew(d);
       break;
@@ -60,9 +72,23 @@ function onMessage({ t, d }) {
     case 'toast': toast(d); break;
     case 'identify': identify(d.name); break;
     case 'unlocked': if (pinResolve) pinResolve(d.ok); break;
+    case 'keyCapture': if (captureCb) captureCb(d); break;
+    case 'keysImported': keysImported(d); break;
     case 'unpaired': localStorage.removeItem(TOKEN_KEY); token = null; ws?.close(); showPairing(); return;
   }
   scheduleRender();
+}
+
+// ---------------- Language ----------------
+// Each tablet has its own language ("" = follow the tablet). Translated pages are drawn again from scratch on a change.
+setLang(localStorage.getItem('ets2dash.lang') || '');
+setNumberLocale(getLang());
+function applyLang(l) {
+  localStorage.setItem('ets2dash.lang', l || '');
+  if (!setLang(l)) return;
+  setNumberLocale(getLang());
+  pageKey = null; wantKey = null; route();
+  styleButton(false); styleButton(!PHONE && currentRoute() === 'instrumenter');
 }
 
 // ---------------- Router ----------------
@@ -77,18 +103,27 @@ function currentRoute() { return (location.hash || '#/instrumenter').slice(2) ||
 
 function styleNow() { return S.ui.styleOverride || S.ctx?.style || 'standard'; }
 
+const PHONE_ROUTES = { knapper: 'knapper', instrumenter: 'instr', media: 'media', pc: 'pc', oppsett: 'oppsett' };
+const PHONE_DATA = { knapper: 'knapper', instr: 'phone-instr', traktor: 'style-traktor', media: 'media', pc: 'pc', oppsett: 'phone-oppsett' };
+
 async function route() {
   const r = currentRoute();
   let key = ROUTES[r] === undefined ? 'knapper' : ROUTES[r];
   if (r === 'instrumenter') key = STYLE_PAGES[styleNow()] || 'style-standard';
+  let file = `pages/${key}.html`;
+  if (PHONE) {
+    let k = PHONE_ROUTES[r.split('/')[0]] || 'knapper';
+    if (k === 'instr' && styleNow() === 'traktor') k = 'traktor';
+    key = 'ph:' + k; file = `pages-phone/${k}.html`;
+  }
   if (key === pageKey || key === wantKey) return;
   wantKey = key;
-  if (!templates[key]) templates[key] = await (await fetch(`pages/${key}.html`)).text();
+  if (!templates[key]) templates[key] = await (await fetch(file)).text();
   if (wantKey !== key) return;
   update = mount(stage, templates[key]);
   pageKey = key; wantKey = null;
-  styleButton(r === 'instrumenter');
-  send({ t: 'page', page: r });
+  styleButton(!PHONE && r === 'instrumenter');
+  send({ t: 'page', page: r.split('/')[0] });
   render();
 }
 addEventListener('hashchange', route);
@@ -97,8 +132,11 @@ let pending = false;
 function scheduleRender() { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; render(); }); } }
 function render() {
   if (!update || !pageKey) return;
-  const fn = PAGES[pageKey];
-  try { update({ ...base(S, act), ...(fn ? fn(S, act) : {}) }); } catch (e) { console.error(e); }
+  const fn = PAGES[PHONE ? PHONE_DATA[pageKey.slice(3)] : pageKey];
+  const r = currentRoute().split('/')[0];
+  const tabs = { knapper: r === 'knapper' ? 'on' : '', instrumenter: r === 'instrumenter' ? 'on' : '', media: r === 'media' ? 'on' : '', pc: r === 'pc' ? 'on' : '', oppsett: r === 'oppsett' ? 'on' : '' };
+  try { update({ ...base(S, act), tabs, ...(fn ? fn(S, act) : {}) }); } catch (e) { console.error(e); }
+  translateTree(stage);
   nightDim();
 }
 setInterval(() => { S.blink = !S.blink; scheduleRender(); }, 500);
@@ -247,6 +285,7 @@ window.__act = act;
 
 // ---------------- Map drawing (Kart) ----------------
 function mapSvg() {
+  if (S.tel.game === 'fs25') return `<rect width="790" height="776" fill="#1b2027"></rect><text x="395" y="380" fill="#7f8a96" text-anchor="middle" style="font-family: Inter, sans-serif; font-size: 20px">${esc(T('Kart finnes bare i lastebilspillene'))}</text>`;
   const n = S.nav || {}, z = S.ui.zoom || 0.45, cx = 395, cy = 600;
   const P = (r, u) => `${(cx + r * z).toFixed(1)} ${(cy - u * z).toFixed(1)}`;
   const path = pts => { let d = ''; for (let i = 0; i < pts.length; i += 2) d += (i ? 'L' : 'M') + P(pts[i], pts[i + 1]); return d; };
@@ -269,10 +308,33 @@ function mapSvg() {
     if (x < -50 || x > 840 || y < -20 || y > 800) continue;
     svg += `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" fill="#aeb4bc" text-anchor="middle" style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; paint-order: stroke; stroke: #1b2027; stroke-width: 4px">${esc(l.name)}</text>`;
   }
-  if (!n.ready && !S.tel.demo) svg += `<text x="395" y="380" fill="#7f8a96" text-anchor="middle" style="font-family: Inter, sans-serif; font-size: 18px">${esc(n.status || 'Kartet lastes …')}</text>`;
+  if (!n.ready && !S.tel.demo) svg += `<text x="395" y="380" fill="#7f8a96" text-anchor="middle" style="font-family: Inter, sans-serif; font-size: 18px">${esc(T(n.status || 'Kartet lastes …'))}</text>`;
   svg += `<circle cx="${cx}" cy="${cy}" r="30" fill="#3e8ef7" opacity="0.25"></circle><circle cx="${cx}" cy="${cy}" r="17" fill="#3e8ef7" stroke="#fff" stroke-width="4"></circle><path d="M${cx} ${cy - 11} ${cx + 7} ${cy + 7} ${cx} ${cy + 3} ${cx - 7} ${cy + 7}Z" fill="#fff"></path>`;
   return svg;
 }
+
+// Pinch with two fingers to zoom the map, double-tap to reset (mouse wheel on a PC).
+let pinch = null, lastTap = 0;
+const zclamp = z => Math.max(0.12, Math.min(2.5, z));
+const fingers = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+const onMap = e => e.target?.closest?.('[data-map]');
+document.addEventListener('touchstart', e => {
+  if (!onMap(e)) return;
+  if (e.touches.length === 2) { pinch = { d: fingers(e.touches) || 1, z: S.ui.zoom || 0.45 }; e.preventDefault(); }
+  else if (e.touches.length === 1) { const now = Date.now(); if (now - lastTap < 300) act.ui({ zoom: 0.45 }); lastTap = now; }
+}, { passive: false });
+document.addEventListener('touchmove', e => {
+  if (!pinch || e.touches.length !== 2) return;
+  e.preventDefault();
+  const z = zclamp(pinch.z * fingers(e.touches) / pinch.d);
+  if (Math.abs(z - (S.ui.zoom || 0.45)) > 0.003) act.ui({ zoom: z });
+}, { passive: false });
+document.addEventListener('touchend', e => { if (e.touches.length < 2) pinch = null; });
+document.addEventListener('wheel', e => {
+  if (!onMap(e)) return;
+  e.preventDefault();
+  act.ui({ zoom: zclamp((S.ui.zoom || 0.45) * (e.deltaY < 0 ? 1.12 : 1 / 1.12)) });
+}, { passive: false });
 
 // ---------------- Overlays ----------------
 const overlay = document.getElementById('overlay');
@@ -281,7 +343,7 @@ function banner(text) {
   let b = document.getElementById('banner');
   if (!text) { b?.remove(); return; }
   if (!b) { b = document.createElement('div'); b.id = 'banner'; overlay.appendChild(b); }
-  b.textContent = text;
+  b.textContent = T(text);
 }
 
 const TOAST_ICONS = { fine: ICONS.arrive, info: 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M12 8h.01 M11 12h1v5h1', warn: 'M12 3 2 20h20z M12 9v5 M12 17h.01', danger: 'M12 3 2 20h20z M12 9v5 M12 17h.01', good: 'M5 12l5 5 9-10' };
@@ -289,7 +351,7 @@ function toast(d) {
   const box = document.getElementById('toasts');
   const el = document.createElement('div');
   el.className = `toast ${d.kind || 'info'}`;
-  el.innerHTML = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TOAST_ICONS[d.kind] || TOAST_ICONS.info}"></path></svg><div><b>${esc(d.title)}</b>${d.text ? `<span>${esc(d.text)}</span>` : ''}</div>`;
+  el.innerHTML = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TOAST_ICONS[d.kind] || TOAST_ICONS.info}"></path></svg><div><b>${esc(T(d.title))}</b>${d.text ? `<span>${esc(T(d.text))}</span>` : ''}</div>`;
   box.appendChild(el);
   if (d.sound !== false) beep(d.kind);
   if (d.vibrate) haptic(250);
@@ -325,6 +387,7 @@ function modal(html, buttons) {
       bar.appendChild(b);
     });
     overlay.appendChild(wrap);
+    translateTree(wrap);
     wrap.querySelector('input')?.focus();
   });
 }
@@ -358,13 +421,14 @@ function askPin() {
       draw();
     });
     overlay.appendChild(wrap);
+    translateTree(wrap);
   });
 }
 
 function identify(name) {
   const el = document.createElement('div');
   el.className = 'identify';
-  el.innerHTML = `<span>Dette nettbrettet heter</span><b>${esc(name)}</b>`;
+  el.innerHTML = `<span>${esc(T('Dette nettbrettet heter'))}</span><b>${esc(name)}</b>`;
   overlay.appendChild(el);
   haptic(400);
   setTimeout(() => el.remove(), 8000);
@@ -389,7 +453,7 @@ function styleButton(show) {
   if (!show) { b?.remove(); return; }
   if (b) return;
   b = document.createElement('button');
-  b.id = 'style-btn'; b.type = 'button'; b.textContent = 'Stil';
+  b.id = 'style-btn'; b.type = 'button'; b.textContent = T('Stil');
   b.onclick = stylePicker;
   overlay.appendChild(b);
 }
@@ -399,7 +463,7 @@ function stylePicker() {
   const list = ['auto', ...Object.keys(STYLE_PAGES)];
   const html = `<h2>Velg instrumentstil</h2><p>Gjelder nå. Trykk «Husk» for å bruke stilen hver gang du kjører ${esc(truck)}.</p><div class="style-list">${list.map(s => `<button type="button" data-s="${s}" class="${(s === 'auto' ? !S.ui.styleOverride : s === cur && S.ui.styleOverride) ? 'on' : ''}">${esc(STYLE_NAMES[s])}${s === 'auto' ? ` – ${esc(STYLE_NAMES[S.ctx?.autoStyle] || '')}` : ''}</button>`).join('')}</div>`;
   let chosen = S.ui.styleOverride || 'auto';
-  modal(html, [['Lukk', null], ['Husk for denne bilen', () => { if (S.ctx?.truckId) { send({ t: 'setTruckStyle', truckId: S.ctx.truckId, style: chosen }); toast({ kind: 'good', title: 'Lagret', text: `${STYLE_NAMES[chosen]} for ${truck}` }); S.ui.styleOverride = null; } }]]);
+  modal(html, [['Lukk', null], ['Husk for denne bilen', () => { if (S.ctx?.truckId) { send({ t: 'setTruckStyle', truckId: S.ctx.truckId, style: chosen }); toast({ kind: 'good', title: 'Lagret', text: `${T(STYLE_NAMES[chosen])} – ${truck}` }); S.ui.styleOverride = null; } }]]);
   document.querySelector('.style-list').onclick = e => {
     const s = e.target.closest('button')?.dataset.s; if (!s) return;
     chosen = s;
@@ -410,17 +474,20 @@ function stylePicker() {
 }
 
 // Profile editor (buttons, keys, style, truck link)
+// Keys can be typed, caught from the PC keyboard ("Trykk på PC"), or fetched from the game's own key settings.
+let captureCb = null;
 function profileEditor(p) {
   const prof = structuredClone(p);
-  const rows = prof.buttons.map((b, i) => `<tr><td><input data-i="${i}" data-f="label" value="${esc(b.label)}" maxlength="20" aria-label="Navn"></td><td><input data-i="${i}" data-f="key" value="${esc(prettyKey(b.key))}" maxlength="24" aria-label="Tast"></td><td><input type="checkbox" data-i="${i}" data-f="hold" ${b.hold ? 'checked' : ''} aria-label="Hold inne"></td></tr>`).join('');
-  const styles = ['auto', ...Object.keys(STYLE_PAGES)].map(s => `<option value="${s}" ${prof.style === s ? 'selected' : ''}>${esc(STYLE_NAMES[s])}</option>`).join('');
+  const rows = prof.buttons.map((b, i) => `<tr><td><input data-i="${i}" data-f="label" value="${esc(b.label)}" maxlength="24" aria-label="Navn"></td><td><div class="key-cell"><input data-i="${i}" data-f="key" value="${esc(prettyKey(b.key))}" maxlength="24" aria-label="Tast"><button type="button" class="cap" data-cap="${i}">Trykk på PC</button></div></td><td><input type="checkbox" data-i="${i}" data-f="hold" ${b.hold ? 'checked' : ''} aria-label="Hold inne"></td></tr>`).join('');
+  const styles = ['auto', ...Object.keys(STYLE_PAGES)].map(s => `<option value="${s}" ${prof.style === s ? 'selected' : ''}>${esc(T(STYLE_NAMES[s]))}</option>`).join('');
   const truck = S.ctx?.truckId;
   const html = `<h2>Rediger ${esc(prof.name)}</h2>
     <div class="form-row"><label>Navn <input data-f="name" value="${esc(prof.name)}" maxlength="24"></label><label>Instrumentstil <select data-f="style">${styles}</select></label></div>
-    ${truck ? `<label class="check"><input type="checkbox" data-f="truck" ${prof.trucks.includes(truck) ? 'checked' : ''}> Bruk for ${esc(S.ctx.truck || truck)}</label>` : ''}
+    ${truck && prof.game !== 'fs25' ? `<label class="check"><input type="checkbox" data-f="truck" ${prof.trucks.includes(truck) ? 'checked' : ''}> Bruk for ${esc(S.ctx.truck || truck)}</label>` : ''}
+    <div class="import-row"><button type="button" class="import">Hent tastene fra spillet</button><span class="hint">Leser tastene du har satt i spillet og lagrer dem med en gang.</span></div>
     <div class="table-wrap"><table><thead><tr><th>Knapp</th><th>Tast i spillet</th><th>Hold</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="hint">Taster: bokstaver, tall, F1–F12, Space, Enter, Up/Down/Left/Right, [ ] ; ' og kombinasjoner som Ctrl+F1.</p>`;
-  modal(html, [['Slett profil', () => act.confirm(`Slette ${prof.name}?`, 'Dette kan ikke angres.', () => send({ t: 'deleteProfile', id: prof.id }))], ['Avbryt', null], ['Lagre', w => {
+    <p class="hint">«Trykk på PC» venter i 10 sekunder på en tast fra PC-tastaturet. Du kan også skrive: bokstaver, tall, F1–F12, Space, Enter, piltaster og kombinasjoner som Ctrl+F1.</p>`;
+  const done = modal(html, [['Slett profil', () => act.confirm(`Slette ${prof.name}?`, 'Dette kan ikke angres.', () => send({ t: 'deleteProfile', id: prof.id }))], ['Avbryt', null], ['Lagre', w => {
     w.querySelectorAll('[data-i]').forEach(inp => {
       const b = prof.buttons[+inp.dataset.i];
       if (inp.dataset.f === 'hold') b.hold = inp.checked; else b[inp.dataset.f] = inp.value.trim();
@@ -431,6 +498,38 @@ function profileEditor(p) {
     if (tr && truck) { prof.trucks = prof.trucks.filter(x => x !== truck); if (tr.checked) prof.trucks.push(truck); }
     send({ t: 'saveProfile', profile: prof });
   }]]);
+  const wrap = overlay.lastElementChild;
+  wrap.querySelector('.import').onclick = () => { send({ t: 'importKeys', id: prof.id }); wrap.remove(); };
+  wrap.querySelectorAll('[data-cap]').forEach(btn => {
+    btn.onclick = () => {
+      const inp = wrap.querySelector(`input[data-i="${btn.dataset.cap}"][data-f="key"]`);
+      wrap.querySelectorAll('[data-cap]').forEach(x => { x.disabled = true; });
+      btn.classList.add('waiting');
+      const before = inp.value;
+      inp.value = ''; inp.placeholder = T('Trykk tasten på PC-tastaturet nå …');
+      captureCb = d => {
+        if (d.state === 'listening') return;
+        captureCb = null;
+        wrap.querySelectorAll('[data-cap]').forEach(x => { x.disabled = false; });
+        btn.classList.remove('waiting');
+        inp.placeholder = '';
+        if (d.state === 'done' && d.key) { inp.value = prettyKey(d.key); haptic(30); }
+        else { inp.value = before; toast({ kind: 'warn', title: 'Fikk ingen tast. Prøv igjen.', sound: false }); }
+      };
+      send({ t: 'captureKey' });
+    };
+  });
+  return done;
+}
+
+function keysImported(d) {
+  if (!d.ok) { toast({ kind: 'warn', title: 'Hent fra spillet', text: d.message }); return; }
+  const changed = (d.updated || []).map(u => `<li><b>${esc(u.label)}</b>: ${esc(prettyKey(u.from) || '–')} → ${esc(prettyKey(u.to))}</li>`).join('');
+  const missing = (d.missing || []).map(m => `<li>${esc(m)}</li>`).join('');
+  modal(`<h2>Tastene er hentet fra spillet</h2>
+    ${changed ? `<ul>${changed}</ul>` : '<p>Ingen endringer – tastene stemte allerede.</p>'}
+    ${missing ? `<p>Uten tast i spillet (bare ratt/håndkontroll):</p><ul>${missing}</ul>` : ''}
+    <p class="hint">${esc(d.source || '')}</p>`, [['OK', null]]);
 }
 
 // ---------------- Pairing screen ----------------
@@ -445,13 +544,15 @@ async function showPairing() {
   const go = async () => {
     const res = await fetch('/api/pair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: document.getElementById('pcode').value, name: document.getElementById('pname').value, model }) });
     const j = await res.json().catch(() => ({}));
-    if (!j.ok) { document.getElementById('perr').textContent = j.error || 'Det gikk ikke. Prøv igjen.'; return; }
+    if (!j.ok) { document.getElementById('perr').textContent = T(j.error || 'Det gikk ikke. Prøv igjen.'); return; }
     token = j.token; localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem('ets2dash.pairCode', document.getElementById('pcode').value);
     app?.saveToken?.(token);
     overlay.innerHTML = '<div id="toasts"></div>';
-    history.replaceState(null, '', '/');
+    if (!navigator.standalone) history.replaceState(null, '', '/');
     connect();
   };
+  translateTree(overlay);
   document.getElementById('pgo').onclick = go;
   if (code) document.getElementById('pname').focus();
 }
@@ -462,6 +563,15 @@ function nightDim() {
   const night = t.connected && (t.lowBeam || t.parkingLights) && (h >= 21 || h < 6);
   document.body.classList.toggle('night', !!night);
 }
+
+// ---------------- Keep the screen on (browser and iPad; the Android app does this itself) ----------------
+let wakeLock = null;
+async function keepAwake() {
+  if (app || wakeLock || document.visibilityState !== 'visible' || !('wakeLock' in navigator)) return;
+  try { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } catch { }
+}
+document.addEventListener('visibilitychange', keepAwake);
+document.addEventListener('pointerdown', keepAwake);
 
 // ---------------- Start ----------------
 route();

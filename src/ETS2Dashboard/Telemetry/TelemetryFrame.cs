@@ -104,6 +104,9 @@ public sealed class TelemetryFrame
     public double X { get; set; }
     public double Z { get; set; }
     public float Heading { get; set; }
+
+    /// <summary>Farming Simulator 25 details; null in the truck games.</summary>
+    public FsInfo? Fs { get; set; }
 }
 
 public sealed class TrailerInfo

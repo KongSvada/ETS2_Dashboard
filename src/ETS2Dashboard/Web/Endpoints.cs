@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
 using ETS2Dashboard.Pairing;
 using ETS2Dashboard.Plugin;
+using ETS2Dashboard.Input;
 using ETS2Dashboard.Settings;
 
 namespace ETS2Dashboard.Web;
@@ -100,6 +101,12 @@ public static class Endpoints
                 update = new { current = dash.Updates.Current, latest = dash.Updates.Latest, available = dash.Updates.Available, installing = dash.Updates.Installing },
                 career = dash.Career.Summary(),
                 log = Log.LatestLogText(),
+                language = s.Language,
+                fs25 = new { found = Fs25ModInstaller.GameFound, modInstalled = Fs25ModInstaller.Installed, modsDir = Fs25ModInstaller.ModsDir(), report = dash.Fs25Report, connected = dash.Telemetry.Fs25.Active },
+                profiles = s.Profiles.Select(p => new { p.Id, p.Name, p.Game }),
+                audioOutputs = Pc.Audio.ListOutputs().Select(d => new { id = d.Id, name = d.Name, isDefault = d.IsDefault, isVirtual = d.IsVirtual,
+                    chosen = s.AudioOutputs.Count > 0 ? s.AudioOutputs.Contains(d.Id) : !d.IsVirtual }),
+                audioChosen = s.AudioOutputs.Count > 0,
             }, Json.Options);
         });
         app.MapPost("/api/admin/newcode", () => { dash.Pairing.NewCode(); return Results.Ok(); });
@@ -116,6 +123,8 @@ public static class Endpoints
                 if (r.TryGetProperty("discord", out var dc)) s.Discord = dc.Deserialize<DiscordHotkeys>(Json.Options) ?? s.Discord;
                 if (r.TryGetProperty("extraGameFolders", out var eg)) s.ExtraGameFolders = eg.Deserialize<List<string>>(Json.Options) ?? new();
                 if (r.TryGetProperty("port", out var port) && port.TryGetInt32(out var pn) && pn is > 1024 and < 65535) s.Port = pn;
+                if (r.TryGetProperty("language", out var lang) && lang.GetString() is "auto" or "no" or "en") s.Language = lang.GetString()!;
+                if (r.TryGetProperty("audioOutputs", out var ao)) s.AudioOutputs = ao.Deserialize<List<string>>(Json.Options) ?? new();
             });
             if (r.TryGetProperty("demo", out var demo)) dash.Telemetry.DemoWhenIdle = demo.GetBoolean();
             return Results.Ok();
@@ -141,6 +150,15 @@ public static class Endpoints
             var id = doc.RootElement.GetProperty("id").GetString();
             foreach (var c in dash.Hub.Clients.Where(c => c.Device.Id == id)) await dash.Hub.SendAsync(c, "identify", new { name = c.Device.Name });
             return Results.Ok();
+        });
+        app.MapPost("/api/admin/fs25/install", async () => { var r = Fs25ModInstaller.Install(); await dash.BroadcastStateAsync(); return Results.Json(new { report = r }); });
+        app.MapPost("/api/admin/keys/import", async (HttpContext ctx) =>
+        {
+            using var doc = await JsonDocument.ParseAsync(ctx.Request.Body);
+            var id = doc.RootElement.GetProperty("id").GetString();
+            GameBindings.ImportResult? result = null;
+            dash.Settings.Update(s => { var p = s.Profiles.FirstOrDefault(x => x.Id == id); if (p != null) result = GameBindings.Import(p); });
+            return result == null ? Results.NotFound() : Results.Json(result, Json.Options);
         });
         app.MapPost("/api/admin/plugin/install", () => Results.Json(new { report = PluginInstaller.InstallAll(dash.Settings.Current) }));
         app.MapPost("/api/admin/update/check", async () => { await dash.Updates.CheckAsync(); return Results.Ok(); });

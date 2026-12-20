@@ -1,0 +1,29 @@
+<div class="ph">
+  <div class="ph-body">
+    <header class="ph-top"><span class="ph-title">Kart</span><span class="ph-pill"><span class="ph-dot" style="background: {{connDot}}"></span>{{deviceName}} · {{connText}}</span></header>
+    <main class="ph-main">
+      <div class="ph-split">
+        <div class="ph-map">
+          <svg data-map="1" viewBox="0 0 790 776" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kart" style="touch-action: none" sc-html="{{mapSvg}}"></svg>
+          <div style="position: absolute; left: 10px; top: 10px; right: 10px; display: flex; align-items: center; gap: 10px; background: rgba(20,23,26,.92); border-radius: 12px; padding: 8px 12px">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{navIcon}}"/></svg>
+            <div style="min-width: 0"><div class="ph-big" style="font-size: 26px">{{navDist}}</div><div style="font-size: 14px; color: #c7ccd2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{navText}}</div></div>
+          </div>
+        </div>
+        <div class="ph-card" style="display: flex; flex-direction: column; gap: 10px; justify-content: center">
+          <span style="font-size: 13px; color: #8b929b">{{mediaHeader}}</span>
+          <div style="min-width: 0"><div style="font-size: 20px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{trackTitle}}</div><div style="font-size: 15px; color: #8b929b">{{trackArtist}}</div></div>
+          <div style="display: flex; justify-content: space-around; align-items: center">
+            <button type="button" class="ph-btn" onClick="{{volDown}}" aria-label="Volum ned">−</button>
+            <button type="button" class="ph-btn" onClick="{{mediaPrev}}" aria-label="Forrige låt">⏮</button>
+            <button type="button" class="ph-btn pri" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="min-width: 64px"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="{{playIcon}}"/></svg></button>
+            <button type="button" class="ph-btn" onClick="{{mediaNext}}" aria-label="Neste låt">⏭</button>
+            <button type="button" class="ph-btn" onClick="{{volUp}}" aria-label="Volum opp">+</button>
+          </div>
+          <span style="font-size: 13px; color: #8b929b">{{trackRight}}</span>
+        </div>
+      </div>
+    </main>
+  </div>
+  <nav class="ph-tabs" aria-label="Sider"><a href="#/knapper" class="{{tabs.knapper}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg><span>Knapper</span></a><a href="#/instrumenter" class="{{tabs.instrumenter}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0 M12 16l4-5 M9 20h6"/></svg><span>Instrumenter</span></a><a href="#/media" class="{{tabs.media}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14"/></svg><span>Kart</span></a><a href="#/pc" class="{{tabs.pc}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3z M8 20h8 M12 16v4"/></svg><span>PC</span></a><a href="#/oppsett" class="{{tabs.oppsett}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6 M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Mer</span></a></nav>
+</div>

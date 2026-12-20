@@ -32,15 +32,36 @@ CloseApplications=force
 RestartApplications=no
 WizardStyle=modern
 MinVersion=10.0
+ShowLanguageDialog=auto
 
 [Languages]
 Name: "norwegian"; MessagesFile: "compiler:Languages\Norwegian.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
+[CustomMessages]
+norwegian.Autostart=Start ETS2_Dashboard når Windows starter (anbefalt)
+english.Autostart=Start ETS2_Dashboard when Windows starts (recommended)
+norwegian.StartupGroup=Oppstart:
+english.StartupGroup=Startup:
+norwegian.DesktopIcon=Lag snarvei på skrivebordet
+english.DesktopIcon=Create a desktop shortcut
+norwegian.ShortcutGroup=Snarveier:
+english.ShortcutGroup=Shortcuts:
+norwegian.PublicNet=Tillat nettbrett også når Windows-nettverket står som «Offentlig»
+english.PublicNet=Allow tablets also when the Windows network is set to "Public"
+norwegian.NetworkGroup=Nettverk:
+english.NetworkGroup=Network:
+norwegian.Firewall=Setter opp brannmuren …
+english.Firewall=Setting up the firewall …
+norwegian.Plugins=Installerer telemetri-plugin i ETS2/ATS og moden i Farming Simulator 25 …
+english.Plugins=Installing the telemetry plugin in ETS2/ATS and the mod in Farming Simulator 25 …
+norwegian.StartNow=Start ETS2_Dashboard nå
+english.StartNow=Start ETS2_Dashboard now
+
 [Tasks]
-Name: "autostart"; Description: "Start ETS2_Dashboard når Windows starter (anbefalt)"; GroupDescription: "Oppstart:"
-Name: "desktopicon"; Description: "Lag snarvei på skrivebordet"; GroupDescription: "Snarveier:"; Flags: unchecked
-Name: "publicnet"; Description: "Tillat nettbrett også når Windows-nettverket står som «Offentlig»"; GroupDescription: "Nettverk:"; Flags: unchecked
+Name: "autostart"; Description: "{cm:Autostart}"; GroupDescription: "{cm:StartupGroup}"
+Name: "desktopicon"; Description: "{cm:DesktopIcon}"; GroupDescription: "{cm:ShortcutGroup}"; Flags: unchecked
+Name: "publicnet"; Description: "{cm:PublicNet}"; GroupDescription: "{cm:NetworkGroup}"; Flags: unchecked
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -52,13 +73,13 @@ Name: "{userstartup}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; Tasks: autost
 
 [Run]
 ; Firewall: let tablets on the home network reach the program (TCP web server + UDP discovery).
-Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""{#MyAppName}"""; Flags: runhidden; StatusMsg: "Setter opp brannmuren …"
+Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""{#MyAppName}"""; Flags: runhidden; StatusMsg: "{cm:Firewall}"
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""{#MyAppName}"" dir=in action=allow program=""{app}\{#MyAppExe}"" enable=yes profile=private,domain"; Flags: runhidden; Tasks: not publicnet
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""{#MyAppName}"" dir=in action=allow program=""{app}\{#MyAppExe}"" enable=yes profile=any"; Flags: runhidden; Tasks: publicnet
-; Telemetry plugin into ETS2/ATS.
-Filename: "{app}\{#MyAppExe}"; Parameters: "--install-plugin"; Flags: runhidden waituntilterminated; StatusMsg: "Installerer telemetri-plugin i spillet …"
+; Telemetry plugin into ETS2/ATS, and the mod into Farming Simulator 25 (the program also does this itself when it starts).
+Filename: "{app}\{#MyAppExe}"; Parameters: "--install-plugin"; Flags: runhidden waituntilterminated; StatusMsg: "{cm:Plugins}"
 ; Start the program (also after a silent self-update).
-Filename: "{app}\{#MyAppExe}"; Description: "Start ETS2_Dashboard nå"; Flags: nowait postinstall skipifsilent runasoriginaluser
+Filename: "{app}\{#MyAppExe}"; Description: "{cm:StartNow}"; Flags: nowait postinstall skipifsilent runasoriginaluser
 Filename: "{app}\{#MyAppExe}"; Flags: nowait runasoriginaluser; Check: WizardSilent
 
 [UninstallRun]

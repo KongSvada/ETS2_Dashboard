@@ -64,10 +64,36 @@ public static class Defaults
         B("motor", "Motor start/stopp", "E", Icons.Power, "engineOn", "#3ccf6e"),
     };
 
+    /// <summary>Farming Simulator 25. Keys left empty are filled in from the game's own inputBinding.xml.</summary>
+    public static List<GameButton> FarmButtons() => new()
+    {
+        B("fs-lys", "Lys", "F", Icons.LowBeam, "lowBeam", "#3ccf6e"),
+        B("fs-arbeidslys", "Arbeidslys foran", "", Icons.HighBeam, "workFront", "#3b82f6"),
+        B("fs-arbeidslysbak", "Arbeidslys bak", "", Icons.HighBeam, "workBack", "#3b82f6"),
+        B("fs-varsellys", "Varsellys", "Home", Icons.Beacon, "beacon"),
+        B("fs-hjelper", "Hjelper", "H", Icons.Cruise, "ai", "#a855f7"),
+        B("fs-motor", "Motor start/stopp", "", Icons.Power, "engineOn", "#3ccf6e"),
+        B("fs-blinkv", "Blinklys V", "", Icons.Left, "blinkLActive", "#3ccf6e"),
+        B("fs-nodblink", "Nødblink", "", Icons.Hazard, "hazard", "#ef4444"),
+        B("fs-blinkh", "Blinklys H", "", Icons.Right, "blinkRActive", "#3ccf6e"),
+        B("fs-senk", "Senk / hev redskap", "V", Icons.EngineBrake, "implLowered"),
+        B("fs-start", "Start / stopp redskap", "B", Icons.Power, "implOn", "#3ccf6e"),
+        B("fs-brett", "Brett ut / inn", "X", Icons.Retarder),
+        B("fs-fest", "Fest / løsne", "Q", Icons.Trailer),
+        B("fs-velg", "Velg redskap", "G", Icons.Diff),
+        B("fs-cruise", "Cruise control", "", Icons.Cruise, "cruiseOn", "#3ccf6e"),
+        B("fs-bytt", "Bytt kjøretøy", "Tab", Icons.Truck),
+        B("fs-kamera", "Kamera", "C", Icons.Camera),
+        B("fs-horn", "Horn", "", Icons.Horn, hold: true),
+    };
+
+    public static Profile FarmProfile() => new() { Id = "gaarden", Name = "Gården", Game = "fs25", Style = "traktor", Buttons = FarmButtons() };
+
     public static List<Profile> Profiles() => new()
     {
         new Profile { Id = "langtransport", Name = "Langtransport", Game = "ets2", Style = "auto", Buttons = TruckButtons() },
         new Profile { Id = "amerikaner", Name = "Amerikaner", Game = "ats", Style = "auto", Buttons = TruckButtons() },
+        FarmProfile(),
     };
 
     private static PcKey K(string action, string label, string sub, string icon, string color = "#3b82f6") =>
@@ -115,5 +141,5 @@ public static class Defaults
         return "standard";
     }
 
-    public static readonly string[] Styles = { "standard", "retroA", "retroB", "digital", "modernA", "modernB", "modernC" };
+    public static readonly string[] Styles = { "standard", "retroA", "retroB", "digital", "modernA", "modernB", "modernC", "traktor" };
 }

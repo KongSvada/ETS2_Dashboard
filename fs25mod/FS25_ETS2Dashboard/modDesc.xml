@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="92">
+    <author>kongsvada</author>
+    <version>1.1.0.0</version>
+    <title>
+        <en>ETS2_Dashboard</en>
+        <no>ETS2_Dashboard</no>
+    </title>
+    <description>
+        <en><![CDATA[Sends the data of the tractor you drive (speed, engine, fuel, lights, implements) to the ETS2_Dashboard program on your PC, so a tablet or phone can show it.
+
+The mod only reads data and changes nothing in the game. It must be ticked when you load a savegame. In multiplayer, the host must have it too.
+
+https://github.com/kongsvada/ETS2_Dashboard]]></en>
+        <no><![CDATA[Sender data fra traktoren du kjører (fart, motor, drivstoff, lys, redskaper) til ETS2_Dashboard-programmet på PC-en, så et nettbrett eller en mobil kan vise det.
+
+Moden leser bare data og endrer ingenting i spillet. Den må hakes av når du laster et lagret spill. I flerspiller må verten også ha den.
+
+https://github.com/kongsvada/ETS2_Dashboard]]></no>
+    </description>
+    <iconFilename>icon_ETS2Dashboard.dds</iconFilename>
+    <multiplayer supported="true" />
+    <extraSourceFiles>
+        <sourceFile filename="ETS2Dashboard.lua" />
+    </extraSourceFiles>
+</modDesc>

@@ -33,8 +33,20 @@ class Page:
         return self
 
     def save(self, out=None):
-        (OUT / f'{out or self.name}.html').write_text(self.s + '\n', encoding='utf-8')
+        (OUT / f'{out or self.name}.html').write_text(extras_1_1(self.s) + '\n', encoding='utf-8')
         print('wrote', out or self.name)
+
+LANG_ROW = ('\n          <div style="display: flex; align-items: center; gap: 10px; font-size: 16px"><span style="color: #8b929b">Språk / Language</span>'
+            '<button type="button" onClick="{{cycleLang}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #2a2f36; '
+            'background: transparent; color: #e8e6e1; font-family: inherit; font-size: 16px; cursor: pointer">{{langName}} ›</button></div>')
+
+def extras_1_1(html):
+    """1.1: the language row and a pinch-zoomable map."""
+    html = html.replace('<svg width="790" height="776" viewBox="0 0 790 776" role="img" aria-label="Kart" style="position: absolute; inset: 0"',
+                        '<svg data-map="1" width="790" height="776" viewBox="0 0 790 776" role="img" aria-label="Kart" style="position: absolute; inset: 0; touch-action: none"')
+    if '{{cycleStart}}' in html and '{{cycleLang}}' not in html:
+        html = html.replace('{{startPageName}} ›</button></div>', '{{startPageName}} ›</button></div>' + LANG_ROW, 1)
+    return html
 
 LINKS = {'Main.dc.html': '#/knapper', 'Dashboard.dc.html': '#/instrumenter', 'PC.dc.html': '#/pc', 'Media.dc.html': '#/media',
          'Oppsett.dc.html': '#/oppsett', 'Profiler.dc.html': '#/oppsett/profiler', 'Nettbrett.dc.html': '#/oppsett/nettbrett',
@@ -240,7 +252,8 @@ p.save('oppsett')
 p = subnav(common(Page('Profiler')))
 p.r('4 lastebilprofiler', '{{ets2Count}} lastebilprofiler', count=None)
 p.r('3 lastebilprofiler', '{{ets2Count}} lastebilprofiler', count=None)
-p.re(r'<button type="button" style="([^"]*)">Installer mod</button>', r'<button type="button" onClick="{{fsMod}}" style="\1">Installer mod</button>')
+p.re(r'<button type="button" style="([^"]*)">Installer mod</button>', r'<button type="button" onClick="{{fsMod}}" style="\1">{{fsBtn}}</button>')
+p.r('Trenger telemetri-mod', '{{fsStatus}}')
 p.re(r'<button type="button" style="([^"]*)">Vis hvordan</button>', r'<button type="button" onClick="{{howTo}}" style="\1">Vis hvordan</button>', count=2)
 p.r('onClick="{{toggleAuto}}"', 'onClick="{{toggleAuto}}"')
 # Profile cards → live list

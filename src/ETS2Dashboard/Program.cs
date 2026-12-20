@@ -10,12 +10,18 @@ public static class Program
     public static int Main(string[] args)
     {
         // Helper modes used by the installer.
-        if (args.Contains("--install-plugin")) { Console.WriteLine(PluginInstaller.InstallAll()); return 0; }
-        if (args.Contains("--uninstall-cleanup")) { PluginInstaller.UninstallAll(); return 0; }
+        if (args.Contains("--install-plugin"))
+        {
+            Console.WriteLine(PluginInstaller.InstallAll());
+            if (Fs25ModInstaller.GameFound) Console.WriteLine(Fs25ModInstaller.Install());
+            return 0;
+        }
+        if (args.Contains("--uninstall-cleanup")) { PluginInstaller.UninstallAll(); Fs25ModInstaller.Uninstall(); return 0; }
         if (args.Contains("--version")) { Console.WriteLine(AppInfo.Version); return 0; }
 
         using var mutex = new Mutex(true, @"Local\ETS2_Dashboard_SingleInstance", out var first);
         var settingsPeek = new Settings.SettingsStore();
+        AppText.Set(settingsPeek.Current.Language);
         var adminUrl = $"http://localhost:{settingsPeek.Current.Port}/admin/";
         if (!first) { OpenBrowser(adminUrl); return 0; }
 
@@ -33,12 +39,13 @@ public static class Program
         var quit = new ManualResetEventSlim();
         var tray = new TrayIcon($"ETS2_Dashboard {AppInfo.Version}", () => OpenBrowser(adminUrl), new()
         {
-            ("Åpne kontrollpanel", () => OpenBrowser(adminUrl)),
-            ("Par nytt nettbrett", () => { dash.Pairing.NewCode(); OpenBrowser(adminUrl + "#par"); }),
-            ("Installer telemetri-plugin på nytt", () => dash.RaiseNotify("Plugin", PluginInstaller.InstallAll(dash.Settings.Current))),
-            ("Se etter oppdatering", () => { dash.Updates.CheckAsync().Wait(); dash.RaiseNotify("Oppdatering", dash.Updates.Available ? $"Versjon {dash.Updates.Latest} er klar" : "Du har nyeste versjon"); }),
+            (AppText.L("Åpne kontrollpanel", "Open control panel"), () => OpenBrowser(adminUrl)),
+            (AppText.L("Par nytt nettbrett eller mobil", "Pair a new tablet or phone"), () => { dash.Pairing.NewCode(); OpenBrowser(adminUrl + "#par"); }),
+            (AppText.L("Installer telemetri-plugin på nytt", "Reinstall the telemetry plugin"), () => dash.RaiseNotify("Plugin", PluginInstaller.InstallAll(dash.Settings.Current))),
+            (AppText.L("Installer FS25-moden", "Install the FS25 mod"), () => dash.RaiseNotify("Farming Simulator 25", Fs25ModInstaller.Install())),
+            (AppText.L("Se etter oppdatering", "Check for updates"), () => { dash.Updates.CheckAsync().Wait(); dash.RaiseNotify(AppText.L("Oppdatering", "Update"), dash.Updates.Available ? AppText.L($"Versjon {dash.Updates.Latest} er klar", $"Version {dash.Updates.Latest} is ready") : AppText.L("Du har nyeste versjon", "You have the latest version")); }),
             ("-", () => { }),
-            ("Avslutt", () => quit.Set()),
+            (AppText.L("Avslutt", "Quit"), () => quit.Set()),
         });
         dash.Notify += (t, x) => tray.ShowBalloon(t, x);
 
@@ -51,7 +58,7 @@ public static class Program
             Log.Error($"Could not start web server on port {dash.Settings.Current.Port}", ex);
             tray.Start();
             Thread.Sleep(500);
-            tray.ShowBalloon("ETS2_Dashboard", $"Port {dash.Settings.Current.Port} er opptatt. Lukk andre programmer eller bytt port.");
+            tray.ShowBalloon("ETS2_Dashboard", AppText.L($"Port {dash.Settings.Current.Port} er opptatt. Lukk andre programmer eller bytt port.", $"Port {dash.Settings.Current.Port} is in use. Close other programs or change the port."));
             Thread.Sleep(8000);
             return 1;
         }

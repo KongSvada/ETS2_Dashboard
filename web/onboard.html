@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koble til ETS2_Dashboard</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/fonts.css">
 <style>
   body { margin: 0; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; }
@@ -21,20 +23,37 @@
 </head>
 <body>
 <main>
-  <h1>Koble til ETS2_Dashboard</h1>
-  <p>Paringskode: <span class="code" id="code">–</span></p>
+  <h1 data-en="Connect to ETS2_Dashboard">Koble til ETS2_Dashboard</h1>
+  <p><span data-en="Pairing code:">Paringskode:</span> <span class="code" id="code">–</span></p>
+  <section id="ios" hidden>
+    <div class="step"><span class="num">1</span><div>
+      <h2 data-en="Open the app page">Åpne app-siden</h2>
+      <p data-en="Tap the button. The ETS2_Dashboard app opens in Safari.">Trykk på knappen. ETS2_Dashboard-appen åpner seg i Safari.</p>
+      <a class="btn" id="iosgo" href="/" data-en="Open the app page">Åpne app-siden</a>
+    </div></div>
+    <div class="step"><span class="num">2</span><div>
+      <h2 data-en="Add it to the Home Screen">Legg den til på Hjem-skjermen</h2>
+      <p data-en="Tap Share (the square with an arrow) in Safari and choose “Add to Home Screen”. Then open ETS2_Dashboard from the Home Screen, type the code above and give the device a name.">Trykk på Del (firkanten med pil opp) i Safari og velg «Legg til på Hjem-skjerm». Åpne så ETS2_Dashboard fra Hjem-skjermen, skriv inn koden over og gi enheten et navn.</p>
+    </div></div>
+    <div class="step"><span class="num">3</span><div>
+      <h2 data-en="Keep the screen on">Hold skjermen på</h2>
+      <p data-en="The app tries to keep the screen on by itself. If the iPad still locks: Settings › Display &amp; Brightness › Auto-Lock › Never while you play. Give the PC a fixed IP address in the router, so the Home Screen app always finds it.">Appen prøver å holde skjermen på selv. Låser iPad-en seg likevel: Innstillinger › Skjerm og lysstyrke › Autolås › Aldri mens du spiller. Gi PC-en fast IP-adresse i ruteren, så finner Hjem-skjerm-appen den alltid.</p>
+    </div></div>
+  </section>
+  <section id="android">
   <div class="step"><span class="num">1</span><div>
-    <h2>Last ned appen</h2>
-    <p>Appen hentes rett fra PC-en. Tillat «Installer ukjente apper» for Chrome første gang, og trykk «Installer likevel» hvis telefonen advarer.</p>
-    <a class="btn" id="apk" href="/apk/ETS2_Dashboard.apk">Last ned appen</a>
-    <p id="noapk" hidden>Appen er ikke med i denne versjonen – bruk nettleseren (lenken nederst).</p>
+    <h2 data-en="Download the app">Last ned appen</h2>
+    <p data-en="The app comes straight from your PC, not from Google Play, so Android asks first. The first time: tap “Settings”, turn on “Allow from this source” and go back. If Play Protect warns you, tap “Install anyway” (it may be under “More details”). That is normal for this app.">Appen hentes rett fra PC-en din, ikke fra Google Play, så Android spør først. Første gang: trykk «Innstillinger», slå på «Tillat fra denne kilden» og gå tilbake. Advarer Play Protect, trykk «Installer likevel» (kan ligge under «Flere detaljer»). Det er normalt for denne appen.</p>
+    <a class="btn" id="apk" href="/apk/ETS2_Dashboard.apk" data-en="Download the app">Last ned appen</a>
+    <p id="noapk" hidden data-en="The app is not included in this version – use the browser (link at the bottom).">Appen er ikke med i denne versjonen – bruk nettleseren (lenken nederst).</p>
   </div></div>
   <div class="step"><span class="num">2</span><div>
-    <h2>Åpne appen og koble til</h2>
-    <p>Når appen er installert, trykk her. Appen åpner seg og kobler seg til PC-en med en gang.</p>
-    <a class="btn" id="open" href="#">Åpne appen</a>
+    <h2 data-en="Open the app and connect">Åpne appen og koble til</h2>
+    <p data-en="When the app is installed, tap here. It opens and connects to the PC straight away.">Når appen er installert, trykk her. Appen åpner seg og kobler seg til PC-en med en gang.</p>
+    <a class="btn" id="open" href="#" data-en="Open the app">Åpne appen</a>
   </div></div>
-  <a class="alt" id="browser" href="/">Bruk nettleseren i stedet →</a>
+  <a class="alt" id="browser" href="/" data-en="Use the browser instead →">Bruk nettleseren i stedet →</a>
+  </section>
 </main>
 <script>
   const q = new URLSearchParams(location.search);
@@ -42,6 +61,14 @@
   document.getElementById('code').textContent = code || '–';
   document.getElementById('open').href = `intent://pair?h=${host}&p=${port}&c=${code}#Intent;scheme=ets2dash;package=no.kongsvada.ets2dashboard;end`;
   document.getElementById('browser').href = `/?pair=${encodeURIComponent(code)}`;
+  // iPad and iPhone: no APK; the app is added to the Home Screen from Safari.
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) { document.getElementById('ios').hidden = false; document.getElementById('android').hidden = true; document.getElementById('iosgo').href = `/?pair=${encodeURIComponent(code)}`; }
+  // English when the device is not set to Norwegian.
+  if (!/^(nb|nn|no)\b/i.test(navigator.language || 'nb')) {
+    document.documentElement.lang = 'en'; document.title = 'Connect to ETS2_Dashboard';
+    document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
+  }
   fetch('/apk/ETS2_Dashboard.apk', { method: 'HEAD' }).then(r => { if (!r.ok) { document.getElementById('apk').hidden = true; document.getElementById('noapk').hidden = false; } });
 </script>
 </body>

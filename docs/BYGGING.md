@@ -31,10 +31,11 @@ Hver push til `main` lager også en testbygging (last ned under **Actions**), ut
 | `android` | Android-appen (Java) som viser nettbrett-appen i fullskjerm |
 | `installer` | Inno Setup-skriptet som lager installasjonsfilen |
 | `design` | Designskissene sidene er laget fra |
-| `tools` | `build_templates.py` (design → sider) og nøkkelskript |
+| `tools` | `build_templates.py` (design → sider), `build_phone.py` (mobilsider) og nøkkelskript |
+| `fs25mod` | Moden til Farming Simulator 25 (Lua). Programmet pakker den som zip i spillets modmappe |
 
 ## Endre en side
-Sidene i `web/pages` lages fra designfilene i `design/` med `python3 tools/build_templates.py`. Verdiene fylles inn av `web/js/pages.js`.
+Sidene i `web/pages` lages fra designfilene i `design/` med `python3 tools/build_templates.py` (unntak: `style-traktor.html` er skrevet direkte). Mobilsidene i `web/pages-phone` lages med `python3 tools/build_phone.py`. Verdiene fylles inn av `web/js/pages.js`. Engelsk tekst ligger i `web/js/lang-en.js`: sidene skrives på norsk, og appen bytter teksten når enheten bruker engelsk.
 
 ## Teste lokalt (valgfritt)
 Med .NET 8 SDK: `dotnet run --project src/ETS2Dashboard` og åpne `http://localhost:8787/admin/`. Uten spillet vises demodata.

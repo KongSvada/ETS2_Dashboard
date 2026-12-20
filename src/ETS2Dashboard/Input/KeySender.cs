@@ -63,6 +63,20 @@ public static class KeySender
 
     public static bool IsKnown(string key) => Parse(key).Count > 0;
 
+    private static readonly Dictionary<(ushort, bool), string> ByScan = Keys
+        .Where(kv => kv.Value.Vk == 0).GroupBy(kv => (kv.Value.Scan, kv.Value.Extended)).ToDictionary(g => g.Key, g => g.First().Key);
+    private static readonly Dictionary<ushort, string> ByVk = Keys
+        .Where(kv => kv.Value.Vk != 0).GroupBy(kv => kv.Value.Vk).ToDictionary(g => g.Key, g => g.First().Key);
+
+    /// <summary>Our name for a physical key (scan code + extended flag), or for a media key by virtual-key code. Null if unknown.</summary>
+    public static string? NameFor(ushort scan, bool extended, uint vk = 0)
+    {
+        if (vk != 0 && ByVk.TryGetValue((ushort)vk, out var m)) return m;
+        if (scan != 0 && ByScan.TryGetValue((scan, extended), out var n)) return n;
+        if (scan != 0 && extended && ByScan.TryGetValue((scan, false), out var n2)) return n2;
+        return null;
+    }
+
     private static List<KeyDef> Parse(string combo)
     {
         var list = new List<KeyDef>();

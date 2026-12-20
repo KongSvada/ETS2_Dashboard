@@ -85,6 +85,9 @@ public sealed class MapService
     /// <summary>Nav payload for the tablets (called ~2 times per second).</summary>
     public object Update(TelemetryFrame f)
     {
+        if (f.Game == "fs25")
+            return new { status = "fs25", ready = false, hasRoute = false, next = (object?)null, then = (object?)null, route = (object?)null,
+                roads = new List<object>(), labels = new List<object>(), navDistance = 0f, navTime = 0f };
         if (f.Connected && !f.Demo) EnsureLoaded(f.Game);
         var g = _graph;
         var tx = (float)f.X; var tz = (float)f.Z;

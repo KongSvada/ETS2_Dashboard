@@ -227,27 +227,61 @@ public static class Audio
         catch { return ""; }
     }
 
-    /// <summary>Switches the default playback device to the next active one (e.g. headphones ↔ speakers). Returns the new name.</summary>
-    public static string NextOutputDevice()
+    public sealed record OutputDevice(string Id, string Name, bool IsDefault, bool IsVirtual);
+
+    // Virtual playback devices from voice changers, mixers and streaming tools. Sound sent there is not heard
+    // unless another program passes it on, so "Bytt lydkilde" skips them unless they are chosen in the control panel.
+    private static readonly string[] VirtualMarks =
+        { "voicemod", "virtual", "vb-audio", "voicemeeter", "cable input", "steam streaming", "nvidia broadcast", "sonar", "wave link", "elgato" };
+
+    public static bool LooksVirtual(string name) => VirtualMarks.Any(m => name.Contains(m, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>All active playback devices, in Windows' order.</summary>
+    public static List<OutputDevice> ListOutputs()
     {
-        if (!OperatingSystem.IsWindows()) return "";
+        var list = new List<OutputDevice>();
+        if (!OperatingSystem.IsWindows()) return list;
         lock (Gate) try
         {
             var en = Enumerator();
-            en.GetDefaultAudioEndpoint(EDataFlow.eRender, ERole.eMultimedia, out var cur);
-            cur.GetId(out var curId);
+            string curId = "";
+            if (en.GetDefaultAudioEndpoint(EDataFlow.eRender, ERole.eMultimedia, out var cur) == 0 && cur != null) cur.GetId(out curId);
             en.EnumAudioEndpoints(EDataFlow.eRender, DEVICE_STATE_ACTIVE, out var col);
             col.GetCount(out var n);
-            var ids = new List<(string id, string name)>();
-            for (int i = 0; i < n; i++) { col.Item(i, out var d); d.GetId(out var id); ids.Add((id, FriendlyName(d))); }
-            if (ids.Count < 2) return ids.FirstOrDefault().name ?? "";
-            var idx = ids.FindIndex(x => x.id == curId);
-            var next = ids[(idx + 1) % ids.Count];
+            for (int i = 0; i < n; i++)
+            {
+                if (col.Item(i, out var d) != 0 || d == null) continue;
+                d.GetId(out var id);
+                var name = FriendlyName(d);
+                list.Add(new OutputDevice(id, name, id == curId, LooksVirtual(name)));
+            }
+        }
+        catch (Exception ex) { Log.Error("Listing audio devices failed", ex); }
+        return list;
+    }
+
+    /// <summary>
+    /// Switches the default playback device to the next one (e.g. headphones ↔ speakers). Only the devices chosen in the
+    /// control panel take part; with none chosen, every active device that is not virtual. Returns the new name.
+    /// </summary>
+    public static string NextOutputDevice(IReadOnlyCollection<string> chosen)
+    {
+        if (!OperatingSystem.IsWindows()) return "";
+        var all = ListOutputs();
+        var ring = chosen.Count > 0 ? all.Where(d => chosen.Contains(d.Id)).ToList() : all.Where(d => !d.IsVirtual).ToList();
+        Log.Info("Lydutganger: " + string.Join(" | ", all.Select(d => $"{d.Name}{(d.IsDefault ? " [standard]" : "")}{(d.IsVirtual ? " [virtuell]" : "")}{(ring.Contains(d) ? " [med]" : "")}")));
+        if (ring.Count == 0) return AppText.L("Ingen lydutganger å bytte mellom", "No audio outputs to switch between");
+        var idx = ring.FindIndex(d => d.IsDefault);
+        if (ring.Count == 1 && idx == 0) return ring[0].Name;
+        var next = ring[(idx + 1) % ring.Count];   // idx −1 (default not in the ring) gives the first one
+        lock (Gate) try
+        {
             var policy = (IPolicyConfig)new PolicyConfigClient();
-            policy.SetDefaultEndpoint(next.id, ERole.eConsole);
-            policy.SetDefaultEndpoint(next.id, ERole.eMultimedia);
-            policy.SetDefaultEndpoint(next.id, ERole.eCommunications);
-            return next.name;
+            policy.SetDefaultEndpoint(next.Id, ERole.eConsole);
+            policy.SetDefaultEndpoint(next.Id, ERole.eMultimedia);
+            policy.SetDefaultEndpoint(next.Id, ERole.eCommunications);
+            Log.Info("Lydutgang byttet til " + next.Name);
+            return next.Name;
         }
         catch (Exception ex) { Log.Error("Switching audio device failed", ex); return ""; }
     }

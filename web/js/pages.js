@@ -1,6 +1,12 @@
 // Live values for every page template. Each function gets the app state S and an `act` helper object.
-const nb = new Intl.NumberFormat('nb-NO', { maximumFractionDigits: 0 });
-const nb1 = new Intl.NumberFormat('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+let nb = new Intl.NumberFormat('nb-NO', { maximumFractionDigits: 0 });
+let nb1 = new Intl.NumberFormat('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+/** Numbers follow the app language: "1 547,5" in Norwegian, "1,547.5" in English. */
+export function setNumberLocale(lang) {
+  const loc = lang === 'en' ? 'en-GB' : 'nb-NO';
+  nb = new Intl.NumberFormat(loc, { maximumFractionDigits: 0 });
+  nb1 = new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const pct = (a, b) => (b > 0 ? clamp(Math.round((a / b) * 100), 0, 100) : 0);
 const fmtKm = m => (m >= 10000 ? nb.format(m / 1000) : nb1.format(m / 1000));
@@ -12,13 +18,15 @@ const clockFromMin = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:$
 
 export const STYLE_PAGES = {
   standard: 'style-standard', retroA: 'style-retroA', retroB: 'style-retroB', digital: 'style-digital',
-  modernA: 'style-modernA', modernB: 'style-modernB', modernC: 'style-modernC',
+  modernA: 'style-modernA', modernB: 'style-modernB', modernC: 'style-modernC', traktor: 'style-traktor',
 };
 export const STYLE_NAMES = {
   auto: 'Automatisk', standard: 'Standard (2016–)', retroA: 'Klassisk A (tidlig 90-tall)', retroB: 'Klassisk B (1993–2001)',
   digital: 'Fulldigital (generisk)', modernA: 'Moderne A (widescreen)', modernB: 'Moderne B (stort tall)', modernC: 'Moderne C (2012–2020)',
+  traktor: 'Traktor (Farming Simulator 25)',
 };
 export const START_PAGES = [['knapper', 'Knapper'], ['instrumenter', 'Instrumenter'], ['pc', 'PC'], ['media', 'Kart og Spotify']];
+export const LANGS = [['', 'Automatisk / Automatic'], ['no', 'Norsk'], ['en', 'English']];
 
 export const ICONS = {
   right: 'M8 21V11c0-3 2-5 5-5h6 M15 2l4 4-4 4', left: 'M16 21V11c0-3-2-5-5-5H5 M9 2 5 6l4 4',
@@ -113,7 +121,7 @@ export const PAGES = {
     const t = S.tel, c = common(S);
     const prof = act.profile();
     const buttons = (prof?.buttons || []).map(b => {
-      const active = b.state ? !!t[b.state] : false;
+      const active = b.state ? !!(t[b.state] ?? t.fs?.[b.state]) : false;
       const blink = b.state === 'blinkLActive' || b.state === 'blinkRActive' || b.state === 'hazard';
       const lit = active && (!blink || t.blinkL || t.blinkR);
       const base = 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; cursor: pointer; font-family: inherit; padding: 8px; min-height: 44px; touch-action: manipulation; user-select: none; -webkit-user-select: none; ';
@@ -342,7 +350,7 @@ export const PAGES = {
       return {
         name: p.name, active,
         meta1: `${STYLE_NAMES[p.style] || p.style} · ${p.buttons.length} knapper`,
-        meta2: p.trucks?.length ? `Brukes for: ${p.trucks.join(', ')}` : `Alle lastebiler i ${p.game.toUpperCase()}`,
+        meta2: p.trucks?.length ? `Brukes for: ${p.trucks.join(', ')}` : p.game === 'fs25' ? 'Alle kjøretøy i FS25' : `Alle lastebiler i ${p.game.toUpperCase()}`,
         cardStyle: `background: #181b1f; border: 2px solid ${active ? '#f5a524' : '#23272d'}; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px`,
         edit: () => act.editProfile(p),
         useText: usesTruck ? 'Koblet til denne bilen' : 'Bruk nå',
@@ -355,7 +363,9 @@ export const PAGES = {
       track: `width: 52px; height: 30px; border-radius: 15px; position: relative; display: inline-block; background: ${auto ? '#f5a524' : '#3a4048'}`,
       knob: `position: absolute; top: 3px; left: ${auto ? '25px' : '3px'}; width: 24px; height: 24px; border-radius: 50%; background: #fff`,
       newProfile: () => act.newProfile(),
-      fsMod: () => act.toast({ kind: 'info', title: 'Farming Simulator 25', text: 'Støtte for FS25 kommer i en senere versjon. Knappene virker allerede.' }),
+      fsStatus: !st.fs25?.found ? 'Fant ikke spillet på denne PC-en' : st.fs25.connected ? 'Moden sender data' : st.fs25.modInstalled ? 'Mod installert – hak den av når du laster spillet' : 'Trenger mod',
+      fsBtn: st.fs25?.modInstalled ? 'Installer på nytt' : 'Installer mod',
+      fsMod: async () => { if (await act.guard()) act.send({ t: 'installFsMod' }); },
       howTo: () => act.toast({ kind: 'info', title: 'Slå på telemetri i spillet', text: 'BeamNG: Innstillinger › Andre › OutGauge. Forza: Innstillinger › HUD › Data Out. Full støtte kommer senere.' }),
     };
   },
@@ -366,6 +376,11 @@ export const PAGES = {
     const startName = (START_PAGES.find(p => p[0] === me.startPage) || START_PAGES[1])[1];
     return {
       rename: () => act.renameDevice(me),
+      langName: (LANGS.find(l => l[0] === (me.lang || '')) || LANGS[0])[1],
+      cycleLang: () => {
+        const i = LANGS.findIndex(l => l[0] === (me.lang || ''));
+        act.send({ t: 'setLang', lang: LANGS[(i + 1) % LANGS.length][0] });
+      },
       startPageName: startName,
       cycleStart: () => {
         const i = START_PAGES.findIndex(p => p[0] === me.startPage);
@@ -383,6 +398,57 @@ export const PAGES = {
   },
 
   hjelp(S, act) { return { reconnect: () => act.reconnect() }; },
+
+  // Phones: one simple instrument page for all trucks, and one settings page.
+  'phone-instr'(S) {
+    const t = S.tel, c = common(S), n = S.nav || {};
+    const rpm = t.rpm || 0, max = t.rpmMax || 2500;
+    return {
+      ...c,
+      rpmPct: clamp(Math.round(rpm / max * 100), 0, 100), rpmColor: rpm > max * 0.85 ? '#ef4444' : '#3ccf6e',
+      rpmText: `${nb.format(Math.round(rpm / 10) * 10)} o/min`,
+      navIcon: ICONS[n.next?.type] || ICONS.straight,
+      navDist: n.next ? fmtDist(n.next.distance) : (t.onJob ? fmtDist(t.navDistance) : '–'),
+      navText: n.next ? n.next.text : (t.onJob ? `Kjør mot ${t.jobTo}` : 'Fri kjøring'),
+    };
+  },
+  'phone-oppsett'(S, act) {
+    return { ...PAGES.oppsett(S, act), ...PAGES.profiler(S, act), ...PAGES.nettbrett(S, act), reconnect: () => act.reconnect() };
+  },
+
+  'style-traktor'(S) {
+    const t = S.tel, c = common(S), fs = t.fs || {};
+    const chip = (on, color) => `padding: 6px 12px; border-radius: 999px; font-size: 15px; font-weight: 600; ${on ? `background: ${color}26; color: ${color}; border: 1px solid ${color}` : 'background: #181b1f; color: #8b929b; border: 1px solid #2a2f36'}`;
+    const lamp = (on, color) => (on ? color : '#1d2126');
+    const rpm = t.rpm || 0;
+    const impl = (fs.implements || []).map(i => ({
+      name: i.name || 'Redskap',
+      low: i.lowered ? 'Senket' : 'Hevet', lowStyle: chip(i.lowered, '#f5a524'),
+      on: i.on ? 'På' : 'Av', onStyle: chip(i.on, '#3ccf6e'),
+      fill: i.fill >= 0 ? `${Math.round(i.fill * 100)} %` : '',
+    }));
+    const fuelLabel = fs.fuelType === 'electric' ? 'Batteri' : fs.fuelType === 'methane' ? 'Metan' : 'Diesel';
+    const gm = t.gameMinutes || 0;
+    return {
+      ...c,
+      fsSpeedA: (135 + 270 * clamp(t.speed || 0, 0, 60) / 60).toFixed(1),
+      fsSpeedUnit: 'km/t',
+      fsRpmA: (135 + 270 * clamp(rpm, 0, 2500) / 2500).toFixed(1),
+      fsRpmText: nb.format(Math.round(rpm / 10) * 10), fsRpmUnit: 'o/min',
+      fsDir: !fs.inVehicle ? '–' : (t.speed || 0) < 0.5 ? 'N' : fs.direction < 0 ? 'R' : 'F',
+      fsDirColor: fs.direction < 0 ? '#f5a524' : '#e8e6e1',
+      fsVehicle: fs.inVehicle ? (fs.vehicle || 'Kjøretøy') : 'Ikke i et kjøretøy',
+      fsDayTime: `Dag ${fs.day || 1} · ${clockFromMin(gm)}`,
+      fsFuelLabel: fuelLabel, fsFuelColor: c.fuelPct < 15 ? '#ef4444' : '#f5a524',
+      fsEngineText: t.engineOn ? 'Motor på' : 'Motor av', fsChipEngine: chip(t.engineOn, '#3ccf6e'),
+      fsCruiseText: t.cruiseOn ? `Cruise ${Math.round(t.cruise || 0)} km/t` : 'Cruise av', fsChipCruise: chip(t.cruiseOn, '#3b82f6'),
+      fsGearText: `Gir ${t.gearText || 'N'}${fs.gearGroup ? ' · ' + fs.gearGroup : ''}`, fsChipGear: chip(false, '#e8e6e1'),
+      fsImpl: impl, fsNoImpl: impl.length ? 'none' : 'block', fsImplEmpty: fs.inVehicle ? 'Ingen redskaper koblet til' : 'Sett deg i en traktor',
+      fsLamp: lamp(t.lowBeam, '#3ccf6e'), fsWorkF: lamp(fs.workFront, '#3b82f6'), fsWorkB: lamp(fs.workBack, '#3b82f6'),
+      fsBeacon: lamp(t.beacon && S.blink, '#f5a524'), fsAi: lamp(fs.ai, '#a855f7'),
+      fsMoney: fs.money ? money(Math.round(fs.money)) : '',
+    };
+  },
 
   karriere(S) {
     const c = S.career || {};

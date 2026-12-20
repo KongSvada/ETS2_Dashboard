@@ -21,6 +21,10 @@ public sealed class AppSettings
     public List<string> ExtraGameFolders { get; set; } = new();
     /// <summary>Truck model id → style id, filled in when the player picks a style for a truck.</summary>
     public Dictionary<string, string> TruckStyles { get; set; } = new();
+    /// <summary>Language of the PC control panel and tray menu: "auto", "no" or "en". Each tablet has its own.</summary>
+    public string Language { get; set; } = "auto";
+    /// <summary>Playback devices (Windows ids) that "Bytt lydkilde" switches between. Empty = every real device; virtual ones (Voicemod and the like) are skipped.</summary>
+    public List<string> AudioOutputs { get; set; } = new();
 }
 
 public sealed class PlaytimeSettings
@@ -50,6 +54,8 @@ public sealed class PairedDevice
     public string Token { get; set; } = "";
     public string Model { get; set; } = "";
     public string StartPage { get; set; } = "instrumenter";
+    /// <summary>"no", "en", or "" to follow the tablet's own language.</summary>
+    public string Lang { get; set; } = "";
     public DateTime Paired { get; set; } = DateTime.Now;
     public DateTime LastSeen { get; set; } = DateTime.Now;
 }

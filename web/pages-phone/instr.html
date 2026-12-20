@@ -1,0 +1,35 @@
+<div class="ph">
+  <div class="ph-body">
+    <header class="ph-top"><span class="ph-title">Instrumenter</span><span class="ph-pill"><span class="ph-dot" style="background: {{connDot}}"></span>{{deviceName}} · {{connText}}</span></header>
+    <main class="ph-main">
+      <div class="ph-split">
+        <div class="ph-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 180px">
+          <div style="display: flex; align-items: center; gap: 18px">
+            <svg viewBox="0 0 24 20" width="34" height="28" aria-label="Blinklys venstre"><path d="M0 10 10 1v5h14v8H10v5z" fill="{{blinkL}}"/></svg>
+            <span class="ph-big" style="font-size: clamp(72px, 22vw, 140px)">{{speed}}</span>
+            <svg viewBox="0 0 24 20" width="34" height="28" aria-label="Blinklys høyre"><path d="M24 10 14 1v5H0v8h14v5z" fill="{{blinkR}}"/></svg>
+          </div>
+          <span style="font-size: 15px; color: #8b929b"><span>km/t</span> · <span>{{limitText}}</span></span>
+          <div class="ph-bar" style="width: 90%; height: 12px; margin-top: 6px"><i style="width: {{rpmPct}}%; background: {{rpmColor}}"></i></div>
+          <span style="font-size: 14px; color: #8b929b">{{rpmText}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div class="ph-row">
+            <div class="ph-card ph-stat"><small>Gir</small><b>{{gear}}</b></div>
+            <div class="ph-card ph-stat"><small>Cruise</small><b>{{cruiseText}}</b></div>
+            <div class="ph-card ph-stat"><small>Klokke</small><b>{{clock}}</b></div>
+          </div>
+          <div class="ph-card" style="display: flex; flex-direction: column; gap: 8px">
+            <small style="font-size: 12px; color: #8b929b">Drivstoff · {{fuelPct}} % · {{rangeText}}</small><div class="ph-bar"><i style="width: {{fuelPct}}%; background: #f5a524"></i></div>
+            <small style="font-size: 12px; color: #8b929b">AdBlue · {{adbluePct}} %</small><div class="ph-bar"><i style="width: {{adbluePct}}%; background: #3b82f6"></i></div>
+          </div>
+          <div class="ph-card" style="display: flex; align-items: center; gap: 12px">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e8e6e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{navIcon}}"/></svg>
+            <div style="min-width: 0"><div class="ph-big" style="font-size: 26px">{{navDist}}</div><div style="font-size: 14px; color: #8b929b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{navText}}</div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <nav class="ph-tabs" aria-label="Sider"><a href="#/knapper" class="{{tabs.knapper}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg><span>Knapper</span></a><a href="#/instrumenter" class="{{tabs.instrumenter}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0 M12 16l4-5 M9 20h6"/></svg><span>Instrumenter</span></a><a href="#/media" class="{{tabs.media}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14"/></svg><span>Kart</span></a><a href="#/pc" class="{{tabs.pc}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3z M8 20h8 M12 16v4"/></svg><span>PC</span></a><a href="#/oppsett" class="{{tabs.oppsett}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6 M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Mer</span></a></nav>
+</div>

@@ -33,6 +33,7 @@ public sealed class DashboardApp : IDisposable
     public MapService Map { get; }
     public DiscoveryService Discovery { get; }
     public string PluginReport { get; private set; } = "";
+    public string Fs25Report { get; private set; } = "";
     public event Action<string, string>? Notify; // tray balloon
     public void RaiseNotify(string title, string text) => Notify?.Invoke(title, text);
 
@@ -80,6 +81,15 @@ public sealed class DashboardApp : IDisposable
             var games = PluginInstaller.FindGames(Settings.Current);
             if (games.Any(g => !g.PluginCurrent)) PluginReport = PluginInstaller.InstallAll(Settings.Current);
             else PluginReport = games.Count == 0 ? "Fant ikke ETS2/ATS" : "Plugin er installert";
+
+            // Farming Simulator 25: keep the mod current and, the first time, take the keys from the game.
+            if (Fs25ModInstaller.GameFound)
+            {
+                Fs25Report = Fs25ModInstaller.Install();
+                var farm = Settings.Current.Profiles.FirstOrDefault(p => p.Game == "fs25" && p.Buttons.Any(b => b.Key == ""));
+                if (farm != null) Settings.Update(_ => GameBindings.Import(farm));
+            }
+            else Fs25Report = "Fant ikke Farming Simulator 25";
         });
     }
 
@@ -87,8 +97,11 @@ public sealed class DashboardApp : IDisposable
 
     private void OnFrame(TelemetryFrame f)
     {
-        Toasts.OnFrame(f);
-        Career.OnFrame(f);
+        if (f.Game != "fs25")
+        {
+            Toasts.OnFrame(f);
+            Career.OnFrame(f);
+        }
         if ((DateTime.UtcNow - _lastTel).TotalMilliseconds < 90) return;
         _lastTel = DateTime.UtcNow;
         Hub.Broadcast("tel", f);
@@ -140,7 +153,9 @@ public sealed class DashboardApp : IDisposable
         {
             version = AppInfo.Version,
             machine = Environment.MachineName,
-            device = c == null ? null : new { c.Device.Id, c.Device.Name, c.Device.StartPage, c.Device.Model },
+            device = c == null ? null : new { c.Device.Id, c.Device.Name, c.Device.StartPage, c.Device.Model, c.Device.Lang },
+            language = s.Language,
+            fs25 = new { found = Fs25ModInstaller.GameFound, modInstalled = Fs25ModInstaller.Installed, report = Fs25Report, connected = Telemetry.Fs25.Active },
             devices = s.Devices.Select(d => new { d.Id, d.Name, d.StartPage, d.Model, lastSeen = d.LastSeen.ToString("dd.MM HH:mm"), online = Hub.Clients.Any(x => x.Device.Id == d.Id) }),
             profiles = s.Profiles,
             activeProfileId = s.ActiveProfileId,
@@ -233,6 +248,20 @@ public sealed class DashboardApp : IDisposable
                 break;
             }
             case "checkUpdate": await Updates.CheckAsync(); break;
+            case "setLang":
+            {
+                var lang = Str(m, "lang");
+                if (lang is "" or "no" or "en") Settings.Update(s => { var d = s.Devices.FirstOrDefault(x => x.Id == c.Device.Id); if (d != null) d.Lang = lang; });
+                break;
+            }
+            case "captureKey":
+            {
+                // The tablet waits while the player presses the key on the PC keyboard.
+                await Reply("keyCapture", new { state = "listening", seconds = 10 });
+                var key = await KeyCapture.CaptureAsync(TimeSpan.FromSeconds(10));
+                await Reply("keyCapture", new { state = key != null ? "done" : "timeout", key });
+                break;
+            }
             default:
                 if (!admin) { await Denied(); return; }
                 await AdminMessageAsync(c, t, m);
@@ -242,6 +271,7 @@ public sealed class DashboardApp : IDisposable
 
     private async Task AdminMessageAsync(Client c, string t, JsonElement m)
     {
+        async Task Reply(string type, object payload) => await Hub.SendAsync(c, type, payload);
         switch (t)
         {
             case "saveProfile":
@@ -292,6 +322,19 @@ public sealed class DashboardApp : IDisposable
                 break;
             }
             case "installUpdate": _ = Updates.InstallAsync(); break;
+            case "importKeys":
+            {
+                var id = Str(m, "id");
+                GameBindings.ImportResult? r = null;
+                Settings.Update(s => { var p = s.Profiles.FirstOrDefault(x => x.Id == id); if (p != null) r = GameBindings.Import(p); });
+                await Reply("keysImported", r ?? new GameBindings.ImportResult(false, "", new(), new(), "Fant ikke profilen"));
+                break;
+            }
+            case "installFsMod":
+                Fs25Report = Fs25ModInstaller.Install();
+                await Reply("toast", new Toast { Kind = "info", Icon = "info", Title = "Farming Simulator 25", Text = Fs25Report });
+                await BroadcastStateAsync();
+                break;
             case "setPin":
             {
                 var pin = Str(m, "pin");

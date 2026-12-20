@@ -1,0 +1,181 @@
+// English texts. Keys are the Norwegian texts exactly as the pages show them.
+export const EN_EXACT = {
+  // Navigation and headers
+  'KNAPPER': 'BUTTONS', 'INSTRUMENTER': 'INSTRUMENTS', 'MEDIA': 'MEDIA', 'OPPSETT': 'SETTINGS',
+  'Knapper': 'Buttons', 'Instrumenter': 'Instruments', 'Oppsett': 'Settings', 'Kart': 'Map', 'Instrum.': 'Instrum.',
+  'Generelt': 'General', 'Profiler': 'Profiles', 'Nettbrett': 'Tablets', 'Hjelp': 'Help', 'Karriere': 'Career',
+  'Sider': 'Pages', 'Lås': 'Lock', 'Lås opp': 'Unlock', 'Stil': 'Style',
+  'frakoblet': 'disconnected', 'tilkoblet': 'connected', 'venter på spillet': 'waiting for the game', 'demo – spillet kjører ikke': 'demo – the game is not running',
+
+  // Buttons page and button labels
+  'Fart': 'Speed', 'Gir': 'Gear', 'Drivstoff': 'Fuel', 'Til mål': 'To destination', 'Fartsgrense': 'Speed limit', 'Ingen oppdrag': 'No job',
+  'Nærlys': 'Low beam', 'Fjernlys': 'High beam', 'Lysblink': 'Flash', 'Varsellys': 'Beacon', 'Vindusvisker': 'Wipers', 'Horn': 'Horn',
+  'Blinklys V': 'Left indicator', 'Blinklys H': 'Right indicator', 'Nødblink': 'Hazard lights', 'Motorbrems': 'Engine brake', 'Retarder +': 'Retarder +',
+  'Parkeringsbrems': 'Parking brake', 'Cruise control': 'Cruise control', 'Difflås': 'Diff lock', 'Hengerkobling': 'Trailer coupling', 'Kamera': 'Camera',
+  'Motor start/stopp': 'Engine start/stop', 'Lufthorn': 'Air horn',
+  'Lys': 'Lights', 'Arbeidslys foran': 'Front work lights', 'Arbeidslys bak': 'Rear work lights', 'Hjelper': 'Helper',
+  'Senk / hev redskap': 'Lower / raise implement', 'Start / stopp redskap': 'Start / stop implement', 'Brett ut / inn': 'Fold / unfold',
+  'Fest / løsne': 'Attach / detach', 'Velg redskap': 'Select implement', 'Bytt kjøretøy': 'Switch vehicle',
+
+  // Instruments
+  'Blinklys høyre': 'Right indicator', 'Blinklys venstre': 'Left indicator', 'Batteri': 'Battery', 'Bremsetrykk': 'Brake pressure', 'Kjølevæske': 'Coolant',
+  'Kjørecomputer': 'Trip computer', 'Lading': 'Charging', 'Luft 1': 'Air 1', 'Luft 2': 'Air 2', 'Luft krets 1': 'Air circuit 1', 'Luft krets 2': 'Air circuit 2',
+  'Lufttrykk krets 1': 'Air pressure circuit 1', 'Lufttrykk krets 2': 'Air pressure circuit 2', 'Oljetrykk': 'Oil pressure', 'Rekkevidde': 'Range',
+  'Snittforbruk': 'Average consumption', 'Speedometer': 'Speedometer', 'Speedometer med turtall': 'Speedometer with rev counter', 'Turbotrykk': 'Boost pressure',
+  'Turtall': 'Revs', 'Turtallsmåler': 'Rev counter', 'Turtallsskala': 'Rev scale', 'Fartsskala': 'Speed scale', 'Tilhenger-ABS': 'Trailer ABS',
+  'Avstandsholder aktiv': 'Adaptive cruise active', 'Avstandsholder: kjøretøy foran 62 meter': 'Adaptive cruise: vehicle ahead 62 metres',
+  'Filassistent': 'Lane assist', 'Skiltgjenkjenning': 'Sign recognition', 'Akseloppsett': 'Axle setup', 'Varsel': 'Warning', 'MÅLERE': 'GAUGES', 'LYS': 'LIGHTS',
+  'Cruise av': 'Cruise off', 'ACC av': 'ACC off', 'Ingen fartsgrense': 'No speed limit', 'km/t': 'km/h', 'o/min': 'rpm', 'r/min': 'rpm', 'r/min x100': 'rpm x100',
+  'timer': 'hours', 'Demo lastebil': 'Demo truck', 'ankomst': 'arrival', 'Oppdrag': 'Job', 'Betaling': 'Payment', 'Lønn': 'Pay',
+  'Velg instrumentstil': 'Choose instrument style', 'Husk for denne bilen': 'Remember for this truck', 'Lukk': 'Close', 'Lagret': 'Saved',
+  'Automatisk': 'Automatic', 'Standard (2016–)': 'Standard (2016–)', 'Klassisk A (tidlig 90-tall)': 'Classic A (early 90s)', 'Klassisk B (1993–2001)': 'Classic B (1993–2001)',
+  'Fulldigital (generisk)': 'Fully digital (generic)', 'Moderne A (widescreen)': 'Modern A (widescreen)', 'Moderne B (stort tall)': 'Modern B (big number)',
+  'Moderne C (2012–2020)': 'Modern C (2012–2020)', 'Traktor (Farming Simulator 25)': 'Tractor (Farming Simulator 25)', 'denne lastebilen': 'this truck',
+
+  // Tractor (FS25)
+  'REDSKAPER': 'IMPLEMENTS', 'Traktor': 'Tractor', 'Senket': 'Lowered', 'Hevet': 'Raised', 'På': 'On', 'Av': 'Off', 'Redskap': 'Implement',
+  'Motor på': 'Engine on', 'Motor av': 'Engine off', 'Diesel': 'Diesel', 'Metan': 'Methane', 'Arb. foran': 'Work front', 'Arb. bak': 'Work rear',
+  'Ingen redskaper koblet til': 'No implements attached', 'Sett deg i en traktor': 'Get into a tractor', 'Ikke i et kjøretøy': 'Not in a vehicle', 'Kjøretøy': 'Vehicle',
+
+  // Media / map
+  'Navigasjon': 'Navigation', 'Deretter': 'Then', 'Zoom inn': 'Zoom in', 'Zoom ut': 'Zoom out', 'Skjul rute': 'Hide route', 'Vis rute': 'Show route',
+  'Fri kjøring': 'Free driving', 'Ingen rute': 'No route', 'Kart og Spotify': 'Map and Spotify', 'Spiller nå': 'Playing', 'Pause': 'Pause', 'Spill av': 'Play',
+  'Forrige låt': 'Previous track', 'Neste låt': 'Next track', 'Ingenting spilles': 'Nothing playing', 'Spotify er ikke startet på PC-en': 'Spotify is not running on the PC',
+  'Ingen henger': 'No trailer', 'Kartet lastes …': 'Loading the map …', 'Demo': 'Demo', 'Favorittrute': 'Favourite route', 'Lagre i biblioteket': 'Save to library',
+  'Forrige': 'Previous', 'Neste': 'Next', 'Hold til høyre': 'Keep right', 'Hold til venstre': 'Keep left', 'Fortsett': 'Continue', 'Ta av til høyre': 'Turn right',
+  'Ta av til venstre': 'Turn left', 'Sving til høyre': 'Turn right', 'Sving til venstre': 'Turn left', 'Rundkjøring': 'Roundabout', 'Ferge': 'Ferry',
+  'Du er fremme': 'You have arrived', 'Snu': 'Make a U-turn', 'Kart finnes bare i lastebilspillene': 'The map is only in the truck games',
+  'Leser kartet …': 'Reading the map …', 'Venter på spillet': 'Waiting for the game',
+
+  // PC page
+  'PC-kontroll': 'PC control', 'PC-status': 'PC status', 'Rediger': 'Edit', 'Ferdig': 'Done', 'Legg til': 'Add', 'Mikrofon': 'Microphone',
+  'Mikrofon på': 'Microphone on', 'Mikrofon av': 'Microphone off', 'Demp mikrofon': 'Mute microphone', 'Demp lyd': 'Mute sound', 'Volum ned': 'Volume down',
+  'Volum opp': 'Volume up', 'Bytt lydkilde': 'Switch audio output', 'Spill/pause': 'Play/pause', 'Skjermbilde': 'Screenshot', 'Lagre klipp': 'Save clip',
+  'Siste 30 sek': 'Last 30 sec', 'Push-to-talk': 'Push-to-talk', 'Hold inne': 'Hold', 'Demp spill': 'Mute game', 'Kun ETS2': 'ETS2 only', 'Start ETS2': 'Start ETS2',
+  'Discord: demp lyd': 'Discord: deafen', 'Discord-stream': 'Discord stream', 'Eksperimentell': 'Experimental', 'Hurtigtast': 'Hotkey', 'Minne': 'Memory',
+  'Annet': 'Other', 'Tøm ruten': 'Clear the slot', 'Velg en rute først': 'Pick a slot first', 'Trykk på ruten som skal endres.': 'Tap the slot to change.',
+  'Trykk på en rute til venstre, og velg hva den skal gjøre.': 'Tap a slot on the left and choose what it should do.',
+  'Tastekombinasjon (f.eks. Ctrl+Shift+S)': 'Key combination (e.g. Ctrl+Shift+S)',
+
+  // Settings pages
+  'Dette nettbrettet': 'This tablet', 'Dette nettbrettet heter': 'This tablet is called', 'PC-adresse': 'PC address', 'Spillet': 'The game', 'Ikke startet': 'Not started',
+  'Installert versjon': 'Installed version', 'Nyeste på GitHub': 'Latest on GitHub', 'ukjent': 'unknown', 'Oppdater nå': 'Update now', 'Oppdatering': 'Update',
+  'Knappeoppsett': 'Button setup', 'Profil i bruk': 'Profile in use', 'Knapper på siden': 'Buttons on the page', 'Rediger knapper': 'Edit buttons',
+  'Par nytt nettbrett': 'Pair new tablet', 'Par et nettbrett': 'Pair a tablet', 'Tilkobling': 'Connection', 'Koble til på nytt': 'Reconnect',
+  'Har du endret taster i spillet? Trykk «Rediger knapper» og hent tastene fra spillet, så treffer knappene riktig.':
+    'Changed keys in the game? Tap “Edit buttons” and fetch the keys from the game, so the buttons hit the right keys.',
+  'Lastebilprofiler · ETS2': 'Truck profiles · ETS2', 'Ny profil': 'New profile', 'Bytt etter lastebil': 'Switch by truck', 'I bruk nå': 'In use now', 'Bruk nå': 'Use now',
+  'Koblet til denne bilen': 'Linked to this truck', 'Profilen byttes av seg selv når et spill starter.': 'The profile changes by itself when a game starts.',
+  'Spill': 'Games', 'Trenger telemetri-mod': 'Needs telemetry mod', 'Installer mod': 'Install mod', 'Installer på nytt': 'Reinstall', 'Trenger mod': 'Needs the mod',
+  'Fant ikke spillet på denne PC-en': 'Game not found on this PC', 'Moden sender data': 'The mod is sending data',
+  'Mod installert – hak den av når du laster spillet': 'Mod installed – tick it when you load the game', 'Alle kjøretøy i FS25': 'All vehicles in FS25',
+  'Klar': 'Ready', 'Klar, ingen oppsett': 'Ready, no setup', 'Slå på OutGauge i spillet': 'Turn on OutGauge in the game', 'Slå på Data Out i spillet': 'Turn on Data Out in the game',
+  'Vis hvordan': 'Show how', 'Slå på telemetri i spillet': 'Turn on telemetry in the game',
+  'BeamNG: Innstillinger › Andre › OutGauge. Forza: Innstillinger › HUD › Data Out. Full støtte kommer senere.': 'BeamNG: Options › Other › OutGauge. Forza: Settings › HUD › Data Out. Full support comes later.',
+  'Gi nytt navn': 'Rename', 'Vis navn': 'Show name', 'Starter på': 'Starts on', 'Startside': 'Start page', 'Navn': 'Name', 'ID': 'ID', 'Sist sett': 'Last seen',
+  'Parede nettbrett': 'Paired tablets', 'Fjern': 'Remove', 'Nå': 'Now', 'Norsk': 'Norsk', 'English': 'English',
+  'Automatisk / Automatic': 'Automatic / Automatisk', 'Språk / Language': 'Language / Språk',
+  'Navnet vises øverst i appen. «Vis navn» lyser navnet opp i stor skrift på det nettbrettet, så du ser hvilket som er hvilket.':
+    'The name is shown at the top of the app. “Show name” lights the name up in large letters on that tablet, so you can tell them apart.',
+  'Nettbrettet må pares på nytt for å brukes igjen.': 'The tablet must be paired again to be used.', 'Nytt navn på nettbrettet': 'New name for the tablet',
+  'Virker det ikke?': 'Not working?', 'Er PC-en på, og står ETS2_Dashboard nede ved klokka?': 'Is the PC on, with ETS2_Dashboard down by the clock?',
+  'Er nettbrettet koblet til Wi-Fi hjemme?': 'Is the tablet on the home Wi-Fi?', 'Trykk «Koble til på nytt» under.': 'Tap “Reconnect” below.',
+  'Fremdeles trøbbel? Se bruksanvisningen på github.com/kongsvada/ETS2_Dashboard.': 'Still in trouble? See the user guide at github.com/kongsvada/ETS2_Dashboard.',
+  'Nytt spill eller ny lastebil?': 'New game or new truck?', 'Appen bytter profil av seg selv. Vil du endre knappene, går du til Oppsett › Profiler.':
+    'The app changes profile by itself. To change the buttons, go to Settings › Profiles.',
+  'Start PC-en': 'Start the PC', 'Start spillet som vanlig. ETS2_Dashboard starter av seg selv.': 'Start the game as usual. ETS2_Dashboard starts by itself.',
+  'Trykk på ETS2_Dashboard på nettbrettet. Den kobler seg til selv.': 'Tap ETS2_Dashboard on the tablet. It connects by itself.',
+  'Velg side': 'Choose a page', 'Knapper, instrumenter eller kart. Bytt når du vil.': 'Buttons, instruments or map. Switch whenever you like.',
+  'Avinstallering': 'Uninstalling', 'Gjøres på PC-en:': 'Done on the PC:', 'Innstillinger › Apper › ETS2_Dashboard › Avinstaller': 'Settings › Apps › ETS2_Dashboard › Uninstall',
+  'Fjerner programmet, telemetri-pluginen i ETS2-mappen, brannmurregelen og oppstartsoppføringen. Spillet og lagringene røres ikke.':
+    'Removes the program, the telemetry plugin in the ETS2 folder, the firewall rule and the startup entry. The game and saves are not touched.',
+  'På nettbrettet: hold inne ikonet og velg Fjern.': 'On the tablet: press and hold the icon and choose Remove.',
+  'Rekorder': 'Records', 'Siste leveranser': 'Latest deliveries', 'Beste levering': 'Best delivery', 'Bøter': 'Fines', 'Kjørt': 'Driven', 'Leveranser': 'Deliveries',
+  'Tjent': 'Earned', 'Kjørt i dag:': 'Driven today:', 'Ingen leveranser ennå. Lever et oppdrag i spillet, så dukker det opp her.': 'No deliveries yet. Deliver a job in the game and it shows up here.',
+
+  // Dialogs and messages
+  'Avbryt': 'Cancel', 'Lagre': 'Save', 'Ja': 'Yes', 'OK': 'OK', 'Fint!': 'Nice!', 'Slett profil': 'Delete profile', 'Dette kan ikke angres.': 'This cannot be undone.',
+  'Navn på ny profil': 'Name of the new profile', 'Skriv inn PIN-kode': 'Enter PIN code', 'Ingen PIN satt': 'No PIN set', 'PIN-kode settes i kontrollpanelet på PC-en.': 'The PIN code is set in the control panel on the PC.',
+  'Låst': 'Locked', 'Skriv inn PIN-koden først': 'Enter the PIN code first', 'Appen er oppdatert.': 'The app has been updated.',
+  'Mistet kontakten med PC-en – prøver igjen …': 'Lost contact with the PC – trying again …',
+  'Koble til PC-en': 'Connect to the PC', 'Kode': 'Code', 'Navn på nettbrettet': 'Name of the tablet', 'F.eks. Førerhus': 'E.g. Cab', 'Koble til': 'Connect',
+  'Det gikk ikke. Prøv igjen.': 'That did not work. Try again.', 'Knapp': 'Button', 'Tast i spillet': 'Key in the game', 'Hold': 'Hold', 'Tast': 'Key',
+  'Instrumentstil': 'Instrument style', 'Hent tastene fra spillet': 'Fetch keys from the game', 'Trykk på PC': 'Press on PC', 'Trykk tasten på PC-tastaturet nå …': 'Press the key on the PC keyboard now …',
+  'Fikk ingen tast. Prøv igjen.': 'No key received. Try again.', 'Tastene er hentet fra spillet': 'Keys fetched from the game', 'Ingen endringer – tastene stemte allerede.': 'No changes – the keys already matched.',
+  'Uten tast i spillet (bare ratt/håndkontroll):': 'No keyboard key in the game (wheel/controller only):', 'Lagre for å beholde endringene.': 'Save to keep the changes.',
+  'Nytt merke!': 'New badge!', 'Nytt oppdrag': 'New job', 'Levert!': 'Delivered!', 'Oppdrag avbrutt': 'Job cancelled', 'Bomstasjon': 'Toll gate', 'Tog': 'Train',
+  'Fylt drivstoff': 'Refuelled', 'Lite drivstoff': 'Low fuel', 'Snart hvile': 'Rest soon', 'Hvil nå!': 'Rest now!', 'Lavt lufttrykk': 'Low air pressure',
+  'Vent til trykket bygger seg opp': 'Wait for the pressure to build up', 'Skade på lasten': 'Cargo damage', 'For fort': 'Too fast', 'Bot': 'Fine',
+  'Fartskamera': 'Speed camera', 'For høy fart': 'Speeding', 'Kjørte på rødt': 'Ran a red light', 'Kjørte uten lys': 'Drove without lights',
+  'Kjørte i feil retning': 'Drove the wrong way', 'Kollisjon': 'Collision', 'Kjørte uten hvile': 'Drove without rest', 'Kjørte forbi veiestasjon': 'Skipped the weigh station',
+  'Ulovlig henger': 'Illegal trailer', 'Unngikk kontroll': 'Avoided inspection', 'Ulovlig grensepassering': 'Illegal border crossing', 'Kjørte i veiskulderen': 'Drove on the hard shoulder',
+  'Kjørte skadet kjøretøy': 'Drove a damaged vehicle', 'Farming Simulator 25': 'Farming Simulator 25', 'FS25-moden er installert': 'The FS25 mod is installed',
+  'Fant ikke Farming Simulator 25': 'Farming Simulator 25 not found', 'Fant ikke profilen': 'Profile not found',
+  'Fant ikke controls.sii. Start spillet og lagre innstillingene én gang først.': 'Could not find controls.sii. Start the game and save the settings once first.',
+  'Fant ikke inputBinding.xml for Farming Simulator 25. Start spillet og lagre tastene én gang først.': 'Could not find inputBinding.xml for Farming Simulator 25. Start the game and save the keys once first.',
+  'Spillet er tilkoblet': 'The game is connected', 'Venter på spillet (demodata vises)': 'Waiting for the game (showing demo data)', 'Plugin er installert': 'Plugin is installed',
+  'Fant ikke ETS2/ATS': 'ETS2/ATS not found',
+
+  // Pairing / onboarding pages
+  'Koble til ETS2_Dashboard': 'Connect to ETS2_Dashboard', 'Last ned appen': 'Download the app', 'Åpne appen': 'Open the app', 'Åpne appen og koble til': 'Open the app and connect',
+  'Bruk nettleseren i stedet →': 'Use the browser instead →', 'Last ned appen, installer den og trykk «Åpne appen».': 'Download the app, install it and tap “Open the app”.',
+  'Når appen er installert, trykk her. Appen åpner seg og kobler seg til PC-en med en gang.': 'When the app is installed, tap here. It opens and connects to the PC straight away.',
+  'Appen hentes rett fra PC-en. Tillat «Installer ukjente apper» for Chrome første gang, og trykk «Installer likevel» hvis telefonen advarer.':
+    'The app comes straight from the PC. Allow “Install unknown apps” for Chrome the first time, and tap “Install anyway” if the device warns you.',
+  'Appen er ikke med i denne versjonen – bruk nettleseren (lenken nederst).': 'The app is not included in this version – use the browser (link at the bottom).',
+
+  // Control panel (PC)
+  'ETS2_Dashboard – kontrollpanel': 'ETS2_Dashboard – control panel', 'Paringskode:': 'Pairing code:', 'Kode:': 'Code:', 'Adresse:': 'Address:', 'Lag ny kode': 'New code',
+  'QR-kode for paring': 'QR code for pairing', 'Koble nettbrettet til samme Wi-Fi som denne PC-en.': 'Connect the tablet to the same Wi-Fi as this PC.',
+  'Åpne kameraet på nettbrettet og skann QR-koden.': 'Open the camera on the tablet and scan the QR code.', 'Gi nettbrettet et navn, for eksempel «Førerhus».': 'Give the tablet a name, for example “Cab”.',
+  'Par på nytt': 'Pair again', 'Innstillinger': 'Settings', 'Lagre innstillinger': 'Save settings', 'Fjern PIN': 'Remove PIN',
+  'PIN-kode for oppsett på nettbrettet (4–8 sifre, tom = ingen)': 'PIN code for settings on the tablet (4–8 digits, empty = none)', 'Ping-adresse': 'Ping address',
+  'Oppdater automatisk fra GitHub': 'Update automatically from GitHub', 'Vis demodata når spillet ikke kjører': 'Show demo data when the game is not running',
+  'Ekstra spillmappe (hvis spillet ikke ligger i Steam)': 'Extra game folder (if the game is not in Steam)', 'Discord-hurtigtaster': 'Discord hotkeys',
+  'Sett de samme tastene i Discord → Innstillinger → Hurtigtaster.': 'Set the same keys in Discord → Settings → Keybinds.', 'Stream (valgfri)': 'Stream (optional)',
+  'Spilletid': 'Play time', 'Slå på påminnelser': 'Turn on reminders', 'Maks kjøretid per dag (min, 0 = ingen)': 'Max driving time per day (min, 0 = none)',
+  'Leggetid (tt:mm)': 'Bedtime (hh:mm)', 'Varsle minutter før': 'Warn minutes before', 'Lagre spilletid': 'Save play time', 'Oppdatering fra GitHub': 'Update from GitHub',
+  'PC-programmet sjekker ved oppstart. Ny versjon tas i bruk neste gang siden lastes.': 'The PC program checks at startup. A new version is used the next time the page loads.',
+  'Se etter oppdatering': 'Check for updates', 'Installer nå': 'Install now', 'Logg': 'Log', 'Installer telemetri-plugin på nytt': 'Reinstall the telemetry plugin',
+  'Kort status': 'Short status', 'PC-knapper': 'PC buttons', 'Legg til handling': 'Add action', 'Spill': 'Games', 'Kjører nå': 'Running now',
+  'Installere oppdateringen nå? Programmet starter på nytt.': 'Install the update now? The program restarts.', 'Fjerne nettbrettet? Det må pares på nytt.': 'Remove the tablet? It must be paired again.',
+  'Ingen nettbrett er paret ennå.': 'No tablets are paired yet.', 'Plugin installert': 'Plugin installed', 'Plugin må oppdateres': 'Plugin needs updating', 'Plugin mangler': 'Plugin missing',
+  'Fant ikke ETS2/ATS i Steam': 'ETS2/ATS not found in Steam', 'PIN er satt – skriv ny for å endre': 'PIN is set – type a new one to change it',
+  'Språk': 'Language', 'Språk i kontrollpanelet og menyen ved klokken (krever omstart av programmet for menyen)': 'Language of the control panel and the tray menu (the menu needs a restart)',
+  'Test': 'Test',
+ 
+  'Tastene': 'Keys', 'Hent fra spillet': 'Fetch from game', 'Installer FS25-moden': 'Install the FS25 mod', 'Modmappe': 'Mods folder',
+  'Mod installert': 'Mod installed', 'Mod ikke installert': 'Mod not installed', 'Moden sender ikke data nå': 'The mod is not sending data now',
+  'versjon': 'version', 'endret': 'changed', 'uten tast': 'without a key',
+ 
+  'Mer': 'More', 'PROFILER': 'PROFILES', 'DENNE ENHETEN': 'THIS DEVICE', 'Klokke': 'Clock', 'Cruise': 'Cruise', 'Lydutganger': 'Audio outputs', 'Lagre lydutganger': 'Save audio outputs', 'Velg automatisk': 'Choose automatically', 'i bruk nå': 'in use now', 'virtuell': 'virtual', 'Fant ingen lydutganger.': 'No audio outputs found.', 'Ingen lydutganger å bytte mellom': 'No audio outputs to switch between', 'Telemetri': 'Telemetry', 'Ingen PIN': 'No PIN',
+};
+
+// Texts with changing parts. $1, $2 … are put back (and translated too, if they are known texts).
+export const EN_PATTERNS = [
+  [/^([\d\s\u00a0\u202f.,]+) o\/min$/, '$1 rpm'],
+  [/^\(gyldig (\d+) min til\)$/, '(valid for $1 more min)'],
+  [/^(.+) ›$/, '$1 ›'],
+  [/^Hvil om (\d+) t (\d+) min$/, 'Rest in $1 h $2 min'], [/^Hvil (.+)$/, 'Rest $1'],
+  [/^Til mål · (.+)$/, 'To destination · $1'], [/^Kjør mot (.+)$/, 'Drive towards $1'], [/^(.+) km til (.+)$/, '$1 km to $2'],
+  [/^(.+) etter (.+)$/, (m, a, b) => `${tr(a)} in ${b}`], [/^Cruise (\d+) km\/t$/, 'Cruise $1 km/h'], [/^Cruise (\d+)$/, 'Cruise $1'],
+  [/^Fartsgrense (\d+)$/, 'Speed limit $1'], [/^Drivstoff · (.+)$/, 'Fuel · $1'], [/^Rekkevidde (.+)$/, 'Range $1'],
+  [/^Volum (\d+) %$/, 'Volume $1 %'], [/^Spotify · (.+)$/, 'Spotify · $1'], [/^(.+) igjen$/, '$1 left'], [/^(\d+) t (\d+) min$/, '$1 h $2 min'],
+  [/^(.+) · (\d+) knapper$/, (m, a, b) => `${tr(a)} · ${b} buttons`], [/^Brukes for: (.+)$/, 'Used for: $1'], [/^Alle lastebiler i (.+)$/, 'All trucks in $1'],
+  [/^(.+) brukes nå$/, '$1 is now in use'], [/^for (.+)$/, 'for $1'], [/^Rediger (.+)$/, 'Edit $1'], [/^Slette (.+)\?$/, 'Delete $1?'],
+  [/^Fjerne «(.+)»\?$/, 'Remove “$1”?'], [/^Bruk for (.+)$/, 'Use for $1'],
+  [/^Rute (\d+) er valgt\. Trykk på en handling under\.$/, 'Slot $1 is selected. Tap an action below.'],
+  [/^Side (\d+) av (\d+)( ›)?$/, 'Page $1 of $2$3'], [/^Disk (.+)$/, 'Disk $1'], [/^ledig på (.+)$/, 'free on $1'], [/^av (.+) GB$/, 'of $1 GB'],
+  [/^Hva er nytt i versjon (.+)$/, 'What is new in version $1'], [/^Du har versjon (.+?) – det er den nyeste\.$/, 'You have version $1 – the latest.'],
+  [/^Du har versjon (.+)\.$/, 'You have version $1.'], [/^Versjon (.+) er klar \(du har (.+)\)\.$/, 'Version $1 is ready (you have $2).'],
+  [/^\(gyldig (\d+) min til\)$/, '(valid for $1 more min)'], [/^Bot: (.+)$/, 'Fine: $1'], [/^Betalt (.+)$/, 'Paid $1'], [/^Gebyr (.+)$/, 'Fee $1'],
+  [/^(\d+) % igjen · ca\. (.+) km$/, '$1 % left · about $2 km'], [/^Du må hvile om (\d+) min$/, 'You must rest in $1 min'],
+  [/^(\d+) min til du må sove$/, '$1 min until you must sleep'], [/^Lasten er nå (.+) skadet$/, 'The cargo is now $1 damaged'],
+  [/^(\d+) km\/t i (\d+)-sone$/, '$1 km/h in a $2 zone'], [/^Dag (\d+) · (.+)$/, 'Day $1 · $2'], [/^Gir (.+)$/, 'Gear $1'],
+  [/^Kunne ikke (.+)$/, 'Could not $1'],
+  [/^(\d+) endret, (\d+) uten tast$/, '$1 changed, $2 without a key'], [/^Hentet fra (.+)$/, 'Fetched from $1'],
+  [/^Versjon (.+) er klar$/, 'Version $1 is ready'], [/^(.+) · tilkoblet$/, '$1 · connected'], [/^(.+) · frakoblet$/, '$1 · disconnected'],
+  [/^(.+) · venter på spillet$/, '$1 · waiting for the game'], [/^(.+) · demo – spillet kjører ikke$/, '$1 · demo – the game is not running'],
+];
+
+const tr = s => EN_EXACT[s] ?? s;

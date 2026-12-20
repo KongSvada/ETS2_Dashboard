@@ -54,3 +54,56 @@ td input[type=checkbox] { width: 26px; height: 26px; }
 .pairing h1 { margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 48px; }
 .pairing p { font-size: 18px; color: #c7ccd2; line-height: 1.5; margin: 0; }
 .pairing .err { color: #fca5a5; min-height: 24px; }
+/* 1.1: key capture and import in the button editor */
+.key-cell { display: flex; gap: 6px; align-items: center; }
+.key-cell input { flex: 1; min-width: 0; }
+.cap { min-height: 40px; padding: 0 10px; border-radius: 8px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.cap.waiting { background: #f5a524; color: #14171a; border-color: #f5a524; animation: capPulse 1s ease-in-out infinite; }
+.cap:disabled:not(.waiting) { opacity: .4; }
+@keyframes capPulse { 50% { opacity: .55; } }
+.import-row { display: flex; align-items: center; gap: 12px; margin: 4px 0 12px; flex-wrap: wrap; }
+.import { min-height: 44px; padding: 0 16px; border-radius: 10px; background: #f5a524; border: none; color: #14171a; font: inherit; font-weight: 600; cursor: pointer; }
+/* 1.1: iPad / Home Screen app */
+html, body { overscroll-behavior: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
+/* 1.1: phones get their own, simpler pages that fit any size and both orientations */
+body.phone #stage { position: fixed; inset: 0; left: 0; top: 0; transform: none !important; width: 100vw; height: 100dvh; }
+.ph { width: 100%; height: 100%; display: flex; flex-direction: column; background: #0f1113; color: #e8e6e1; font-family: 'Barlow', system-ui, sans-serif; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+.ph-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-bottom: 1px solid #23272d; background: #14171a; }
+.ph-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .04em; }
+.ph-pill { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #8b929b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.ph-main { flex: 1; min-height: 0; overflow: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch; }
+.ph-tabs { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #23272d; background: #14171a; padding-bottom: env(safe-area-inset-bottom); }
+.ph-tabs a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0 6px; color: #8b929b; text-decoration: none; font-size: 12px; font-weight: 600; }
+.ph-tabs a.on { color: #f5a524; }
+.ph-tabs svg { width: 24px; height: 24px; }
+.ph-row { display: flex; gap: 8px; }
+.ph-card { background: #14171a; border: 1px solid #23272d; border-radius: 14px; padding: 10px 12px; }
+.ph-stat { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ph-stat small { font-size: 12px; color: #8b929b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-stat b { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; line-height: 1; }
+.ph-bar { height: 8px; border-radius: 4px; background: #2a2f36; overflow: hidden; }
+.ph-bar i { display: block; height: 100%; border-radius: 4px; }
+.ph-grid { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+.ph-grid button { min-height: 88px; font-size: 15px !important; }
+.ph-grid button svg { width: 30px; height: 30px; }
+.ph-big { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; line-height: .9; }
+.ph-btn { min-height: 44px; padding: 0 14px; border-radius: 10px; background: #1d2126; border: 1px solid #2a2f36; color: #e8e6e1; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.ph-btn.pri { background: #f5a524; color: #14171a; border: none; }
+.ph-list { display: flex; flex-direction: column; gap: 8px; }
+.ph-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #8b929b; }
+.ph-map { position: relative; flex: 1; min-height: 220px; border-radius: 14px; overflow: hidden; background: #1b2027; }
+.ph-map svg[data-map] { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (orientation: landscape) {
+  .ph { flex-direction: row; padding-bottom: env(safe-area-inset-bottom); }
+  .ph-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .ph-tabs { order: -1; grid-template-columns: 1fr; grid-auto-rows: 1fr; border-top: none; border-right: 1px solid #23272d; width: 74px; padding-bottom: 0; }
+  .ph-grid { grid-template-columns: repeat(6, 1fr); }
+  .ph-grid button { min-height: 0; height: calc((100dvh - 158px) / 3); }
+  .ph-grid.pc { grid-template-columns: repeat(5, 1fr); }
+  .ph-split { display: flex; gap: 10px; flex: 1; min-height: 0; }
+  .ph-split > * { flex: 1; min-width: 0; }
+}
+@media (orientation: portrait) { .ph-body { flex: 1; min-height: 0; display: flex; flex-direction: column; } .ph-split { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; } }
+/* The map is redrawn while you pinch; touches must land on the <svg> itself (which stays), not on a road that is replaced. */
+svg[data-map] * { pointer-events: none; }

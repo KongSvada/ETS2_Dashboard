@@ -18,6 +18,8 @@ public sealed class SettingsStore
         var dirty = false;
         if (Current.Profiles.Count == 0) { Current.Profiles.AddRange(Defaults.Profiles()); dirty = true; }
         if (Current.PcPages.Count == 0) { Current.PcPages.AddRange(Defaults.PcPages()); dirty = true; }
+        // 1.1: Farming Simulator 25 profile for those who installed 1.0.
+        if (!Current.Profiles.Any(p => p.Game == "fs25")) { Current.Profiles.Add(Defaults.FarmProfile()); dirty = true; }
         if (dirty || !File.Exists(_path)) Save();
     }
 

@@ -11,6 +11,7 @@ public sealed class TelemetryService : IDisposable
 {
     private SCSSdkTelemetry? _sdk;
     private readonly DemoTelemetry _demo = new();
+    public Fs25Service Fs25 { get; } = new();
     private DateTime _lastData = DateTime.MinValue;
     private Timer? _demoTimer;
 
@@ -39,11 +40,13 @@ public sealed class TelemetryService : IDisposable
         }
         catch (Exception ex) { Log.Error("Telemetry start failed", ex); }
 
-        // Demo pump: runs when no real data arrives.
+        Fs25.Start();
+
+        // When the truck games send nothing: Farming Simulator 25 if its mod is talking, else the demo.
         _demoTimer = new Timer(_ =>
         {
             if ((DateTime.UtcNow - _lastData).TotalSeconds < 3) return;
-            var f = DemoWhenIdle ? _demo.Next() : new TelemetryFrame { Connected = false };
+            var f = Fs25.Latest ?? (DemoWhenIdle ? _demo.Next() : new TelemetryFrame { Connected = false });
             Latest = f;
             Frame?.Invoke(f);
         }, null, 1000, 100);

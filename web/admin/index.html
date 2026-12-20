@@ -48,6 +48,7 @@
     <label class="row"><input type="checkbox" id="demo"> Vis demodata når spillet ikke kjører</label>
     <label class="row"><input type="checkbox" id="autoUpdate"> Oppdater automatisk fra GitHub</label>
     <label>Ping-adresse<input id="ping"></label>
+    <label>Språk i kontrollpanelet og menyen ved klokken (krever omstart av programmet for menyen)<select id="lang"><option value="auto">Automatisk / Automatic</option><option value="no">Norsk</option><option value="en">English</option></select></label>
     <h3>Discord-hurtigtaster</h3>
     <p class="muted">Sett de samme tastene i Discord → Innstillinger → Hurtigtaster.</p>
     <div class="grid2">
@@ -55,6 +56,29 @@
       <label>Push-to-talk<input id="dPtt"></label><label>Stream (valgfri)<input id="dStream"></label>
     </div>
     <button type="button" id="save" class="primary">Lagre innstillinger</button> <button type="button" id="clearPin">Fjern PIN</button> <span id="saved" class="muted"></span>
+  </section>
+
+  <section class="card">
+    <h2>Lydutganger</h2>
+    <p class="muted" data-en="Choose which outputs the &quot;Switch audio output&quot; button moves between, for example headphones and speakers. Virtual devices from programs such as Voicemod are left out unless you tick them.">Velg hvilke utganger knappen «Bytt lydkilde» skal bytte mellom, for eksempel hodetelefoner og høyttalere. Virtuelle enheter fra programmer som Voicemod er tatt bort hvis du ikke haker dem av.</p>
+    <div id="audioList" class="alist"></div>
+    <button type="button" id="audioSave" class="primary">Lagre lydutganger</button> <button type="button" id="audioAuto">Velg automatisk</button> <span id="audioMsg" class="muted"></span>
+    <p class="muted" data-en="Some games and programs keep the old output until they are restarted. A program set to a fixed output in the Windows volume mixer does not follow the switch.">Noen spill og programmer bruker den gamle utgangen til de startes på nytt. Et program som har fast utgang i volummikseren i Windows, følger ikke byttet.</p>
+  </section>
+
+  <section class="card">
+    <h2>Farming Simulator 25</h2>
+    <dl id="fs25"></dl>
+    <button type="button" id="fsInstall">Installer FS25-moden</button>
+    <p class="muted" id="fsReport"></p>
+    <p class="muted" data-en="Tick ETS2_Dashboard in the mod list when you load a savegame. In multiplayer, the host must have the mod too.">Hak av ETS2_Dashboard i modlisten når du laster et lagret spill. I flerspiller må verten også ha moden.</p>
+  </section>
+
+  <section class="card">
+    <h2>Tastene</h2>
+    <p class="muted" data-en="Fetches the keys you have set in each game, so the tablet buttons press the right keys.">Henter tastene du har satt i hvert spill, så knappene på nettbrettet trykker riktige taster.</p>
+    <div id="profiles" class="plist"></div>
+    <p id="keysReport" class="muted"></p>
   </section>
 
   <section class="card">

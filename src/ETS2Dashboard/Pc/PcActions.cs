@@ -33,7 +33,7 @@ public sealed class PcActions
                 case "vol-up": Audio.StepVolume(0.05f); return "";
                 case "vol-down": Audio.StepVolume(-0.05f); return "";
                 case "vol-mute": return Audio.ToggleMute(false) ? "Lyd av" : "Lyd på";
-                case "audio-next-device": return Audio.NextOutputDevice();
+                case "audio-next-device": return Audio.NextOutputDevice(_settings.Current.AudioOutputs);
                 case "media-playpause": await KeySender.TapAsync("MediaPlayPause"); return "";
                 case "media-next": await KeySender.TapAsync("MediaNext"); return "";
                 case "media-prev": await KeySender.TapAsync("MediaPrev"); return "";
