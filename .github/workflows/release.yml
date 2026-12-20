@@ -85,7 +85,7 @@ jobs:
           mkdir -p publish/plugin
           cp build/plugin/Release/scs-telemetry.dll publish/plugin/
           cp plugin/LICENSE-scs-sdk-plugin.txt publish/plugin/
-          cp LICENSE THIRD_PARTY_NOTICES.md docs/Bruksanvisning.md publish/
+          cp LICENSE THIRD_PARTY_NOTICES.md docs/Bruksanvisning.md docs/UserGuide.md publish/
       - name: Install Inno Setup
         run: choco install innosetup -y --no-progress
       - name: Build installer
